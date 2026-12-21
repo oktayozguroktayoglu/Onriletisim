@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, address } from '../data/site';
+---
+<Base title="KVKK Aydınlatma Metni" description="ONR İletişim kişisel verilerin korunması hakkında aydınlatma metni.">
+  <div class="wrap page-top"><h1>KVKK Aydınlatma Metni</h1></div>
+  <section style="padding-top:16px"><div class="wrap prose">
+    <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında, veri sorumlusu sıfatıyla {site.name} ({site.owner}, {address}) tarafından hazırlanmıştır.</p>
+    <h2>Hangi verileri işliyoruz?</h2>
+    <p>Bu web sitesi form verilerini kendi sunucusunda saklamaz. "Telefonunu Sat" formu ve "Fiyat al" bağlantıları, yazdığın bilgileri (ad, telefon numarası, cihaz modeli ve durumu gibi) senin cihazında hazır bir WhatsApp mesajına dönüştürür; mesajı gönderip göndermemek sana kalmıştır. WhatsApp veya telefonla bize ulaştığında paylaştığın bilgiler, talebini yanıtlamak için işlenir.</p>
+    <h2>Hangi amaçla ve hangi hukuki sebeple?</h2>
+    <p>Verilerin; fiyat ve teklif talebini yanıtlamak, tamir, alım ve satım işlemlerini yürütmek ve yasal yükümlülükleri yerine getirmek amacıyla, KVKK m. 5/2 (c) sözleşmenin kurulması ve ifası, (ç) hukuki yükümlülük ve (f) meşru menfaat hukuki sebeplerine dayanılarak işlenir.</p>
+    <h2>Aktarım</h2>
+    <p>Mesajlaşma, WhatsApp (Meta Platforms) altyapısı üzerinden yapılır; bu nedenle mesaj içerikleri bu hizmetin sunucularında işlenebilir. Verilerin, yasal zorunluluklar dışında üçüncü kişilerle paylaşılmaz.</p>
+    <h2>Hakların</h2>
+    <p>KVKK m. 11 uyarınca verilerinin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltilmesini veya silinmesini isteme ve itiraz etme haklarına sahipsin. Taleplerini dükkânımıza yazılı olarak ya da {site.phone} numarasından bize ulaşarak iletebilirsin.</p>
+  </div></section>
+</Base>

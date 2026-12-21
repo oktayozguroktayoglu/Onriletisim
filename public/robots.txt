@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://onriletisim.com/sitemap-index.xml

@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Parts from '../components/Parts.astro';
+import Stock from '../components/Stock.astro';
+import SellForm from '../components/SellForm.astro';
+import Trust from '../components/Trust.astro';
+import Visit from '../components/Visit.astro';
+import { site } from '../data/site';
+---
+<Base title={site.name} description="Koşuyolu, Kadıköy'de telefon tamiri, ikinci el ve sıfır telefon, aksesuar. Ekran, batarya, şarj soketi değişimi; fiyatı WhatsApp'tan öğren.">
+  <link slot="head" rel="preload" as="image" href="/f/r000.webp">
+  <Hero />
+
+  <section class="shop"><div class="wrap shop-in">
+    <div>
+      <p class="eyebrow">Dükkân</p>
+      <h2>Teknik servis, vitrin ve aksesuar tek dükkânda.</h2>
+      <p class="lead">Koşuyolu Caddesi'ndeki dükkânımızda telefonunu tamir ediyor, ikinci el ve sıfır telefon satıyor, kılıftan kulaklığa aksesuar buluyoruz.</p>
+      <span class="sig">{site.owner}</span>
+    </div>
+    <div class="pills">
+      <a href="/teknik-servis"><b>Teknik servis</b><span>Ekran, batarya, şarj soketi, kamera</span></a>
+      <a href="/telefonlar"><b>Telefonlar</b><span>İkinci el ve sıfır, IMEI kayıtlı</span></a>
+      <a href="/telefonunu-sat"><b>Telefonunu sat</b><span>Modelini yaz, teklif al</span></a>
+      <a href="/aksesuar"><b>Aksesuar</b><span>Kılıf, kırılmaz cam, şarj aleti</span></a>
+    </div>
+  </div></section>
+
+  <section id="servis" style="padding-top:0"><div class="wrap">
+    <div class="head"><div><p class="eyebrow">Teknik Servis</p><h2>Arızayı seç, fiyatı sor.</h2></div><p>Dokunduğun arıza için hazır bir WhatsApp mesajı açılır; sen sadece modelini yazarsın.</p></div>
+    <Parts />
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="head"><div><p class="eyebrow">Vitrin</p><h2>Bugün dükkânda neler var?</h2></div><a href="/telefonlar">Tüm telefonlar →</a></div>
+    <Stock />
+  </div></section>
+
+  <section class="sat"><div class="wrap sell">
+    <div><h2>Eski telefonunu nakite çevir.</h2><p class="lead">Modelini ve durumunu yaz; teklifimizi WhatsApp'tan gönderelim.</p></div>
+    <SellForm />
+  </div></section>
+
+  <section><div class="wrap"><Trust /></div></section>
+  <section style="padding-top:0"><div class="wrap"><Visit /></div></section>
+</Base>
+
+<style>
+.shop{padding-top:40px}
+.shop-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.lead{font-size:18px;color:#C9C4B8;margin:20px 0 0;max-width:520px}
+.sig{display:block;margin-top:18px;font-family:'Great Vibes',cursive;font-size:52px;color:var(--gold);line-height:1}
+.pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pills a{display:flex;flex-direction:column;gap:6px;padding:24px;min-height:140px;justify-content:flex-end;border-radius:20px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);transition:border-color .2s}
+.pills a:hover{border-color:var(--gold)}.pills b{font-family:Sora,sans-serif;font-size:19px}.pills span{color:var(--mute);font-size:14px}
+.sat{background:var(--gold);color:#07090F}
+.sat .lead{color:#1E1A0E}
+.sell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.sat h2{font-size:clamp(36px,5vw,62px)}
+@media(max-width:860px){.shop-in,.sell{grid-template-columns:1fr;gap:28px}.pills a{min-height:110px;padding:18px}}
+</style>

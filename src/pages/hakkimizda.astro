@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Visit from '../components/Visit.astro';
+import { site } from '../data/site';
+---
+<Base title="Hakkımızda" description="ONR İletişim, Onur Halis'in Kadıköy Koşuyolu Caddesi'ndeki telefon tamiri, ikinci el ve sıfır telefon ve aksesuar dükkânı.">
+  <div class="wrap page-top">
+    <p class="eyebrow">Hakkımızda</p>
+    <h1>{site.slogan}.</h1>
+  </div>
+  <section style="padding-top:24px"><div class="wrap about">
+    <div class="prose">
+      <p class="big">ONR İletişim, Koşuyolu Caddesi'nde telefon tamiri, ikinci el ve sıfır telefon satışı ve aksesuar için hizmet veren bir mahalle dükkânı.</p>
+      <p>Telefonunun ekranı kırıldığında, bataryası bittiğinde ya da yeni bir telefon aradığında aynı yere gelebilirsin. Fiyatı önceden WhatsApp'tan sorabilir, kararını ona göre verebilirsin.</p>
+      <p>Sattığımız cihazların IMEI kaydını sen de e-Devlet'ten kontrol edebilirsin.</p>
+      <span class="sig">{site.owner}</span>
+    </div>
+    <img src="/f/r000.webp" alt="ONR İletişim yazılı telefon" width="480" height="480" loading="lazy">
+  </div></section>
+  <section style="padding-top:0"><div class="wrap"><Visit /></div></section>
+</Base>
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
+.big{font-size:22px;line-height:1.5;color:var(--ink)!important}
+.sig{display:block;margin-top:18px;font-family:'Great Vibes',cursive;font-size:54px;color:var(--gold);line-height:1}
+img{width:100%;height:auto;max-width:480px;justify-self:center}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+</style>

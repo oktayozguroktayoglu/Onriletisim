@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Stock from '../components/Stock.astro';
+import Trust from '../components/Trust.astro';
+---
+<Base title="İkinci El ve Sıfır Telefonlar" description="Kadıköy Koşuyolu'nda ikinci el ve sıfır telefon. Stok sık değiştiği için güncel modelleri ve fiyatları WhatsApp'tan soruyoruz.">
+  <div class="wrap page-top">
+    <p class="eyebrow">Telefonlar</p>
+    <h1>İkinci el ve sıfır telefonlar</h1>
+    <p class="lead">Vitrin her gün değişiyor. Aradığın modeli, hafızayı ve rengi yaz; elimizde olanları fotoğraflarıyla gönderelim. Fiyatlar WhatsApp'tan.</p>
+  </div>
+  <section style="padding-top:24px"><div class="wrap"><Stock /></div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>Telefon alırken</h2></div>
+    <Trust />
+  </div></section>
+</Base>

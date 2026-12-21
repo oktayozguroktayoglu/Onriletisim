@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Visit from '../components/Visit.astro';
+import { site, wa } from '../data/site';
+---
+<Base title="İletişim" description="ONR İletişim, Koşuyolu Caddesi, Kadıköy. Telefon: 0533 735 33 34. WhatsApp'tan yaz, yol tarifi al.">
+  <div class="wrap page-top">
+    <p class="eyebrow">İletişim</p>
+    <h1>Yaz, ara ya da uğra.</h1>
+    <p class="lead">En hızlı yol WhatsApp: modelini ve sorununu yaz, fotoğraf ekle.</p>
+    <div class="cta" style="margin-top:28px"><a class="btn g" href={wa('Merhaba, ')}>WhatsApp'tan yaz</a><a class="btn o" href={`tel:${site.phoneE164}`}>{site.phone}</a></div>
+  </div>
+  <section><div class="wrap"><Visit heading="Dükkânımız" /></div></section>
+</Base>

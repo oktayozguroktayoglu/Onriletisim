@@ -1,0 +1,32 @@
+---
+import { site, address, mapsUrl } from '../data/site';
+interface Props { heading?: string }
+const { heading = 'Koşuyolu Caddesi\'ndeyiz.' } = Astro.props;
+---
+<div class="visit">
+  <div>
+    <h2>{heading}</h2>
+    <dl>
+      <dt>Adres</dt><dd>{address}</dd>
+      <dt>Telefon</dt><dd><a href={`tel:${site.phoneE164}`}>{site.phone}</a></dd>
+      {site.hours && <><dt>Çalışma saatleri</dt><dd>{site.hours}</dd></>}
+      {site.email && <><dt>E-posta</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></>}
+    </dl>
+    <div class="cta"><a class="btn g" href={mapsUrl}>Yol tarifi al</a><a class="btn o" href={`tel:${site.phoneE164}`}>Hemen ara</a></div>
+  </div>
+  <div class="areas">
+    <p class="eyebrow">Hizmet bölgemiz</p>
+    <ul>{site.areas.map((a) => <li>{a}</li>)}</ul>
+    <p class="small">Kadıköy'ün bu semtlerine yakınız; telefonunu getirmeden önce WhatsApp'tan yazabilirsin.</p>
+  </div>
+</div>
+<style>
+.visit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:stretch}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:24px 0 28px;font-size:17px}
+dt{color:var(--mute);font-size:14px;padding-top:2px}dd{margin:0;color:var(--ink)}
+.areas{border-radius:24px;padding:32px;background:radial-gradient(circle at 80% 20%,rgba(212,175,55,.18),transparent 60%),var(--panel);border:1px solid var(--line)}
+ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+li{padding:10px 16px;border-radius:999px;border:1px solid #33405F;font-family:Sora,sans-serif;font-weight:600}
+.small{color:var(--soft);margin:22px 0 0}
+@media(max-width:860px){.visit{grid-template-columns:1fr}}
+</style>

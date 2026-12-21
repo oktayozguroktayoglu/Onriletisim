@@ -1,0 +1,36 @@
+---
+// Form hiçbir sunucuya veri göndermez: doldurulan bilgilerle hazır bir WhatsApp mesajı açar.
+import { site } from '../data/site';
+---
+<form class="f" id="sellf" data-wa={site.whatsapp}>
+  <label class="w">Marka ve model<input name="m" required autocomplete="off"></label>
+  <label>Hafıza (GB)<input name="gb" inputmode="numeric"></label>
+  <label>Batarya sağlığı (%)<input name="bt" inputmode="numeric"></label>
+  <label>Kozmetik durum<select name="d"><option>Çok iyi</option><option>İyi</option><option>Çizik ya da kırık var</option></select></label>
+  <label>Kutusu / faturası<select name="k"><option>Kutu ve fatura var</option><option>Yalnızca fatura var</option><option>İkisi de yok</option></select></label>
+  <label class="w">Eklemek istediklerin<input name="n" autocomplete="off"></label>
+  <label class="w chk"><input type="checkbox" required><span>Bilgilerimin teklif için WhatsApp üzerinden iletilmesini kabul ediyorum. <a href="/kvkk">KVKK Aydınlatma Metni</a></span></label>
+  <button class="btn g w" type="submit">WhatsApp'tan teklif iste</button>
+  <p class="w note">Fotoğrafları WhatsApp'ta mesajın ardından gönderebilirsin.</p>
+</form>
+<style is:global>
+form.f{background:#07090F;color:var(--ink);border-radius:24px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+form.f label{display:grid;gap:6px;font-size:13px;color:var(--soft)}
+form.f .w{grid-column:1/-1}
+form.f input,form.f select{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid #2A3450;background:var(--panel);color:var(--ink)}
+form.f .chk{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+form.f .chk input{min-height:auto;margin-top:3px;accent-color:#D4AF37;flex:none}
+form.f .note{margin:0;font-size:13px;color:var(--mute)}
+@media(max-width:860px){form.f{grid-template-columns:1fr;padding:22px}}
+</style>
+<script is:inline>
+{
+const f = document.getElementById('sellf');
+f && f.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const v = (n) => (f.elements[n].value || '').trim();
+  const lines = ['Merhaba, telefonumu satmak istiyorum.', 'Model: ' + v('m'), v('gb') && 'Hafıza: ' + v('gb') + ' GB', v('bt') && 'Batarya sağlığı: %' + v('bt'), 'Durum: ' + v('d'), v('k'), v('n') && 'Not: ' + v('n')].filter(Boolean);
+  location.href = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n'));
+});
+}
+</script>
