@@ -48,9 +48,9 @@ import { site, wa } from '../data/site';
  #hero h1{font-size:clamp(34px,9vw,48px)}#hero p.lead{font-size:16px;margin:12px 0 16px}
  .stick{padding-bottom:86px}.hint{display:none}.tag{font-size:15px}.tag:last-child{left:auto!important;right:6%;top:72%!important}
  #hero{height:220vh}
- /* Telefonda: yazı ve numara üstte, 3D telefon altındaki alanda, WhatsApp düğmesi telefonun altında; iki düğme aynı genişlikte */
+ /* Telefonda: yazı ve numara üstte, WhatsApp düğmesi altta; 3D telefon arkada, ekran yüksekliğinin ~%60'ı kadar.
+    Kaydırınca yazı ve düğmeler solar, telefon küçülerek parçalarına ayrılır. İki düğme aynı genişlikte. */
  #hero .lead .lg{display:none}#hero .lead .sm{display:inline}
- .stage{position:relative;top:auto;bottom:auto;left:auto;right:auto;margin:0 -20px;height:auto;min-height:0;align-self:stretch}
  .cta .btn{flex:1}
  .hwa{left:20px;right:20px;bottom:96px;transform:none}
 }
@@ -69,7 +69,8 @@ const copy = document.getElementById('copy'), mob = matchMedia('(max-width:860px
 // Kareler kademeli yüklenir: önce ilk kare, kaydırma başlayınca (masaüstünde sayfa yüklenip boşta kalınca da) seyrekten sıka.
 // Telefonda kareler birer atlanarak (yarısı), hareket azaltma ya da veri tasarrufu açıkken yalnız ilk kare yüklenir.
 // Telefon 5 px büyük çizilir: kapalı telefon karede 490 px boyunda (y 235-725), ölçeğe 5 px'lik pay eklenir.
-const PH = 490, PB = 245, PLUS = 5, FR = 960, wa = document.getElementById('hwa');
+const PH = 490, PW = 236, PB = 245, PLUS = 5, FR = 960, wa = document.getElementById('hwa');
+let zoom = 0, dim = 0;
 const lite = still.matches || !!(navigator.connection && navigator.connection.saveData);
 const step = mob.matches ? 2 : 1;
 const src = (i) => i < R ? '/f/r' + String(i).padStart(3, '0') + '.webp' : '/f/f' + String(i - R + 1).padStart(3, '0') + '.webp';
@@ -99,25 +100,30 @@ else {
   }
 }
 function size() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); draw(want, true); place(r); }
-// Telefonda tuvalin altında WhatsApp düğmesine yer ayrılır; telefon kalan alanın ortasına çizilir (CSS px).
-function reserve() { return mob.matches && wa ? wa.offsetHeight + 26 : 0; }
-// WhatsApp düğmesini kapalı telefonun alt kenarının hemen altına yerleştirir (alt şeride ve ekran kenarına taşmadan).
+// Masaüstünde WhatsApp düğmesini kapalı telefonun alt kenarının hemen altına yerleştirir. Telefonda CSS'teki yerinde (altta) kalır.
 function place(r) {
   if (!wa || !r.height) return;
+  if (mob.matches) { wa.style.top = ''; wa.style.bottom = ''; return; }
   const st = wa.offsetParent ? wa.offsetParent.getBoundingClientRect().top : 0, off = r.top - st;
-  const ah = r.height - reserve(), sc = Math.min(r.width, ah) / FR * 1.3 + PLUS / PH, bottom = ah / 2 + PB * sc;
-  const top = Math.min(bottom + 14, r.height - wa.offsetHeight - (mob.matches ? 8 : 24));
+  const sc = Math.min(r.width, r.height) / FR * 1.3 + PLUS / PH, bottom = r.height / 2 + PB * sc;
+  const top = Math.min(bottom + 14, r.height - wa.offsetHeight - 24);
   wa.style.bottom = 'auto'; wa.style.top = Math.round(off + top) + 'px';
 }
 function pick(i) { for (let k = 0; k < N; k++) { for (const j of [i - k, i + k]) { if (j >= 0 && j < N && imgs[j] && imgs[j].complete && imgs[j].naturalWidth) return j; } } return -1; }
 function draw(i, force) {
   const j = pick(i); if (j < 0 || (j === cur && !force)) return; cur = j;
-  const im = imgs[j], d = cv.clientWidth ? cv.width / cv.clientWidth : 1, res = reserve() * d, ah = cv.height - res, cy = ah / 2;
-  const s = Math.min(cv.width / im.naturalWidth, ah / im.naturalHeight) * 1.3 + PLUS * d / PH;
+  const im = imgs[j], d = cv.clientWidth ? cv.width / cv.clientWidth : 1, cy = cv.height / 2;
+  let s = Math.min(cv.width / im.naturalWidth, cv.height / im.naturalHeight) * 1.3 + PLUS * d / PH, a = 1;
+  if (mob.matches) {
+    // Telefonda açılışta kapalı telefon ekran yüksekliğinin %60'ı (genişliğin %90'ını aşmadan); kaydırdıkça parçalar ekrana sığacak boyuta iner.
+    const big = Math.min(0.6 * cv.height / PH, 0.9 * cv.width / PW);
+    s = big + (s - big) * zoom;
+    a = 0.5 + 0.5 * dim; // yazı görünürken telefon soluk, yazı kayboldukça tam parlak
+  }
   const w = im.naturalWidth * s, h = im.naturalHeight * s;
-  cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.translate(cv.width / 2, cy); cx.rotate(rot); cx.drawImage(im, -w / 2, -h / 2, w, h); cx.setTransform(1, 0, 0, 1, 0, 0);
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.globalAlpha = a; cx.translate(cv.width / 2, cy); cx.rotate(rot); cx.drawImage(im, -w / 2, -h / 2, w, h); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1;
   const tb = document.querySelector('.tags'), k = cv.clientWidth / cv.width;
-  if (tb && k) { const L = Math.max(0, (cv.width - w) / 2 * k), T = Math.max(res ? 0 : 96, (cy - h / 2) * k), R = Math.min(cv.clientWidth, (cv.width + w) / 2 * k), B = Math.min(cv.clientHeight - (res ? res * k : 90), (cy + h / 2) * k); tb.style.cssText = `inset:auto;left:${L}px;top:${T}px;width:${Math.max(0, R - L)}px;height:${Math.max(0, B - T)}px`; }
+  if (tb && k) { const L = Math.max(0, (cv.width - w) / 2 * k), T = Math.max(96, (cy - h / 2) * k), R = Math.min(cv.clientWidth, (cv.width + w) / 2 * k), B = Math.min(cv.clientHeight - 90, (cy + h / 2) * k); tb.style.cssText = `inset:auto;left:${L}px;top:${T}px;width:${Math.max(0, R - L)}px;height:${Math.max(0, B - T)}px`; }
 }
 function progress() {
   const r = hero.getBoundingClientRect(), travel = r.height - innerHeight;
@@ -133,12 +139,15 @@ function update() {
   copy.style.opacity = (1 - fade).toFixed(3);
   copy.style.transform = `translateY(${(-fade * 40).toFixed(1)}px)`;
   copy.style.pointerEvents = fade > 0.9 ? 'none' : '';
+  if (wa && mob.matches) { wa.style.opacity = (1 - fade).toFixed(3); wa.style.pointerEvents = fade > 0.9 ? 'none' : ''; wa.style.visibility = fade >= 1 ? 'hidden' : ''; }
+  else if (wa) { wa.style.opacity = ''; wa.style.pointerEvents = ''; wa.style.visibility = ''; }
+  const z = Math.min(1, Math.max(0, (p - 0.15) / 0.45)), nz = z * z * (3 - 2 * z), zc = nz !== zoom || fade !== dim; zoom = nz; dim = fade;
   
   if (sp !== tp) { ticking = true; requestAnimationFrame(update); }
   const m = Math.min(1, Math.max(0, (p - 0.05) / 0.3)), me = m * m * (3 - 2 * m);
   const q = Math.min(1, Math.max(0, (p - 0.32) / 0.68));
   want = p < 0.32 ? Math.round(Math.min(1, p / 0.32) * (R - 1)) : R - 1 + Math.round(q * 71);
-  const nr = still.matches ? 0 : p * 10 * Math.PI / 180, rc = Math.abs(nr - rot) > 0.0005; rot = nr; draw(want, rc);
+  const nr = still.matches ? 0 : p * 10 * Math.PI / 180, rc = Math.abs(nr - rot) > 0.0005 || zc; rot = nr; draw(want, rc);
   
   
   
