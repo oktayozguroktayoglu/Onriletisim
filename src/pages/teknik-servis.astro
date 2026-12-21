@@ -5,16 +5,17 @@ import Trust from '../components/Trust.astro';
 import { site, wa } from '../data/site';
 const steps = [
   ['Yaz', 'Telefonunun modelini ve arızayı WhatsApp\'tan yaz; istersen fotoğraf ya da video ekle.'],
-  ['Fiyatı öğren', 'Arızaya göre fiyatı ve süreyi sana yazarız.'],
+  ['Fiyatı öğren', 'Arızayı tespit eder, ne yapılacağını, fiyatı ve süreyi sana açıkça yazarız.'],
   ['Getir', 'Uygun olduğunda telefonunu Koşuyolu Caddesi\'ndeki dükkâna getir.'],
   ['Teslim al', 'Tamir bitince haber veririz, telefonunu dükkândan alırsın.'],
 ];
 ---
-<Base title="Teknik Servis" description="Kadıköy Koşuyolu'nda telefon tamiri: ekran ve cam değişimi, batarya, şarj soketi, anakart, kamera ve kasa onarımı. Fiyatı WhatsApp'tan öğren.">
+<Base title="Teknik Servis" description="Kadıköy Koşuyolu'nda iPhone, Samsung, Xiaomi, Huawei, Oppo ve tüm marka telefonlar için teknik servis: ekran, batarya, şarj soketi, arka cam, kamera, anakart ve sıvı teması onarımı.">
   <div class="wrap page-top">
     <p class="eyebrow">Teknik Servis</p>
     <h1>Kadıköy Koşuyolu telefon tamiri</h1>
-    <p class="lead">Ekrandan bataryaya, şarj soketinden kameraya telefonunun her parçasıyla ilgileniyoruz. Arızanı seç; hazır bir WhatsApp mesajıyla fiyatını sor.</p>
+    <p class="lead">{site.brands.join(', ')} başta olmak üzere tüm marka ve model akıllı telefonlara bakıyoruz. Ekran değişiminden sıvı teması kurtarmaya, arızayı tespit edip ne yapılacağını açıkça söylüyoruz. Arızanı seç; hazır bir WhatsApp mesajıyla fiyatını sor.</p>
+    <p class="brands">Bireysel ve kurumsal cihaz onarımı</p>
   </div>
   <section style="padding-top:24px"><div class="wrap"><Parts detailed /></div></section>
   <section style="padding-top:0"><div class="wrap">
@@ -25,6 +26,7 @@ const steps = [
   <section style="padding-top:0"><div class="wrap"><Trust /></div></section>
 </Base>
 <style>
+.brands{margin:18px 0 0;color:var(--gold2);font-weight:600}
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
 .steps li{counter-increment:s;padding:24px;border-radius:18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#07090F;font:800 15px Sora,sans-serif;margin-bottom:6px}

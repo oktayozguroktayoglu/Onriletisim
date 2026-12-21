@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, nav, address, mapsUrl } from '../data/site';
+import { site, nav, address, streetAddress, mapsUrl } from '../data/site';
 
 interface Props { title: string; description: string; }
 const { title, description } = Astro.props;
@@ -16,9 +16,10 @@ const schema = {
   telephone: site.phoneE164,
   url: Astro.site?.toString(),
   image: new URL('/f/r000.webp', Astro.site).toString(),
-  address: { '@type': 'PostalAddress', streetAddress: address.split(',')[0], addressLocality: site.district, addressRegion: site.city, addressCountry: 'TR' },
-  areaServed: site.areas.map((a) => ({ '@type': 'Place', name: `${a}, ${site.district}` })),
-  priceRange: '₺₺',
+  address: { '@type': 'PostalAddress', streetAddress, postalCode: site.postalCode, addressLocality: site.district, addressRegion: site.city, addressCountry: 'TR' },
+  openingHoursSpecification: site.openingHours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
+  hasMap: site.googleMaps,
+  description: `Koşuyolu, Kadıköy'de ${site.brands.join(', ')} ve tüm marka akıllı telefonlar için teknik servis ve onarım; ekran, batarya, şarj soketi, arka cam, kamera, anakart ve sıvı teması kurtarma.`,
 };
 ---
 <!doctype html>
@@ -61,7 +62,7 @@ const schema = {
 <p><a href={`tel:${site.phoneE164}`}>{site.phone}</a>{site.hours && <><br>{site.hours}</>}</p>
 </div>
 <div class="fcol"><b>Sayfalar</b>{nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href="/hakkimizda">Hakkımızda</a></div>
-<div class="fcol"><b>Bize ulaşın</b><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a><a href={mapsUrl}>Yol tarifi</a>{site.instagram && <a href={site.instagram}>Instagram</a>}</div>
+<div class="fcol"><b>Bize ulaşın</b><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a><a href={mapsUrl}>Yol tarifi</a>{site.googleReviews && <a href={site.googleReviews}>Google'da yorum yaz</a>}{site.instagram && <a href={site.instagram}>Instagram</a>}</div>
 </div>
 <div class="wrap legal"><span>© {new Date().getFullYear()} {site.name}</span><span><a href="/kvkk">KVKK Aydınlatma Metni</a> · <a href="/cerez-politikasi">Çerez Politikası</a></span></div>
 </footer>

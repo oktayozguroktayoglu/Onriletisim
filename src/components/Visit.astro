@@ -13,11 +13,12 @@ const { heading = 'Koşuyolu Caddesi\'ndeyiz.' } = Astro.props;
       {site.email && <><dt>E-posta</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></>}
     </dl>
     <div class="cta"><a class="btn g" href={mapsUrl}>Yol tarifi al</a><a class="btn o" href={`tel:${site.phoneE164}`}>Hemen ara</a></div>
+    {site.googleReviews && <p class="small rv">Memnun kaldıysan <a href={site.googleReviews}>Google'da yorum yazabilirsin</a>.</p>}
   </div>
   <div class="areas">
-    <p class="eyebrow">Hizmet bölgemiz</p>
+    <p class="eyebrow">Yakınımızdaki semtler</p>
     <ul>{site.areas.map((a) => <li>{a}</li>)}</ul>
-    <p class="small">Kadıköy'ün bu semtlerine yakınız; telefonunu getirmeden önce WhatsApp'tan yazabilirsin.</p>
+    <p class="small">Bu semtlerdensen dükkân çok yakın; telefonunu getirmeden önce WhatsApp'tan yazabilirsin.</p>
   </div>
 </div>
 <style>

@@ -3,8 +3,8 @@ import { site } from '../data/site';
 ---
 <div class="trust">
   <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.6" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>IMEI kayıtlı cihazlar</h3><p>Aldığın telefonun IMEI kaydını e-Devlet'teki IMEI sorgulama ekranından kendin de kontrol edebilirsin.</p></div>
-  <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.6" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg><h3>Önce fiyat, sonra tamir</h3><p>{site.warranty || 'Arızayı yazarsın, fiyatı WhatsApp\'tan öğrenirsin; karar senin.'}</p></div>
-  <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.6" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg><h3>WhatsApp'tan hızlı cevap</h3><p>Fotoğraf ya da video gönder, arızaya birlikte bakalım. {site.googleReviews && <a href={site.googleReviews}>Google yorumlarımızı oku</a>}</p></div>
+  <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.6" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg><h3>Önce fiyat, sonra tamir</h3><p>{site.warranty || 'Arızayı tespit eder, ne yapılacağını ve fiyatı açıkça söyleriz; karar senin.'}</p></div>
+  <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.6" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg><h3>WhatsApp'tan hızlı cevap</h3><p>Fotoğraf ya da video gönder, arızaya birlikte bakalım. {site.googleMaps && <a href={site.googleMaps}>Google Haritalar'da bizi gör</a>}</p></div>
 </div>
 <style>
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
