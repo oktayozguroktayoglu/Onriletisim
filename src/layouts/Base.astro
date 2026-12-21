@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import { site, nav, address, streetAddress, mapsUrl } from '../data/site';
 
-interface Props { title: string; description: string; }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; mbarOnScroll?: boolean; }
+const { title, description, mbarOnScroll = false } = Astro.props;
 const fullTitle = title === site.name ? `${site.name} | Koşuyolu Kadıköy Telefon Tamiri ve Satışı` : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -80,7 +80,17 @@ matchMedia('(min-width:861px)').addEventListener('change', (e) => { if (e.matche
 </div>
 <div class="wrap legal"><span>© {new Date().getFullYear()} {site.name}</span><span><a href="/kvkk">KVKK Aydınlatma Metni</a> · <a href="/cerez-politikasi">Çerez Politikası</a></span></div>
 </footer>
-<nav class="mbar" aria-label="Hızlı iletişim"><a class="btn o" href={`tel:${site.phoneE164}`}>Ara</a><a class="btn g" href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a><a class="btn o" href={mapsUrl}>Yol Tarifi</a></nav>
+<nav class:list={["mbar", { late: mbarOnScroll }]} id="mbar" aria-label="Hızlı iletişim"><a class="btn o" href={`tel:${site.phoneE164}`}>Ara</a><a class="btn g" href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a><a class="btn o" href={mapsUrl}>Yol Tarifi</a></nav>
+{mbarOnScroll && <script is:inline>
+{
+// Telefondaki alt şerit sayfa açılışında gizli; 40 px aşağı kaydırınca görünür, en üste dönünce yine gizlenir. JS yoksa şerit hep görünür.
+const b = document.getElementById('mbar');
+let t = false;
+const f = () => { t = false; b.classList.toggle('on', scrollY > 40); };
+f();
+addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(f); } }, { passive: true });
+}
+</script>}
 </body>
 </html>
 
@@ -100,6 +110,7 @@ nav.top .wa{min-height:42px;border-radius:999px;padding:0 18px;font-size:14px}
 .legal a{color:var(--mute)}
 .mbar{display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:30;gap:8px;padding:8px;border-radius:18px;background:rgba(7,9,15,.94);border:1px solid rgba(212,175,55,.4)}
 .mbar a{flex:1;min-height:46px;font-size:14px;padding:0}
+@media (scripting:enabled){.mbar.late{transform:translateY(calc(100% + 16px));opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility 0s .25s}.mbar.late.on{transform:none;opacity:1;visibility:visible;transition:transform .25s,opacity .25s}}
 .mtog{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(212,175,55,.55);background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .mtog .bars,.mtog .bars::before,.mtog .bars::after{display:block;width:16px;height:2px;border-radius:2px;background:var(--gold2);position:relative;transition:transform .2s,background .2s}
 .mtog .bars::before,.mtog .bars::after{content:"";position:absolute;left:0}.mtog .bars::before{top:-5px}.mtog .bars::after{top:5px}
