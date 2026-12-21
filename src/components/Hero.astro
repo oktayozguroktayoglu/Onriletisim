@@ -6,7 +6,7 @@ import { site, wa } from '../data/site';
 <div class="copy" id="copy">
 <p class="eyebrow">Koşuyolu · Kadıköy</p>
 <h1>Teknolojiye bir tık daha yakın.</h1>
-<p class="lead">Telefon tamiri, ikinci el ve sıfır telefon, aksesuar. Her parçasını tanıyoruz; arızanı yaz, fiyatı WhatsApp'tan öğren.</p>
+<p class="lead"><span class="lg">Telefon tamiri, ikinci el ve sıfır telefon, aksesuar. Her parçasını tanıyoruz; arızanı yaz, fiyatı WhatsApp'tan öğren.</span><span class="sm">Tamir, ikinci el ve sıfır telefon, aksesuar. Arızanı yaz, fiyatı WhatsApp'tan öğren.</span></p>
 <div class="cta"><a class="btn o" href={`tel:${site.phoneE164}`}>{site.phone}</a></div>
 <p class="hint" id="hint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>Kaydır, telefonu aç</p>
 </div>
@@ -40,14 +40,19 @@ import { site, wa } from '../data/site';
 .tags{position:absolute;inset:0;pointer-events:none}
 .tag{position:absolute;padding:6px 12px;border-radius:999px;background:rgba(7,9,15,.82);border:1px solid rgba(212,175,55,.5);font-size:16px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
 .tag.on{opacity:1;transform:none}
+#hero .lead .sm{display:none}
 /* WhatsApp düğmesi telefonun altında; yeri JS ile telefonun alt kenarına göre ayarlanır (JS yoksa sahnenin altında kalır) */
 .hwa{position:absolute;left:50%;bottom:40px;z-index:2;transform:translateX(-50%);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 @media(max-width:860px){
  .stick{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:start;gap:8px;padding-top:84px}
  #hero h1{font-size:clamp(34px,9vw,48px)}#hero p.lead{font-size:16px;margin:12px 0 16px}
- .stick{padding-bottom:86px}.hint{display:none}.stage{height:100%;min-height:0}.tag{font-size:15px}.tag:last-child{left:auto!important;right:6%;top:72%!important}
+ .stick{padding-bottom:86px}.hint{display:none}.tag{font-size:15px}.tag:last-child{left:auto!important;right:6%;top:72%!important}
  #hero{height:220vh}
- .hwa{bottom:96px}
+ /* Telefonda: yazı ve numara üstte, 3D telefon altındaki alanda, WhatsApp düğmesi telefonun altında; iki düğme aynı genişlikte */
+ #hero .lead .lg{display:none}#hero .lead .sm{display:inline}
+ .stage{position:relative;top:auto;bottom:auto;left:auto;right:auto;margin:0 -20px;height:auto;min-height:0;align-self:stretch}
+ .cta .btn{flex:1}
+ .hwa{left:20px;right:20px;bottom:96px;transform:none}
 }
 /* Hareket azaltma ya da veri tasarrufu: tek kare, kaydırma animasyonu yok */
 #hero.static{height:auto}#hero.static .stick{position:relative}#hero.static .hint,#hero.static .tags{display:none}
@@ -94,21 +99,25 @@ else {
   }
 }
 function size() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); draw(want, true); place(r); }
+// Telefonda tuvalin altında WhatsApp düğmesine yer ayrılır; telefon kalan alanın ortasına çizilir (CSS px).
+function reserve() { return mob.matches && wa ? wa.offsetHeight + 26 : 0; }
 // WhatsApp düğmesini kapalı telefonun alt kenarının hemen altına yerleştirir (alt şeride ve ekran kenarına taşmadan).
 function place(r) {
   if (!wa || !r.height) return;
-  const sc = Math.min(r.width, r.height) / FR * 1.3 + PLUS / PH, bottom = r.height / 2 + PB * sc;
-  const top = Math.min(bottom + 14, r.height - wa.offsetHeight - (mob.matches ? 96 : 24));
-  wa.style.bottom = 'auto'; wa.style.top = Math.round(top) + 'px';
+  const st = wa.offsetParent ? wa.offsetParent.getBoundingClientRect().top : 0, off = r.top - st;
+  const ah = r.height - reserve(), sc = Math.min(r.width, ah) / FR * 1.3 + PLUS / PH, bottom = ah / 2 + PB * sc;
+  const top = Math.min(bottom + 14, r.height - wa.offsetHeight - (mob.matches ? 8 : 24));
+  wa.style.bottom = 'auto'; wa.style.top = Math.round(off + top) + 'px';
 }
 function pick(i) { for (let k = 0; k < N; k++) { for (const j of [i - k, i + k]) { if (j >= 0 && j < N && imgs[j] && imgs[j].complete && imgs[j].naturalWidth) return j; } } return -1; }
 function draw(i, force) {
   const j = pick(i); if (j < 0 || (j === cur && !force)) return; cur = j;
-  const im = imgs[j], d = cv.clientWidth ? cv.width / cv.clientWidth : 1, s = Math.min(cv.width / im.naturalWidth, cv.height / im.naturalHeight) * 1.3 + PLUS * d / PH;
+  const im = imgs[j], d = cv.clientWidth ? cv.width / cv.clientWidth : 1, res = reserve() * d, ah = cv.height - res, cy = ah / 2;
+  const s = Math.min(cv.width / im.naturalWidth, ah / im.naturalHeight) * 1.3 + PLUS * d / PH;
   const w = im.naturalWidth * s, h = im.naturalHeight * s;
-  cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.translate(cv.width / 2, cv.height / 2); cx.rotate(rot); cx.drawImage(im, -w / 2, -h / 2, w, h); cx.setTransform(1, 0, 0, 1, 0, 0);
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.translate(cv.width / 2, cy); cx.rotate(rot); cx.drawImage(im, -w / 2, -h / 2, w, h); cx.setTransform(1, 0, 0, 1, 0, 0);
   const tb = document.querySelector('.tags'), k = cv.clientWidth / cv.width;
-  if (tb && k) { const L = Math.max(0, (cv.width - w) / 2 * k), T = Math.max(96, (cv.height - h) / 2 * k), R = Math.min(cv.clientWidth, (cv.width + w) / 2 * k), B = Math.min(cv.clientHeight - 90, (cv.height + h) / 2 * k); tb.style.cssText = `inset:auto;left:${L}px;top:${T}px;width:${Math.max(0, R - L)}px;height:${Math.max(0, B - T)}px`; }
+  if (tb && k) { const L = Math.max(0, (cv.width - w) / 2 * k), T = Math.max(res ? 0 : 96, (cy - h / 2) * k), R = Math.min(cv.clientWidth, (cv.width + w) / 2 * k), B = Math.min(cv.clientHeight - (res ? res * k : 90), (cy + h / 2) * k); tb.style.cssText = `inset:auto;left:${L}px;top:${T}px;width:${Math.max(0, R - L)}px;height:${Math.max(0, B - T)}px`; }
 }
 function progress() {
   const r = hero.getBoundingClientRect(), travel = r.height - innerHeight;
