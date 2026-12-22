@@ -1,0 +1,111 @@
+---
+// Ana sayfadaki "Kılıf ve aksesuar" bölümü: sekmeler (Kılıf, Kırılmaz cam, Şarj, Kulaklık, Akıllı saat)
+// ve her sekmede WhatsApp'tan "Sor" kartları. Veriler: src/data/cases.ts
+import { shelves } from '../data/cases';
+import { wa } from '../data/site';
+import CaseArt from './CaseArt.astro';
+import AccArt from './AccArt.astro';
+---
+<div class="acc" data-acc>
+  <div class="acchead">
+    <div><p class="eyebrow">Kılıf ve aksesuar</p><h2>Yeni de olsa eski de, telefonuna uygun kılıf burada.</h2></div>
+    <p class="lead">Telefonunu yeni aldıysan, tamirden yeni çıktıysa ya da yıllardır aynı telefonu kullanıyorsan: kılıfı, kırılmaz camı ve şarj aleti dükkânda.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Aksesuar türü">
+    {shelves.map((s, i) => (
+      <button type="button" role="tab" id={`acct-${s.id}`} aria-controls={`accp-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? '0' : '-1'}>{s.tab}</button>
+    ))}
+  </div>
+
+  {shelves.map((s, i) => (
+    <div class="panel" role="tabpanel" id={`accp-${s.id}`} aria-labelledby={`acct-${s.id}`} hidden={i !== 0}>
+      <ul class="shelf">{s.items.map((it, j) => (
+        <li><a href={wa(it.q)} data-src={`${s.id}:${it.title}`} target="_blank" rel="noopener">
+          <span class="art">{it.photo
+            ? <img src={it.photo} alt={it.title} loading="lazy" width="240" height="440">
+            : it.art.kind === 'case'
+              ? <CaseArt layout={it.art.layout} color={it.art.color} id={`${s.id}${j}`} />
+              : <AccArt art={it.art} id={`${s.id}${j}`} />}</span>
+          <small>{it.small}</small><b>{it.title}</b><em>{s.cta}</em>
+        </a></li>
+      ))}</ul>
+      <p class="other">{s.note.text} <a href={wa(s.note.q)} data-src={`${s.id}:diger`} target="_blank" rel="noopener">{s.note.link}</a></p>
+    </div>
+  ))}
+
+  <p class="allp"><a href="/aksesuar">Tüm aksesuarlar →</a></p>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-acc]')) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const show = (t: HTMLButtonElement, focus = false) => {
+      for (const x of tabs) {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        const p = root.querySelector<HTMLElement>('#' + x.getAttribute('aria-controls'));
+        if (p) p.hidden = !on;
+      }
+      if (focus) t.focus();
+      const bar = t.parentElement;
+      if (bar && bar.scrollWidth > bar.clientWidth) {
+        const left = t.getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        bar.scrollTo({ left: Math.max(0, left - (bar.clientWidth - t.offsetWidth) / 2), behavior: reduce ? 'auto' : 'smooth' });
+      }
+    };
+    root.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest<HTMLButtonElement>('[role="tab"]');
+      if (t) show(t);
+    });
+    root.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+      if (i < 0) return;
+      const n = e.key === 'ArrowRight' ? tabs[(i + 1) % tabs.length]
+        : e.key === 'ArrowLeft' ? tabs[(i - 1 + tabs.length) % tabs.length]
+        : e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs[tabs.length - 1] : null;
+      if (n) { e.preventDefault(); show(n, true); }
+    });
+  }
+</script>
+
+<style>
+.acc{padding:32px;border-radius:26px;border:1px solid var(--line);background:radial-gradient(circle at 90% 0%,rgba(212,175,55,.10),transparent 55%),var(--panel)}
+.acchead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 40px;align-items:end;margin-bottom:24px}
+.acchead h2{font-size:clamp(26px,3.2vw,38px);letter-spacing:-.5px;margin:6px 0 0}
+.acchead .lead{margin:0;color:var(--soft);font-size:16px}
+.tabs{display:flex;gap:8px;margin:0 0 18px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--soft);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+.tabs button:hover{border-color:var(--gold);color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#1E1B21}
+.tabs button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.shelf a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;height:100%;padding:18px 12px 16px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.shelf a:hover{border-color:var(--gold);transform:translateY(-3px)}
+.art{display:block;width:76px;height:140px;margin-bottom:12px}
+.art :global(svg),.art img{display:block;width:100%;height:100%;object-fit:contain}
+.shelf small{font-size:12px;color:var(--mute);line-height:1.35}
+.shelf b{font-family:Sora,sans-serif;font-size:15px;line-height:1.25}
+.shelf em{font-style:normal;color:var(--gold2);font-weight:700;font-size:13px;margin-top:auto;padding-top:8px}
+.other{margin:18px 0 0;color:var(--soft);font-size:15px}
+.other a{color:var(--gold2);font-weight:700;text-decoration:none;white-space:nowrap}
+.allp{margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+.allp a{color:var(--gold2);font-weight:700;text-decoration:none}
+@media (max-width:980px){
+  .acchead{grid-template-columns:1fr}
+  .shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -32px;padding:2px 32px 6px;scrollbar-width:none}
+  .shelf::-webkit-scrollbar{display:none}
+  .shelf li{flex:0 0 150px;scroll-snap-align:start}
+  .tabs{margin:0 -32px 18px;padding:0 32px}
+}
+@media (max-width:560px){
+  .acc{padding:22px 18px}
+  .shelf{margin:0 -18px;padding:2px 18px 6px}
+  .shelf li{flex-basis:136px}
+  .tabs{margin:0 -18px 16px;padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){.shelf a,.tabs button{transition:none}.shelf a:hover{transform:none}}
+</style>

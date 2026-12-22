@@ -1,21 +1,61 @@
-// Ana sayfadaki "kılıf vitrini": her markanın en üst modeli.
-// photo: Onur Bey gerçek kılıf fotoğrafı gönderince public/ altına koyup yolunu yazın (ör. '/kilif/iphone.webp');
-// boşsa modelin kamera yerleşimini gösteren logosuz çizim kullanılır.
+// Ana sayfadaki "Kılıf ve aksesuar" vitrini: sekmeler ve her sekmedeki kartlar.
+// Her kart WhatsApp'ı kendi hazır mesajıyla açar (q). İstatistikte "<sekme>:<başlık>" olarak sayılır.
+// photo: Onur Bey gerçek ürün fotoğrafı gönderince public/ altına koyup yolunu yazın (ör. '/aksesuar/iphone-kilif.webp');
+// boşsa logosuz çizim kullanılır.
 export type Layout = 'plateau' | 'column' | 'round' | 'squircle' | 'corner';
-export type CaseItem = { brand: string; model: string; layout: Layout; color: string; photo?: string };
 
-export const cases: CaseItem[] = [
-  { brand: 'Apple', model: 'iPhone 18 Pro Max', layout: 'plateau', color: '#7A2E3B' },
-  { brand: 'Samsung', model: 'Galaxy S26 Ultra', layout: 'column', color: '#2F3D52' },
-  { brand: 'Xiaomi', model: 'Xiaomi 17 Ultra', layout: 'round', color: '#B9B1A3' },
-  { brand: 'Huawei', model: 'Mate 80 Pro', layout: 'squircle', color: '#38594A' },
-  { brand: 'OPPO', model: 'Find X9 Pro', layout: 'corner', color: '#55477A' },
+export type Art =
+  | { kind: 'case'; layout: Layout; color: string }
+  | { kind: 'glass'; color: string; notch: 'island' | 'hole' }
+  | { kind: 'adapter' | 'cable-c' | 'cable-l' | 'powerbank' | 'buds' | 'wired' | 'watch' | 'band' };
+
+export type ShelfItem = { small: string; title: string; q: string; art: Art; photo?: string };
+export type Shelf = { id: string; tab: string; cta: string; items: ShelfItem[]; note: { text: string; link: string; q: string } };
+
+// Her markanın şu anki en üst modeli (Aralık 2026). Yeni model çıkınca buradan değiştirin.
+const flagships: { brand: string; model: string; layout: Layout; color: string; notch: 'island' | 'hole' }[] = [
+  { brand: 'Apple', model: 'iPhone 18 Pro Max', layout: 'plateau', color: '#7A2E3B', notch: 'island' },
+  { brand: 'Samsung', model: 'Galaxy S26 Ultra', layout: 'column', color: '#2F3D52', notch: 'hole' },
+  { brand: 'Xiaomi', model: 'Xiaomi 17 Ultra', layout: 'round', color: '#B9B1A3', notch: 'hole' },
+  { brand: 'Huawei', model: 'Mate 80 Pro', layout: 'squircle', color: '#38594A', notch: 'island' },
+  { brand: 'OPPO', model: 'Find X9 Pro', layout: 'corner', color: '#55477A', notch: 'hole' },
 ];
 
-// Kılıf dışındaki aksesuarlar: her biri kendi WhatsApp sorusuyla
-export const extras = [
-  { t: 'Kırılmaz cam', q: 'Merhaba, ... modelim için kırılmaz cam var mı?' },
-  { t: 'Şarj aleti ve kablo', q: 'Merhaba, ... modelim için şarj aleti / kablo var mı?' },
-  { t: 'Kulaklık', q: 'Merhaba, kulaklık bakıyorum. Hangi modeller var?' },
-  { t: 'Powerbank', q: 'Merhaba, powerbank bakıyorum. Hangi modeller var?' },
+export const shelves: Shelf[] = [
+  {
+    id: 'kilif', tab: 'Kılıf', cta: 'Kılıfı sor →',
+    items: flagships.map((f) => ({ small: f.brand, title: f.model, q: `Merhaba, ${f.model} kılıfınız var mı?`, art: { kind: 'case', layout: f.layout, color: f.color } })),
+    note: { text: 'Listede olmayan ya da eski bir model mi?', link: 'Modelini yaz, soralım →', q: 'Merhaba, ... modeline kılıf var mı?' },
+  },
+  {
+    id: 'cam', tab: 'Kırılmaz cam', cta: 'Camı sor →',
+    items: flagships.map((f) => ({ small: f.brand, title: f.model, q: `Merhaba, ${f.model} için kırılmaz cam var mı?`, art: { kind: 'glass', color: f.color, notch: f.notch } })),
+    note: { text: 'Kırılmaz camı dükkânda yerinde takıyoruz. Başka bir model mi?', link: 'Modelini yaz, soralım →', q: 'Merhaba, ... modelim için kırılmaz cam var mı?' },
+  },
+  {
+    id: 'sarj', tab: 'Şarj ve powerbank', cta: 'Sor →',
+    items: [
+      { small: 'Adaptör', title: 'Hızlı şarj adaptörü', q: 'Merhaba, hızlı şarj adaptörü bakıyorum. Telefonum: ...', art: { kind: 'adapter' } },
+      { small: 'Android, iPhone 15 ve sonrası', title: 'Type-C kablo', q: 'Merhaba, Type-C şarj kablosu bakıyorum.', art: { kind: 'cable-c' } },
+      { small: 'iPhone 14 ve öncesi', title: 'Lightning kablo', q: 'Merhaba, iPhone için Lightning şarj kablosu bakıyorum.', art: { kind: 'cable-l' } },
+      { small: 'Taşınabilir şarj', title: 'Powerbank', q: 'Merhaba, powerbank bakıyorum. Hangi modeller var?', art: { kind: 'powerbank' } },
+    ],
+    note: { text: 'Hangisi telefonuna uyar, emin değil misin?', link: 'Modelini yaz, soralım →', q: 'Merhaba, ... modelim için şarj aleti / kablo bakıyorum. Hangisi uyar?' },
+  },
+  {
+    id: 'kulaklik', tab: 'Kulaklık', cta: 'Sor →',
+    items: [
+      { small: 'Kablosuz', title: 'Bluetooth kulaklık', q: 'Merhaba, Bluetooth kulaklık bakıyorum. Hangi modeller var?', art: { kind: 'buds' } },
+      { small: 'Kablolu', title: 'Kablolu kulaklık', q: 'Merhaba, kablolu kulaklık bakıyorum. Telefonum: ...', art: { kind: 'wired' } },
+    ],
+    note: { text: 'Aradığın kulaklığı göremedin mi?', link: 'Yaz, soralım →', q: 'Merhaba, kulaklık bakıyorum: ...' },
+  },
+  {
+    id: 'saat', tab: 'Akıllı saat', cta: 'Sor →',
+    items: [
+      { small: 'Saat', title: 'Akıllı saat', q: 'Merhaba, akıllı saat bakıyorum. Hangi modeller var?', art: { kind: 'watch' } },
+      { small: 'Kordon', title: 'Saat kordonu', q: 'Merhaba, ... saatim için kordon var mı?', art: { kind: 'band' } },
+    ],
+    note: { text: 'Saatinin modelini yaz, uyan kordonu soralım.', link: 'WhatsApp\'tan yaz →', q: 'Merhaba, ... saatim için kordon bakıyorum.' },
+  },
 ];
