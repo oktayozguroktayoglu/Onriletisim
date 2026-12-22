@@ -1,0 +1,28 @@
+---
+// Logosuz kılıf çizimi: arka yüz, modelin kamera yerleşimiyle.
+import type { Layout } from '../data/cases';
+interface Props { layout: Layout; color: string; id: string }
+const { layout, color, id } = Astro.props;
+type L = [number, number, number];
+const lens: Record<Layout, { mod: string; lenses: L[]; flash: [number, number] }> = {
+  plateau:  { mod: '<rect x="13" y="12" width="94" height="46" rx="13"/>', lenses: [[31, 26, 9], [31, 46, 9], [50, 36, 9]], flash: [88, 26] },
+  column:   { mod: '', lenses: [[30, 26, 9], [30, 47, 9], [30, 68, 9], [49, 30, 5]], flash: [49, 44] },
+  round:    { mod: '<circle cx="60" cy="50" r="34"/>', lenses: [[60, 33, 10], [43, 55, 9], [77, 55, 9]], flash: [60, 72] },
+  squircle: { mod: '<rect x="28" y="16" width="64" height="64" rx="24"/>', lenses: [[47, 36, 9], [73, 36, 9], [60, 60, 9]], flash: [79, 64] },
+  corner:   { mod: '<rect x="13" y="12" width="56" height="56" rx="16"/>', lenses: [[30, 29, 8.5], [52, 29, 8.5], [30, 51, 8.5], [52, 51, 6]], flash: [60, 60] },
+};
+const L = lens[layout];
+---
+<svg viewBox="0 0 120 220" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+  </defs>
+  <rect x="6" y="4" width="108" height="212" rx="22" fill={color}/>
+  <rect x="6" y="4" width="108" height="212" rx="22" fill={`url(#g${id})`}/>
+  <rect x="7.5" y="5.5" width="105" height="209" rx="20.5" fill="none" stroke="#fff" stroke-opacity=".18"/>
+  {L.mod && <g fill="#000" fill-opacity=".28" stroke="#fff" stroke-opacity=".14" set:html={L.mod} />}
+  {L.lenses.map(([x, y, r]) => (
+    <g><circle cx={x} cy={y} r={r + 2.2} fill="#000" fill-opacity=".35"/><circle cx={x} cy={y} r={r} fill="#15131A" stroke="#fff" stroke-opacity=".28"/><circle cx={x - r * .3} cy={y - r * .3} r={r * .22} fill="#fff" fill-opacity=".35"/></g>
+  ))}
+  <circle cx={L.flash[0]} cy={L.flash[1]} r="3.2" fill="#F0DC9E" fill-opacity=".75"/>
+</svg>
