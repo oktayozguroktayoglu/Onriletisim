@@ -18,7 +18,7 @@ import { site } from '../data/site';
       <p class="eyebrow">Dükkân</p>
       <h2>Teknik servis, vitrin ve aksesuar tek dükkânda.</h2>
       <p class="lead">Koşuyolu Caddesi'ndeki dükkânımızda telefonunu tamir ediyor, ikinci el ve sıfır telefon satıyor, kılıftan kulaklığa aksesuar buluyoruz.</p>
-      <span class="sig">{site.owner}</span>
+      <img class="sig" src="/imza.svg" alt={site.owner} width="220" height="52" loading="lazy">
     </div>
     <div class="pills">
       <a href="/teknik-servis"><b>Teknik servis</b><span>Ekran, batarya, şarj soketi, kamera, anakart</span></a>
@@ -54,7 +54,7 @@ import { site } from '../data/site';
 .shop{padding-top:40px}
 .shop-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .lead{font-size:18px;color:#C9C4B8;margin:20px 0 0;max-width:520px}
-.sig{display:block;margin-top:18px;font-family:'Great Vibes',cursive;font-size:52px;color:var(--gold);line-height:1}
+.sig{display:block;margin-top:22px;width:220px;height:auto}
 .pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .pills a{display:flex;flex-direction:column;gap:6px;padding:24px;min-height:140px;justify-content:flex-end;border-radius:20px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);transition:border-color .2s}
 .pills a:hover{border-color:var(--gold)}.pills b{font-family:Sora,sans-serif;font-size:19px}.pills span{color:var(--mute);font-size:14px}

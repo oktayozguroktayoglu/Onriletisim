@@ -14,7 +14,7 @@ import { site } from '../data/site';
       <p>Telefonunun ekranı kırıldığında, bataryası bittiğinde ya da yeni bir telefon aradığında aynı yere gelebilirsin. Fiyatı önceden WhatsApp'tan sorabilir, kararını ona göre verebilirsin.</p>
       <p>Teknik serviste {site.brands.join(', ')} başta olmak üzere tüm marka ve model akıllı telefonlara bakıyoruz. Arızayı tespit ettikten sonra ne yapılacağını açıkça anlatıyor, bireysel ve kurumsal cihazları onarıyoruz.</p>
       <p>Sattığımız cihazların IMEI kaydını sen de e-Devlet'ten kontrol edebilirsin.</p>
-      <span class="sig">{site.owner}</span>
+      <img class="sig" src="/imza.svg" alt={site.owner} width="220" height="52" loading="lazy">
     </div>
     <img src="/f/r000.webp" alt="ONR İletişim yazılı telefon" width="480" height="480" loading="lazy">
   </div></section>
@@ -23,7 +23,7 @@ import { site } from '../data/site';
 <style>
 .about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
 .big{font-size:22px;line-height:1.5;color:var(--ink)!important}
-.sig{display:block;margin-top:18px;font-family:'Great Vibes',cursive;font-size:54px;color:var(--gold);line-height:1}
+.sig{display:block;margin-top:22px;width:220px;height:auto}
 img{width:100%;height:auto;max-width:480px;justify-self:center}
 @media(max-width:860px){.about{grid-template-columns:1fr}}
 </style>
