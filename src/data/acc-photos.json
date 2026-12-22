@@ -1,10 +1,34 @@
 {
-  "sarj-adaptor": { "pexels": 4097206, "alt": "Beyaz telefon şarj adaptörü" },
-  "sarj-typec": { "pexels": 3921713, "alt": "Örgülü siyah Type-C (USB-C) şarj kablosu" },
-  "sarj-lightning": { "pexels": 914912, "alt": "Beyaz Lightning şarj kablosu" },
-  "sarj-powerbank": { "pexels": 19495448, "alt": "Elde tutulan mavi powerbank" },
-  "kulaklik-bt": { "pexels": 29407272, "alt": "Şarj kutusunda siyah Bluetooth kulaklıklar" },
-  "kulaklik-kablolu": { "pexels": 31285529, "alt": "Beyaz kablolu kulaklık" },
-  "saat": { "pexels": 4914597, "alt": "Bilekte akıllı saat" },
-  "saat-kordon": { "pexels": 12636163, "alt": "Kırmızı kordonlu akıllı saat" }
+  "sarj-adaptor": {
+    "pexels": 4097206,
+    "alt": "Beyaz telefon şarj adaptörü"
+  },
+  "sarj-typec": {
+    "pexels": 3921713,
+    "alt": "Örgülü siyah Type-C (USB-C) şarj kablosu"
+  },
+  "sarj-lightning": {
+    "pexels": 914912,
+    "alt": "Beyaz Lightning şarj kablosu"
+  },
+  "sarj-powerbank": {
+    "pexels": 19495448,
+    "alt": "Elde tutulan mavi powerbank"
+  },
+  "kulaklik-bt": {
+    "pexels": 29407272,
+    "alt": "Şarj kutusunda siyah Bluetooth kulaklıklar"
+  },
+  "kulaklik-kablolu": {
+    "pexels": 31285529,
+    "alt": "Beyaz kablolu kulaklık"
+  },
+  "saat": {
+    "pexels": 14691505,
+    "alt": "Siyah kasalı, mavi kordonlu akıllı saat"
+  },
+  "saat-kordon": {
+    "pexels": 12636163,
+    "alt": "Kırmızı kordonlu akıllı saat"
+  }
 }

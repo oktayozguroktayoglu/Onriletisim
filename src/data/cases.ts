@@ -1,7 +1,11 @@
 // Ana sayfadaki "Kılıf ve aksesuar" vitrini: sekmeler ve her sekmedeki kartlar.
 // Her kart WhatsApp'ı kendi hazır mesajıyla açar (q). İstatistikte "<sekme>:<başlık>" olarak sayılır.
-// photo: Onur Bey gerçek ürün fotoğrafı gönderince public/ altına koyup yolunu yazın (ör. '/aksesuar/iphone-kilif.webp');
-// boşsa logosuz çizim kullanılır.
+// Kartın görseli, öncelik sırasıyla:
+//  1. Onur Bey'in dükkânda çektiği fotoğraf: public/urun/<sekme>-<kart başlığı>.webp, Türkçe harfsiz ve tireli
+//     (ör. kilif-iphone-18-pro-max, cam-galaxy-s26-ultra, sarj-powerbank, saat-akilli-saat).
+//     Hazırlamak için: node scripts/urun-foto.mjs <fotoğraf> <anahtar>
+//  2. img: Pexels fotoğrafı (temsilî, derlemede indirilir)
+//  3. Logosuz çizim (art)
 export type Layout = 'plateau' | 'column' | 'round' | 'squircle' | 'corner';
 
 export type Art =
@@ -9,9 +13,10 @@ export type Art =
   | { kind: 'glass'; color: string; notch: 'island' | 'hole' }
   | { kind: 'adapter' | 'cable-c' | 'cable-l' | 'powerbank' | 'buds' | 'wired' | 'watch' | 'band' };
 
-// img: src/data/acc-photos.json anahtarı (Pexels fotoğrafı, derlemede indirilir); yoksa çizim kullanılır
-export type ShelfItem = { small: string; title: string; q: string; art: Art; photo?: string; img?: string };
-export type Shelf = { id: string; tab: string; desc: string; cta: string; items: ShelfItem[]; note: { text: string; link: string; q: string } };
+// img: src/data/acc-photos.json anahtarı (Pexels fotoğrafı)
+export type ShelfItem = { small: string; title: string; q: string; art: Art; img?: string };
+// alt: dükkân fotoğrafının alt metninde başlığa eklenecek söz ("iPhone 18 Pro Max kılıfı")
+export type Shelf = { id: string; tab: string; desc: string; cta: string; alt?: string; items: ShelfItem[]; note: { text: string; link: string; q: string } };
 
 // Her markanın şu anki en üst modeli (Aralık 2026). Yeni model çıkınca buradan değiştirin.
 const flagships: { brand: string; model: string; layout: Layout; color: string; notch: 'island' | 'hole' }[] = [
@@ -24,13 +29,13 @@ const flagships: { brand: string; model: string; layout: Layout; color: string; 
 
 export const shelves: Shelf[] = [
   {
-    id: 'kilif', tab: 'Kılıf', cta: 'Kılıfı sor →',
+    id: 'kilif', tab: 'Kılıf', cta: 'Kılıfı sor →', alt: 'kılıfı',
     desc: 'Popüler modeller için şeffaf, silikon ve cüzdan kılıflar.',
     items: flagships.map((f) => ({ small: f.brand, title: f.model, q: `Merhaba, ${f.model} kılıfınız var mı?`, art: { kind: 'case', layout: f.layout, color: f.color } })),
     note: { text: 'Listede olmayan ya da eski bir model mi?', link: 'Modelini yaz, soralım →', q: 'Merhaba, ... modeline kılıf var mı?' },
   },
   {
-    id: 'cam', tab: 'Kırılmaz cam', cta: 'Camı sor →',
+    id: 'cam', tab: 'Kırılmaz cam', cta: 'Camı sor →', alt: 'kırılmaz camı',
     desc: 'Ekran koruyucu kırılmaz camlar.',
     items: flagships.map((f) => ({ small: f.brand, title: f.model, q: `Merhaba, ${f.model} için kırılmaz cam var mı?`, art: { kind: 'glass', color: f.color, notch: f.notch } })),
     note: { text: 'Kırılmaz camı dükkânda yerinde takıyoruz. Başka bir model mi?', link: 'Modelini yaz, soralım →', q: 'Merhaba, ... modelim için kırılmaz cam var mı?' },

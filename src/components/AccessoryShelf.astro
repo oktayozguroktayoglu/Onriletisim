@@ -7,7 +7,7 @@ import { shelves } from '../data/cases';
 import { wa } from '../data/site';
 import CaseArt from './CaseArt.astro';
 import AccArt from './AccArt.astro';
-import { accPhoto } from '../data/photos';
+import { accPhoto, shopPhoto } from '../data/photos';
 interface Props { head?: boolean; all?: boolean; details?: boolean }
 const { head = true, all = true, details = false } = Astro.props;
 ---
@@ -25,28 +25,33 @@ const { head = true, all = true, details = false } = Astro.props;
     ))}
   </div>
 
-  {shelves.map((s, i) => (
+  {shelves.map((s, i) => {
+    // Görsel sırası: Onur Bey'in dükkân fotoğrafı > Pexels fotoğrafı (temsilî) > logosuz çizim
+    const cards = s.items.map((it) => {
+      const shop = shopPhoto(s.id, it.title, s.alt ? `${it.title} ${s.alt}` : it.title);
+      return { it, shop, pex: shop ? null : accPhoto(it.img) };
+    });
+    return (
     <div class="panel" role="tabpanel" id={`accp-${s.id}`} aria-labelledby={`acct-${s.id}`} hidden={i !== 0}>
       {details && <p class="desc">{s.desc}</p>}
-      <ul class="shelf">{s.items.map((it, j) => {
-        const ph = accPhoto(it.img);
+      <ul class="shelf">{cards.map(({ it, shop, pex }, j) => {
+        const ph = shop ?? pex;
         return (
           <li><a class:list={[{ hasph: ph }]} href={wa(it.q)} data-src={`${s.id}:${it.title}`} target="_blank" rel="noopener">
             {ph
               ? <span class="pic"><img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" width="480" height="480"></span>
-              : <span class="art">{it.photo
-                  ? <img src={it.photo} alt={it.title} loading="lazy" width="240" height="440">
-                  : it.art.kind === 'case'
-                    ? <CaseArt layout={it.art.layout} color={it.art.color} id={`${s.id}${j}`} />
-                    : <AccArt art={it.art} id={`${s.id}${j}`} />}</span>}
+              : <span class="art">{it.art.kind === 'case'
+                  ? <CaseArt layout={it.art.layout} color={it.art.color} id={`${s.id}${j}`} />
+                  : <AccArt art={it.art} id={`${s.id}${j}`} />}</span>}
             <small>{it.small}</small><b>{it.title}</b><em>{s.cta}</em>
           </a></li>
         );
       })}</ul>
       <p class="other">{s.note.text} <a href={wa(s.note.q)} data-src={`${s.id}:diger`} target="_blank" rel="noopener">{s.note.link}</a></p>
-      {s.items.some((it) => accPhoto(it.img)) && <p class="rep">Fotoğraflar temsilîdir (Pexels); güncel ürünleri WhatsApp'tan sor.</p>}
+      {cards.some((c) => c.pex) && <p class="rep">{cards.some((c) => c.shop) ? 'Bazı fotoğraflar' : 'Fotoğraflar'} temsilîdir (Pexels); güncel ürünleri WhatsApp'tan sor.</p>}
     </div>
-  ))}
+    );
+  })}
 
   {all && <p class="allp"><a href="/aksesuar">Tüm aksesuarlar →</a></p>}
 </div>
@@ -109,7 +114,7 @@ const { head = true, all = true, details = false } = Astro.props;
 .shelf a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;height:100%;padding:18px 12px 16px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
 .shelf a:hover{border-color:var(--gold);transform:translateY(-3px)}
 .art{display:block;width:76px;height:140px;margin-bottom:12px}
-.art :global(svg),.art img{display:block;width:100%;height:100%;object-fit:contain}
+.art :global(svg){display:block;width:100%;height:100%;object-fit:contain}
 .shelf a.hasph{padding-top:0;overflow:hidden}
 .pic{display:block;width:calc(100% + 24px);margin:0 -12px 12px;aspect-ratio:1;background:var(--panel);border-bottom:1px solid var(--line)}
 .pic img{display:block;width:100%;height:100%;object-fit:cover}
