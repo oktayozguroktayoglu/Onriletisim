@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import Crumbs from '../components/Crumbs.astro';
 ---
 <Base title="Çerez Politikası" description="ONR İletişim web sitesinin çerez kullanımı hakkında bilgi.">
-  <div class="wrap page-top"><h1>Çerez Politikası</h1></div>
+  <div class="wrap page-top"><Crumbs items={[{ label: 'Çerez Politikası' }]} /><h1>Çerez Politikası</h1></div>
   <section style="padding-top:16px"><div class="wrap prose">
     <p>{site.name} web sitesi analiz veya reklam çerezi kullanmaz ve ziyaretçileri tanımlamaz.</p>
     <p>Sitenin işe yarayıp yaramadığını görmek için yalnızca toplam sayılar tutulur: hangi gün kaç sayfa görüntülendiği ve WhatsApp, arama ya da yol tarifi butonlarına kaç kez basıldığı. Bu sayım çerez kullanmaz; IP adresi, cihaz bilgisi veya kişiyi tanıtan herhangi bir veri saklanmaz.</p>

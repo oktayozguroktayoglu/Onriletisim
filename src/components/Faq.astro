@@ -4,15 +4,15 @@ import { site, wa } from '../data/site';
 interface Props { schema?: boolean }
 const { schema = false } = Astro.props;
 
-const qa = [
-  { q: 'Fiyatlar neden sitede yazmıyor?', a: 'Fiyat; telefonun modeline, arızaya ve takılacak parçaya göre değişiyor. Modelini ve sorununu WhatsApp\'tan yaz, sana özel fiyatı yazalım.' },
+const qa: { q: string; a: string; link?: { href: string; t: string } }[] = [
+  { q: 'Fiyatlar neden sitede yazmıyor?', a: 'Fiyat; telefonun modeline, arızaya ve takılacak parçaya göre değişiyor. Modelini ve sorununu WhatsApp\'tan yaz, sana özel fiyatı yazalım.', link: { href: '/teknik-servis#fiyat-sor', t: 'Arızanı seç, fiyatı sor' } },
   { q: 'Hangi marka telefonlara bakıyorsunuz?', a: `${site.brands.join(', ')} başta olmak üzere tüm marka akıllı telefonlara bakıyoruz. Modelini yaz, parça durumunu söyleyelim.` },
-  { q: 'Tamir ne kadar sürer?', a: 'Arızaya ve parçanın elimizde olup olmamasına göre değişir. WhatsApp\'tan sorduğunda fiyatla birlikte tahmini süreyi de yazarız.' },
-  { q: 'Telefonumun neyi olduğunu bilmiyorum, ne yapmalıyım?', a: 'Sorun yok. Telefonu getir, önce arızayı tespit edelim; ne yapılacağını ve fiyatını açıkça söyleriz. Karar senin.' },
-  { q: 'Eski telefonumu satabilir miyim?', a: 'Evet. Telefonunu Sat sayfasındaki formu doldur, bilgilerin hazır bir WhatsApp mesajı olarak açılır; teklifimizi yazarız. Telefonun IMEI kayıtlı olmalı; kutusu ve faturası varsa getir.' },
-  { q: 'Aldığım telefonun IMEI kaydını nasıl kontrol ederim?', a: 'e-Devlet\'te "IMEI Sorgulama" hizmetine telefonun IMEI numarasını yazarak kayıt durumunu görebilirsin. IMEI numarası telefonda *#06# tuşlanınca ekranda çıkar.' },
+  { q: 'Tamir ne kadar sürer?', a: 'Arızaya ve parçanın elimizde olup olmamasına göre değişir. WhatsApp\'tan sorduğunda fiyatla birlikte tahmini süreyi de yazarız.', link: { href: '/teknik-servis#nasil', t: 'Tamir nasıl işliyor?' } },
+  { q: 'Telefonumun neyi olduğunu bilmiyorum, ne yapmalıyım?', a: 'Sorun yok. Telefonu getir, önce arızayı tespit edelim; ne yapılacağını ve fiyatını açıkça söyleriz. Karar senin.', link: { href: '/hizmetler', t: 'Arızaya göre belirtilere bak' } },
+  { q: 'Eski telefonumu satabilir miyim?', a: 'Evet. Telefonunu Sat sayfasındaki formu doldur, bilgilerin hazır bir WhatsApp mesajı olarak açılır; teklifimizi yazarız. Telefonun IMEI kayıtlı olmalı; kutusu ve faturası varsa getir.', link: { href: '/telefonunu-sat', t: 'Telefonunu Sat sayfasına git' } },
+  { q: 'Aldığım telefonun IMEI kaydını nasıl kontrol ederim?', a: 'e-Devlet\'te "IMEI Sorgulama" hizmetine telefonun IMEI numarasını yazarak kayıt durumunu görebilirsin. IMEI numarası telefonda *#06# tuşlanınca ekranda çıkar.', link: { href: '/blog/imei-kayitli-mi-nasil-anlasilir', t: 'Adım adım anlattık' } },
   ...(site.warranty ? [{ q: 'Tamirde garanti var mı?', a: site.warranty + '.' }] : []),
-  ...(site.hours ? [{ q: 'Ne zaman açıksınız?', a: `${site.hours}. Adresimiz ${site.street}, ${site.district}.` }] : []),
+  ...(site.hours ? [{ q: 'Ne zaman açıksınız?', a: `${site.hours}. Adresimiz ${site.street}, ${site.district}.`, link: { href: '/iletisim', t: 'Yol tarifi ve iletişim' } }] : []),
 ];
 
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) };
@@ -21,7 +21,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q
   {qa.map((x) => (
     <details>
       <summary>{x.q}</summary>
-      <p>{x.a}</p>
+      <p>{x.a}{x.link && <> <a class="fl" href={x.link.href}>{x.link.t} →</a></>}</p>
     </details>
   ))}
   <p class="faqmore">Sorunun burada yok mu? <a href={wa('Merhaba, bir sorum var: ')}>WhatsApp'tan sor</a></p>
@@ -30,6 +30,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: q
 
 <style>
 .faq{max-width:860px}
+.fl{font-weight:600}
 details{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font:600 18px Sora,sans-serif}
 summary::-webkit-details-marker{display:none}

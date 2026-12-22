@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { site, address } from '../data/site';
+import Crumbs from '../components/Crumbs.astro';
 ---
 <Base title="KVKK Aydınlatma Metni" description="ONR İletişim kişisel verilerin korunması hakkında aydınlatma metni.">
-  <div class="wrap page-top"><h1>KVKK Aydınlatma Metni</h1></div>
+  <div class="wrap page-top"><Crumbs items={[{ label: 'KVKK Aydınlatma Metni' }]} /><h1>KVKK Aydınlatma Metni</h1></div>
   <section style="padding-top:16px"><div class="wrap prose">
     <p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") kapsamında, veri sorumlusu sıfatıyla {site.name} ({site.owner}, {address}) tarafından hazırlanmıştır.</p>
     <h2>Hangi verileri işliyoruz?</h2>

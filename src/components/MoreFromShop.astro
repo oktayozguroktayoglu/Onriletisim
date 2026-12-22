@@ -1,0 +1,26 @@
+---
+// Sayfa sonlarında dükkânın diğer bölümlerine geçiş. Bulunulan sayfa listelenmez.
+interface Props { title?: string }
+const { title = 'Dükkânda başka neler var?' } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const all = [
+  { href: '/teknik-servis', t: 'Teknik servis', d: 'Ekran, batarya, şarj soketi, kamera ve daha fazlası.', cta: 'Arızanı seç' },
+  { href: '/telefonlar', t: 'İkinci el ve sıfır telefon', d: 'Aradığın modeli yaz, elimizde olanları fotoğraflarıyla gönderelim.', cta: 'Telefonlara bak' },
+  { href: '/telefonunu-sat', t: 'Telefonunu sat', d: 'Modelini ve durumunu yaz, teklifimizi WhatsApp\'tan gönderelim.', cta: 'Teklif al' },
+  { href: '/aksesuar', t: 'Kılıf ve aksesuar', d: 'Kılıf, kırılmaz cam, şarj aleti, kulaklık ve akıllı saat.', cta: 'Aksesuarlara bak' },
+];
+const list = all.filter((x) => x.href !== here);
+---
+<div class="mfs">
+  <h2>{title}</h2>
+  <div class="g">{list.map((x) => <a href={x.href}><b>{x.t}</b><span>{x.d}</span><em>{x.cta} →</em></a>)}</div>
+</div>
+<style>
+.mfs h2{font-size:clamp(26px,3.2vw,38px);letter-spacing:-.5px;margin-bottom:18px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.g a{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .2s}
+.g a:hover{border-color:var(--gold)}
+b{font-family:Sora,sans-serif;font-size:18px}
+span{color:var(--soft);font-size:14px;line-height:1.5;flex:1}
+em{font-style:normal;color:var(--gold2);font-weight:700;font-size:14px}
+</style>

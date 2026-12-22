@@ -10,7 +10,7 @@ import AccArt from './AccArt.astro';
 interface Props { head?: boolean; all?: boolean; details?: boolean }
 const { head = true, all = true, details = false } = Astro.props;
 ---
-<div class="acc" data-acc>
+<div class="acc" data-acc data-hash={details ? '' : undefined}>
   {head && (
     <div class="acchead">
       <div><p class="eyebrow">Kılıf ve aksesuar</p><h2>Yeni de olsa eski de, telefonuna uygun kılıf burada.</h2></div>
@@ -63,9 +63,17 @@ const { head = true, all = true, details = false } = Astro.props;
         bar.scrollTo({ left: Math.max(0, left - (bar.clientWidth - t.offsetWidth) / 2), behavior: reduce ? 'auto' : 'smooth' });
       }
     };
+    const fromHash = () => {
+      const t = tabs.find((x) => x.id === 'acct-' + decodeURIComponent(location.hash.slice(1)));
+      if (t) { show(t); root.scrollIntoView({ block: 'start' }); }
+    };
+    fromHash();
+    addEventListener('hashchange', fromHash);
     root.addEventListener('click', (e) => {
       const t = (e.target as HTMLElement).closest<HTMLButtonElement>('[role="tab"]');
-      if (t) show(t);
+      if (!t) return;
+      show(t);
+      if (root.dataset.hash !== undefined) history.replaceState(null, '', '#' + t.id.slice(5));
     });
     root.addEventListener('keydown', (e) => {
       const i = tabs.indexOf(document.activeElement as HTMLButtonElement);

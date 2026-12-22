@@ -5,10 +5,11 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
 const fmt = (d: Date) => d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' });
 import ServiceLinks from '../../components/ServiceLinks.astro';
 import { cover } from '../../data/photos';
+import Crumbs from '../../components/Crumbs.astro';
 ---
 <Base title="Blog" description="Telefon arızaları, batarya, şarj sorunları, ikinci el telefon ve IMEI kaydı hakkında ONR İletişim'den pratik rehberler.">
   <div class="wrap page-top">
-    <p class="eyebrow">Blog</p>
+    <Crumbs items={[{ label: 'Blog' }]} />
     <h1>Telefonun için pratik rehberler</h1>
     <p class="lead">Arızayı anlamana, doğru kararı vermene ve telefonunu daha uzun kullanmana yardımcı olacak kısa yazılar.</p>
   </div>

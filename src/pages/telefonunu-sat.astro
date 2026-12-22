@@ -2,11 +2,13 @@
 import Base from '../layouts/Base.astro';
 import SellForm from '../components/SellForm.astro';
 import Guides from '../components/Guides.astro';
+import Crumbs from '../components/Crumbs.astro';
+import MoreFromShop from '../components/MoreFromShop.astro';
 ---
 <Base title="Telefonunu Sat" description="Kadıköy Koşuyolu'nda ikinci el telefonunu sat. Modelini ve durumunu yaz, teklifimizi WhatsApp'tan alalım.">
   <section class="sat"><div class="wrap sell">
     <div>
-      <p class="eyebrow dark">Telefonunu Sat</p>
+      <Crumbs items={[{ label: 'Telefonunu Sat' }]} dark />
       <h1>Eski telefonunu nakite çevir.</h1>
       <p class="lead">Formu doldur; bilgilerin hazır bir WhatsApp mesajı olarak açılır. Fotoğrafları mesajın ardından gönderirsin, teklifimizi yazarız.</p>
       <ul>
@@ -18,6 +20,7 @@ import Guides from '../components/Guides.astro';
     <SellForm />
   </div></section>
   <section><div class="wrap"><Guides slugs={["imei-kayitli-mi-nasil-anlasilir","iphone-batarya-sagligi-kac-olunca-degismeli"]} title="Satmadan önce kontrol et" /></div></section>
+  <section style="padding-top:0"><div class="wrap"><MoreFromShop /></div></section>
 </Base>
 <style>
 .sat{background:var(--gold);color:#1E1B21;padding:150px 0 96px;min-height:100vh}

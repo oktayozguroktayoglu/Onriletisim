@@ -1,0 +1,17 @@
+---
+// Konum çubuğu ("Ana sayfa › …") ve BreadcrumbList şeması. Son öğe bulunulan sayfadır.
+interface Props { items: { href?: string; label: string }[]; dark?: boolean }
+const { items, dark = false } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const all = [{ href: '/', label: 'Ana sayfa' }, ...items];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: all.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.label, item: new URL(i === all.length - 1 ? here : x.href ?? here, Astro.site).toString() })),
+};
+---
+<nav class:list={['crumb', { dark }]} aria-label="Konum">
+  {all.map((x, i) => (
+    <>{i > 0 && ' › '}{i === all.length - 1 ? <span aria-current="page">{x.label}</span> : <a href={x.href}>{x.label}</a>}</>
+  ))}
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />

@@ -9,7 +9,7 @@ Telefonun şarj olmadığında ilk akla gelen bataryanın bittiğidir. Oysa bir�
 
 ## 1. Kablo
 
-Şarj kabloları en çok yıpranan parçadır: uçlarından kırılır, içten kopar. **Başka bir kabloyla dene.** Sorun çözülüyorsa yeni bir kablo yeter.
+Şarj kabloları en çok yıpranan parçadır: uçlarından kırılır, içten kopar. **Başka bir kabloyla dene.** Sorun çözülüyorsa yeni bir kablo yeter; Type-C ve Lightning kablolar için [şarj aletleri](/aksesuar#sarj) bölümümüze bakabilirsin.
 
 ## 2. Adaptör ve priz
 

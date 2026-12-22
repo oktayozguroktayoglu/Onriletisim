@@ -40,20 +40,20 @@ import ServiceLinks from '../components/ServiceLinks.astro';
 
   <section id="aksesuar" style="padding-top:0"><div class="wrap"><AccessoryShelf /></div></section>
 
-  <section style="padding-top:0"><div class="wrap">
+  <section id="vitrin" style="padding-top:0"><div class="wrap">
     <div class="head"><div><p class="eyebrow">Vitrin</p><h2>Bugün dükkânda neler var?</h2></div><a href="/telefonlar">Tüm telefonlar →</a></div>
     <Stock />
   </div></section>
 
-  <section class="sat"><div class="wrap sell">
-    <div><h2>Eski telefonunu nakite çevir.</h2><p class="lead">Modelini ve durumunu yaz; teklifimizi WhatsApp'tan gönderelim.</p></div>
+  <section id="sat" class="sat"><div class="wrap sell">
+    <div><h2>Eski telefonunu nakite çevir.</h2><p class="lead">Modelini ve durumunu yaz; teklifimizi WhatsApp'tan gönderelim.</p><p class="satmore"><a href="/telefonunu-sat">Satmadan önce bakman gerekenler →</a></p></div>
     <SellForm />
   </div></section>
 
-  <section><div class="wrap"><Trust /></div></section>
-  <section style="padding-top:0"><div class="wrap"><Guides title="Blogdan rehberler" /><p class="more"><a href="/blog">Tüm yazılar →</a></p></div></section>
-  <section style="padding-top:0"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div><Faq /></div></section>
-  <section style="padding-top:0"><div class="wrap"><Visit /></div></section>
+  <section id="guven"><div class="wrap"><Trust /></div></section>
+  <section id="rehberler" style="padding-top:0"><div class="wrap"><Guides title="Blogdan rehberler" /><p class="more"><a href="/blog">Tüm yazılar →</a></p></div></section>
+  <section id="sss" style="padding-top:0"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div><Faq /></div></section>
+  <section id="konum" style="padding-top:0"><div class="wrap"><Visit /></div></section>
 </Base>
 
 <style>
@@ -68,6 +68,7 @@ import ServiceLinks from '../components/ServiceLinks.astro';
 .pills a:hover{border-color:var(--gold)}.pills b{font-family:Sora,sans-serif;font-size:19px}.pills span{color:var(--mute);font-size:14px}
 .sat{background:var(--gold);color:#1E1B21}
 .sat .lead{color:#1E1A0E}
+.satmore{margin:18px 0 0}.satmore a{color:#1E1B21;font-weight:700;text-underline-offset:3px}
 .sell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
 .sat h2{font-size:clamp(36px,5vw,62px)}
 @media(max-width:860px){.shop-in,.sell{grid-template-columns:1fr;gap:28px}.pills a{min-height:110px;padding:18px}}

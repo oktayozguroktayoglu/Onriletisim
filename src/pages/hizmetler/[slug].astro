@@ -24,38 +24,68 @@ const ld = [
 ];
 const related = s.related.map((r) => bySlug[r]).filter(Boolean);
 import Guides from '../../components/Guides.astro';
+import OnThisPage from '../../components/OnThisPage.astro';
+import { getCollection } from 'astro:content';
+const hasGuides = (await getCollection('blog', (p) => !p.data.draft && p.data.services.includes(s.slug))).length > 0;
+// Tamirden sonra işine yarayacak bölüm (aksesuar sekmesi ya da telefonlar)
+const after: Record<string, { k: string; href: string; t: string; d: string; cta: string }> = {
+  'iphone-ekran-degisimi': { k: 'Tamirden sonra', href: '/aksesuar#cam', t: 'Yeni ekranını kırılmaz camla koru', d: 'Kırılmaz camı dükkânda yerinde takıyoruz; iPhone modeline uyanı sor.', cta: 'Kırılmaz camlara bak' },
+  'samsung-ekran-degisimi': { k: 'Tamirden sonra', href: '/aksesuar#cam', t: 'Yeni ekranını kırılmaz camla koru', d: 'Kırılmaz camı dükkânda yerinde takıyoruz; Samsung modeline uyanı sor.', cta: 'Kırılmaz camlara bak' },
+  'arka-cam-degisimi': { k: 'Tamirden sonra', href: '/aksesuar#kilif', t: 'Yeni arka camını kılıfla koru', d: 'Popüler modeller için şeffaf, silikon ve cüzdan kılıflar.', cta: 'Kılıflara bak' },
+  'kamera-tamiri': { k: 'Tamirden sonra', href: '/aksesuar#kilif', t: 'Telefonunu kılıfla koru', d: 'Popüler modeller için şeffaf, silikon ve cüzdan kılıflar.', cta: 'Kılıflara bak' },
+  'sarj-soketi-tamiri': { k: 'Tamirden sonra', href: '/aksesuar#sarj', t: 'Doğru kablo ve adaptörle şarj et', d: 'Hızlı şarj adaptörleri, Type-C ve Lightning kablolar.', cta: 'Şarj aletlerine bak' },
+  'iphone-batarya-degisimi': { k: 'Tamirden sonra', href: '/aksesuar#sarj', t: 'Şarj aleti ve powerbank', d: 'Hızlı şarj adaptörleri, Type-C ve Lightning kablolar, powerbank.', cta: 'Şarj aletlerine bak' },
+  'samsung-batarya-degisimi': { k: 'Tamirden sonra', href: '/aksesuar#sarj', t: 'Şarj aleti ve powerbank', d: 'Hızlı şarj adaptörleri, Type-C kablolar, powerbank.', cta: 'Şarj aletlerine bak' },
+  'telefon-suya-dustu': { k: 'Telefon kurtarılamazsa', href: '/telefonlar', t: 'İkinci el ve sıfır telefonlarımıza bak', d: 'Aradığın modeli yaz, elimizde olanları fotoğraflarıyla gönderelim.', cta: 'Telefonlara bak' },
+};
+const nx = after[s.slug];
 ---
 <Base title={s.seoTitle} description={s.description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <div class="wrap page-top">
-    <nav class="crumb" aria-label="Konum"><a href="/">Ana sayfa</a> › <a href="/hizmetler">Hizmetler</a> › <span>{nameOf(s)}</span></nav>
+    <nav class="crumb" aria-label="Konum"><a href="/">Ana sayfa</a> › <a href="/hizmetler">Hizmetler</a> › <span aria-current="page">{nameOf(s)}</span></nav>
     <h1>{s.title}</h1>
     {s.intro.map((p, i) => <p class:list={['lead', { more: i > 0 }]}>{p}</p>)}
     <div class="cta" style="margin-top:28px">
       <a class="btn g" href={wa(s.wa)} data-src={`hizmet:${s.slug}`}>WhatsApp'ta Fiyat Al</a>
       <a class="btn o" href={`tel:${site.phoneE164}`}>{site.phone}</a>
     </div>
+    <OnThisPage items={[
+      { id: 'belirtiler', label: 'Belirtiler' },
+      { id: 'once', label: 'Getirmeden önce' },
+      { id: 'fiyat', label: 'Fiyatı ne belirler?' },
+      { id: 'sss', label: 'Sık sorulan sorular' },
+      ...(hasGuides ? [{ id: 'rehberler', label: 'Rehberler' }] : []),
+      { id: 'ilgili', label: 'İlgili hizmetler' },
+    ]} />
   </div>
 
   <section style="padding-top:32px"><div class="wrap cols">
-    <div class="box"><h2>Belirtiler</h2><ul class="chk">{s.signs.map((x) => <li>{x}</li>)}</ul></div>
-    <div class="box"><h2>Getirmeden önce</h2><ul class="dot">{s.before.map((x) => <li>{x}</li>)}</ul></div>
+    <div class="box" id="belirtiler"><h2>Belirtiler</h2><ul class="chk">{s.signs.map((x) => <li>{x}</li>)}</ul></div>
+    <div class="box" id="once"><h2>Getirmeden önce</h2><ul class="dot">{s.before.map((x) => <li>{x}</li>)}</ul></div>
   </div></section>
 
-  <section style="padding-top:0"><div class="wrap narrow">
+  <section id="fiyat" style="padding-top:0"><div class="wrap narrow">
     <h2>Fiyatı ne belirler?</h2>
     <ul class="dot">{s.price.map((x) => <li>{x}</li>)}</ul>
-    <p class="note">Fiyatlar modele ve parçaya göre değiştiği için sitede yazmıyor. Modelini WhatsApp'tan yaz, sana özel fiyatı yazalım. Tamir sürecinin adımlarını <a href="/teknik-servis">Teknik Servis</a> sayfasında anlattık.</p>
+    <p class="note">Fiyatlar modele ve parçaya göre değiştiği için sitede yazmıyor. Modelini WhatsApp'tan yaz, sana özel fiyatı yazalım. Tamir sürecinin adımlarını <a href="/teknik-servis#nasil">Teknik Servis</a> sayfasında anlattık.</p>
+    <div class="cta" style="margin-top:20px"><a class="btn g" href={wa(s.wa)} data-src={`hizmet-alt:${s.slug}`}>WhatsApp'ta Fiyat Al</a></div>
   </div></section>
 
-  <section style="padding-top:0"><div class="wrap narrow">
+  <section id="sss" style="padding-top:0"><div class="wrap narrow">
     <h2>Sık sorulan sorular</h2>
     <div class="faq">{s.faq.map((x) => <details><summary>{x.q}</summary><p>{x.a}</p></details>)}</div>
   </div></section>
 
-  <section style="padding-top:0"><div class="wrap"><Guides service={s.slug} title="Bu konuda rehberler" /></div></section>
+  {nx && (
+    <section style="padding-top:0"><div class="wrap narrow">
+      <a class="after" href={nx.href}><small>{nx.k}</small><b>{nx.t}</b><span>{nx.d}</span><em>{nx.cta} →</em></a>
+    </div></section>
+  )}
 
-  <section style="padding-top:0"><div class="wrap">
+  {hasGuides && <section id="rehberler" style="padding-top:0"><div class="wrap"><Guides service={s.slug} title="Bu konuda rehberler" /></div></section>}
+
+  <section id="ilgili" style="padding-top:0"><div class="wrap">
     <div class="head"><h2>İlgili hizmetler</h2><a href="/hizmetler">Tüm hizmetler →</a></div>
     <div class="rel">{related.map((r) => <a href={`/hizmetler/${r.slug}`}><b>{nameOf(r)}</b><span>{r.short}</span></a>)}</div>
   </div></section>
@@ -64,6 +94,10 @@ import Guides from '../../components/Guides.astro';
 </Base>
 
 <style>
+.after{display:flex;flex-direction:column;gap:6px;padding:24px 26px;border-radius:20px;border:1px solid var(--gold);background:radial-gradient(circle at 90% 10%,rgba(212,175,55,.14),transparent 60%),var(--panel);color:var(--ink);text-decoration:none;transition:transform .2s}
+.after:hover{transform:translateY(-2px)}
+.after small{font-size:12px;font-weight:700;color:var(--gold)}.after b{font-family:Sora,sans-serif;font-size:22px;line-height:1.2}
+.after span{color:var(--soft)}.after em{font-style:normal;color:var(--gold2);font-weight:700;margin-top:4px}
 .crumb{font-size:13px;color:var(--mute);margin-bottom:18px}.crumb a{color:var(--soft);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(196,190,198,.4)}.crumb a:hover{color:var(--gold2)}
 .lead.more{font-size:17px;color:var(--soft);margin-top:12px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
