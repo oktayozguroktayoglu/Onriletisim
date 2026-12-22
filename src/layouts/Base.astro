@@ -61,7 +61,7 @@ const schema = {
 </nav>
 <div class="mnav" id="mnav" hidden>{[...nav, { href: '/hakkimizda', label: 'Hakkımızda' }].map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}<a class="mtel" href={`tel:${site.phoneE164}`}>Ara: {site.phone}</a><p class="mhours"><OpenBadge /><br><small>{site.hours}</small></p>
 <div class="mmap" id="mmap" data-src={`https://www.google.com/maps?q=${encodeURIComponent('ONR İletişim, ' + address)}&output=embed`}>
-<button type="button" class="mmap-btn" id="mmapbtn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Haritayı göster</b><small>{streetAddress}, {site.district}</small></button>
+<div class="mmap-ph" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><small>{streetAddress}, {site.district}</small></div>
 </div>
 <a class="btn g mdir" href={mapsUrl}>Yol tarifi al</a>
 </div>
@@ -69,9 +69,9 @@ const schema = {
 <script is:inline>
 {
 const b = document.getElementById('mtog'), m = document.getElementById('mnav');
-const set = (o) => { b.setAttribute('aria-expanded', String(o)); m.hidden = !o; document.documentElement.classList.toggle('mopen', o); };
-const mb = document.getElementById('mmapbtn'), mm = document.getElementById('mmap');
-mb && mb.addEventListener('click', () => { const f = document.createElement('iframe'); f.src = mm.dataset.src; f.title = 'ONR İletişim haritası'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; mm.replaceChildren(f); });
+const set = (o) => { b.setAttribute('aria-expanded', String(o)); m.hidden = !o; document.documentElement.classList.toggle('mopen', o); if (o) loadMap(); };
+const mm = document.getElementById('mmap');
+const loadMap = () => { if (!mm || mm.querySelector('iframe')) return; const f = document.createElement('iframe'); f.src = mm.dataset.src; f.title = 'ONR İletişim haritası'; f.referrerPolicy = 'no-referrer-when-downgrade'; mm.appendChild(f); };
 b.addEventListener('click', () => set(m.hidden));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } });
 document.addEventListener('click', (e) => { const p = e.composedPath(); if (!m.hidden && !p.includes(m) && !p.includes(b)) set(false); });
@@ -131,7 +131,7 @@ nav.top{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-c
 .logo img{height:30px;width:auto;flex:none}
 .flogo img{width:150px;height:auto;display:block;margin-bottom:6px}
 .lgrp{display:flex;align-items:center;gap:12px}.hob{text-decoration:none}
-.mhours{margin:10px 0 0;padding-top:12px;border-top:1px solid #3A3640}.mhours small{color:var(--mute)}
+.mhours{margin:6px 0 0;padding-top:8px;border-top:1px solid #3A3640;font-size:13px;line-height:1.45}.mhours small{color:var(--mute);font-size:12px}
 @media(min-width:861px) and (max-width:1180px){.hob{display:none}}
 .logo{white-space:nowrap}@media(max-width:480px){.hob{display:none}}
 .links{display:flex;gap:24px;font-size:14px}.links a{color:#D9D4C7;text-decoration:none}.links a:hover,.links a[aria-current]{color:var(--gold2)}
@@ -149,21 +149,20 @@ nav.top .wa{min-height:42px;border-radius:999px;padding:0 18px;font-size:14px}
 .mtog .bars,.mtog .bars::before,.mtog .bars::after{display:block;width:16px;height:2px;border-radius:2px;background:var(--gold2);position:relative;transition:transform .2s,background .2s}
 .mtog .bars::before,.mtog .bars::after{content:"";position:absolute;left:0}.mtog .bars::before{top:-5px}.mtog .bars::after{top:5px}
 .mtog[aria-expanded="true"] .bars{background:transparent}.mtog[aria-expanded="true"] .bars::before{transform:translateY(5px) rotate(45deg)}.mtog[aria-expanded="true"] .bars::after{transform:translateY(-5px) rotate(-45deg)}
-.mnav{position:fixed;inset:0;z-index:-1;display:flex;flex-direction:column;padding:96px 20px calc(24px + env(safe-area-inset-bottom));background:var(--bg);overflow-y:auto;overscroll-behavior:contain;animation:mnavIn .2s ease-out}
+.mnav{position:fixed;inset:0;z-index:-1;display:flex;flex-direction:column;padding:86px 20px calc(14px + env(safe-area-inset-bottom));background:var(--bg);overflow-y:auto;overscroll-behavior:contain;animation:mnavIn .2s ease-out}
 @keyframes mnavIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 html.mopen,html.mopen body{overflow:hidden}
 html.mopen .mbar{display:none!important}
-.mmap{margin-top:14px;border-radius:18px;overflow:hidden;border:1px solid #3A3640;min-height:190px;flex:none;display:grid;background:radial-gradient(circle at 70% 30%,rgba(212,175,55,.16),transparent 60%),#28252C}
-.mmap iframe{width:100%;height:220px;border:0;display:block}
-.mmap-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:24px;min-height:190px}
-.mmap-btn b{font:700 17px Sora,sans-serif;color:var(--ink)}.mmap-btn small{color:var(--mute);font-size:13px}
-.mmap-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:-4px;border-radius:18px}
-.mnav .mdir{margin-top:12px;justify-content:center;font-family:inherit;font-size:16px;min-height:52px;flex:none}
+.mmap{margin-top:10px;border-radius:16px;overflow:hidden;border:1px solid #3A3640;flex:1 1 170px;min-height:100px;display:grid;position:relative;background:radial-gradient(circle at 70% 30%,rgba(212,175,55,.16),transparent 60%),#28252C}
+.mmap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mmap-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px}
+.mmap-ph small{color:var(--mute);font-size:12px}
+.mnav .mdir{margin-top:10px;justify-content:center;font-family:inherit;font-size:15px;min-height:48px;flex:none}
 .mnav .mdir:hover{background:var(--gold2);color:#1E1B21}
 .mnav[hidden]{display:none}
-.mnav a{display:flex;align-items:center;min-height:52px;padding:0 14px;border-radius:14px;color:var(--ink);text-decoration:none;font-family:Sora,sans-serif;font-weight:700;font-size:22px;flex:none}
+.mnav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-family:Sora,sans-serif;font-weight:700;font-size:17px;flex:none}
 .mnav a:hover,.mnav a[aria-current]{color:var(--gold2);background:#2B2830}
-.mnav .mtel{margin-top:6px;border-top:1px solid #34303A;border-radius:0 0 14px 14px;color:var(--gold2);font-family:inherit;font-size:15px}
+.mnav .mtel{min-height:38px;margin-top:4px;border-top:1px solid #34303A;border-radius:0 0 14px 14px;color:var(--gold2);font-family:inherit;font-size:15px}
 @media(max-width:860px){.links,nav.top .wa{display:none}.mtog{display:inline-flex}.mbar{display:flex}.ftr .wrap:first-child{grid-template-columns:1fr}}
 @media(min-width:861px){.mnav{display:none!important}}
 </style>
