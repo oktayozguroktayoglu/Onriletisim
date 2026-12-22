@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Visit from '../components/Visit.astro';
 import { site } from '../data/site';
+import ServiceLinks from '../components/ServiceLinks.astro';
+import Guides from '../components/Guides.astro';
 ---
 <Base title="Hakkımızda" description="ONR İletişim, Onur Halis'in Kadıköy Koşuyolu Caddesi'ndeki telefon tamiri, ikinci el ve sıfır telefon ve aksesuar dükkânı.">
   <div class="wrap page-top">
@@ -19,6 +21,8 @@ import { site } from '../data/site';
     <img src="/f/r000.webp" alt="ONR İletişim yazılı telefon" width="480" height="480" loading="lazy">
   </div></section>
   <section style="padding-top:0"><div class="wrap"><Visit /></div></section>
+  <section style="padding-top:0"><div class="wrap"><div class="head"><h2>Neler yapıyoruz?</h2></div><ServiceLinks /></div></section>
+  <section style="padding-top:0"><div class="wrap"><Guides title="Blogdan rehberler" /></div></section>
 </Base>
 <style>
 .about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}

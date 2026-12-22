@@ -1,0 +1,21 @@
+---
+// Hizmet sayfalarına giden bağlantı listesi (chip). slugs verilmezse hepsi.
+import { services, bySlug, nameOf } from '../data/services';
+interface Props { slugs?: string[]; title?: string; all?: boolean }
+const { slugs, title, all = true } = Astro.props;
+const list = slugs ? slugs.map((s) => bySlug[s]).filter(Boolean) : services;
+---
+<div class="svl">
+  {title && <p class="t">{title}</p>}
+  <div class="row">
+    {list.map((x) => <a href={`/hizmetler/${x.slug}`}>{nameOf(x)}</a>)}
+    {all && <a class="all" href="/hizmetler">Tüm hizmetler →</a>}
+  </div>
+</div>
+<style>
+.t{margin:0 0 12px;font-weight:600;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row a{padding:11px 16px;border-radius:999px;border:1px solid #4A4552;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.row a:hover{border-color:var(--gold);color:var(--gold2)}
+.row a.all{border-color:transparent;color:var(--gold2)}
+</style>

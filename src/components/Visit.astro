@@ -3,6 +3,7 @@ import { site, address, mapsUrl } from '../data/site';
 import OpenBadge from './OpenBadge.astro';
 interface Props { heading?: string }
 const { heading = 'Koşuyolu Caddesi\'ndeyiz.' } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, '');
 ---
 <div class="visit">
   <div>
@@ -19,6 +20,7 @@ const { heading = 'Koşuyolu Caddesi\'ndeyiz.' } = Astro.props;
   <div class="areas">
     <p class="eyebrow">Yakınımızdaki semtler</p>
     <ul>{site.areas.map((a) => <li>{a}</li>)}</ul>
+    {here !== '/iletisim' && <p class="small"><a href="/iletisim">Tüm iletişim bilgileri</a> · <a href="/hakkimizda">Bizi tanı</a></p>}
     <p class="small">Bu semtlerdensen dükkân çok yakın; telefonunu getirmeden önce WhatsApp'tan yazabilirsin.</p>
   </div>
 </div>

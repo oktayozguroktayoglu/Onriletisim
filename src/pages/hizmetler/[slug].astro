@@ -23,6 +23,7 @@ const ld = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
 const related = s.related.map((r) => bySlug[r]).filter(Boolean);
+import Guides from '../../components/Guides.astro';
 ---
 <Base title={s.seoTitle} description={s.description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
@@ -44,13 +45,15 @@ const related = s.related.map((r) => bySlug[r]).filter(Boolean);
   <section style="padding-top:0"><div class="wrap narrow">
     <h2>Fiyatı ne belirler?</h2>
     <ul class="dot">{s.price.map((x) => <li>{x}</li>)}</ul>
-    <p class="note">Fiyatlar modele ve parçaya göre değiştiği için sitede yazmıyor. Modelini WhatsApp'tan yaz, sana özel fiyatı yazalım.</p>
+    <p class="note">Fiyatlar modele ve parçaya göre değiştiği için sitede yazmıyor. Modelini WhatsApp'tan yaz, sana özel fiyatı yazalım. Tamir sürecinin adımlarını <a href="/teknik-servis">Teknik Servis</a> sayfasında anlattık.</p>
   </div></section>
 
   <section style="padding-top:0"><div class="wrap narrow">
     <h2>Sık sorulan sorular</h2>
     <div class="faq">{s.faq.map((x) => <details><summary>{x.q}</summary><p>{x.a}</p></details>)}</div>
   </div></section>
+
+  <section style="padding-top:0"><div class="wrap"><Guides service={s.slug} title="Bu konuda rehberler" /></div></section>
 
   <section style="padding-top:0"><div class="wrap">
     <div class="head"><h2>İlgili hizmetler</h2><a href="/hizmetler">Tüm hizmetler →</a></div>

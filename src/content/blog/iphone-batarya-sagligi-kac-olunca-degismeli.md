@@ -29,11 +29,13 @@ Yüzde tek başına her şeyi söylemez. Şu belirtilerden biri varsa, batarya s
 - Telefon yavaşlamış, uygulamalar takılıyor (iOS, eski bataryada ani kapanmaları önlemek için performansı düşürebilir).
 - Şarj öğlene kadar bitiyor, gün sonunu hiç getirmiyor.
 
+Şarj hiç dolmuyorsa sorun bataryada değil şarj girişinde olabilir; [telefon şarj olmuyor](/blog/telefon-sarj-olmuyor-neden) yazısına bak.
+
 Tersine, batarya sağlığı %80'in altında olsa da günlük kullanımın yetiyorsa acele etmene gerek yok.
 
 ## Şişen batarya: bekleme
 
-Bataryanın en tehlikeli durumu şişmesidir. Ekranın bir kenarı kalkmışsa, ekran ile kasa arasında boşluk oluşmuşsa ya da arka kapak bombeleşmişse batarya şişmiş olabilir. Böyle bir telefonu **şarj etme, üstüne bastırma** ve en kısa sürede bir servise götür. Şişmiş batarya delinirse ısınıp alev alabilir.
+Bataryanın en tehlikeli durumu şişmesidir. Ekranın bir kenarı kalkmışsa, ekran ile kasa arasında boşluk oluşmuşsa ya da arka kapak bombeleşmişse batarya şişmiş olabilir. Böyle bir telefonu **şarj etme, üstüne bastırma** ve en kısa sürede bir servise götür. Ekranı bu yüzden kalkmış telefonlarda [ekran değişimi](/hizmetler/iphone-ekran-degisimi) de gerekebilir. Şişmiş batarya delinirse ısınıp alev alabilir.
 
 ## Bataryayı uzun ömürlü kullanmak için
 
@@ -43,4 +45,4 @@ Bataryanın en tehlikeli durumu şişmesidir. Ekranın bir kenarı kalkmışsa, 
 
 ## Değişim yaptırırken
 
-Batarya değişimi telefonun hafızasına dokunmaz, ama her tamirden önce yedek almak iyi bir alışkanlıktır. Değişimden sonra yeni modellerde Ayarlar'da parça bilgisiyle ilgili bir not görünebilir; bunu değişimden önce sorabilirsin.
+Değişimin nasıl yapıldığını ve fiyatı neyin belirlediğini [iPhone batarya değişimi](/hizmetler/iphone-batarya-degisimi) sayfamızda anlattık. Batarya değişimi telefonun hafızasına dokunmaz, ama her tamirden önce yedek almak iyi bir alışkanlıktır. Değişimden sonra yeni modellerde Ayarlar'da parça bilgisiyle ilgili bir not görünebilir; bunu değişimden önce sorabilirsin.

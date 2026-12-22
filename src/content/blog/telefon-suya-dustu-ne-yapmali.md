@@ -20,7 +20,7 @@ Telefonun suya düştüğünde ilk dakikalarda yaptıkların, telefonun kurtulup
 - **Pirince koyma.** Yıllardır önerilen bu yöntemi Apple da açıkça önermiyor: pirinç tanecikleri ve nişasta tozu girişlerden içeri kaçıp zarar verebiliyor. Pirinç ayrıca telefonun içindeki nemi beklenenden çok daha az çekiyor.
 - **Saç kurutma makinesi ya da kalorifer gibi sıcak bir kaynakla kurutma.** Isı, ekranın ve bataryanın yapıştırıcılarına ve contalara zarar verebilir.
 - **Girişlere pamuk, kâğıt ya da kürdan sokma.** Pinler kolayca eğilir, içeri lif kalır.
-- **Hemen şarja takma.** iPhone'larda "Sıvı algılandı" uyarısı çıkıyorsa bu uyarıyı geçip şarj etmeye zorlama.
+- **Hemen şarja takma.** Islak şarj girişi pinlerin aşınmasına yol açar ([şarj soketi sorunları](/hizmetler/sarj-soketi-tamiri)). iPhone'larda "Sıvı algılandı" uyarısı çıkıyorsa bu uyarıyı geçip şarj etmeye zorlama.
 - **"Çalışıyor mu" diye sürekli açıp kapatma.** Her açılış, ıslak devrelere yeniden elektrik vermek demektir.
 
 ## Tatlı su, deniz suyu, çay: fark eder mi?
@@ -41,8 +41,10 @@ Yeni telefonların çoğu belirli bir derinlikte ve sürede suya dayanıklı ola
 - Kameranın içinde buğulanma görüyorsun.
 - Telefon deniz suyuna ya da şekerli bir içeceğe düştü.
 
-Servis, telefonu açıp sıvının nereye ulaştığına bakar ve gerekirse anakartı temizler. Ne kadar erken bakılırsa korozyon o kadar az yayılmış olur.
+Servis, telefonu açıp sıvının nereye ulaştığına bakar ve gerekirse anakartı temizler. Koşuyolu'ndaki dükkânımızda nasıl baktığımızı [suya düşen telefon tamiri](/hizmetler/telefon-suya-dustu) sayfasında anlattık. Ne kadar erken bakılırsa korozyon o kadar az yayılmış olur.
 
 ## Verilerimi kaybeder miyim?
 
 Bu, hasarın boyutuna bağlı. Bu yüzden düzenli yedek almak en iyi korumadır: iPhone'da iCloud yedeklemesini, Android'de Google yedeklemesini açık tutmak, telefon bozulsa bile fotoğraflarını ve rehberini kurtarır.
+
+Telefon kuruduktan sonra şarj olmuyorsa [telefon şarj olmuyor](/blog/telefon-sarj-olmuyor-neden) yazımızdaki kontrollere bakabilirsin.

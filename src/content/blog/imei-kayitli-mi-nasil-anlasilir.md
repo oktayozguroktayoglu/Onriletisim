@@ -39,4 +39,4 @@ Yurt dışından getirilen telefonların belirli bir süre içinde e-Devlet üze
 
 ## İkinci el alırken
 
-IMEI sorgusu, ikinci el telefon alırken yapılacak kontrollerin yalnızca biri. Batarya, ekran, kamera ve hesap kilidi gibi diğer kontroller için [ikinci el telefon alırken dikkat edilmesi gerekenler](/blog/ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler) yazımıza bakabilirsin.
+IMEI sorgusu, ikinci el telefon alırken yapılacak kontrollerin yalnızca biri. Batarya, ekran, kamera ve hesap kilidi gibi diğer kontroller için [ikinci el telefon alırken dikkat edilmesi gerekenler](/blog/ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler) yazımıza bakabilirsin. Eski telefonunu satmayı düşünüyorsan [Telefonunu Sat](/telefonunu-sat) sayfasından teklif isteyebilirsin.

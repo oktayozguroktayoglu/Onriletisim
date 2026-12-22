@@ -1,0 +1,26 @@
+---
+// İlgili blog yazıları: ya bir hizmete bağlı yazılar (service) ya da adıyla seçilen yazılar (slugs).
+import { getCollection } from 'astro:content';
+interface Props { service?: string; slugs?: string[]; title?: string; exclude?: string; limit?: number }
+const { service, slugs, title = 'Faydalı rehberler', exclude, limit = 3 } = Astro.props;
+let posts = await getCollection('blog', (p) => !p.data.draft && p.id !== exclude);
+if (service) posts = posts.filter((p) => p.data.services.includes(service));
+if (slugs) posts = slugs.map((s) => posts.find((p) => p.id === s)).filter(Boolean) as typeof posts;
+if (!service && !slugs) posts = posts.sort((a, b) => +b.data.date - +a.data.date);
+posts = posts.slice(0, limit);
+---
+{posts.length > 0 && (
+  <div class="guides">
+    <h2>{title}</h2>
+    <div class="gl">{posts.map((p) => <a href={`/blog/${p.id}`}><span class="k">Rehber</span><b>{p.data.title}</b><small>{p.data.description}</small></a>)}</div>
+  </div>
+)}
+<style>
+.guides h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.5px;margin-bottom:16px}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.gl a{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);transition:border-color .2s}
+.gl a:hover{border-color:var(--gold)}
+.k{font-size:12px;font-weight:700;color:var(--gold)}
+b{font-family:Sora,sans-serif;font-size:17px;line-height:1.3}
+small{color:var(--mute);font-size:14px;line-height:1.5}
+</style>

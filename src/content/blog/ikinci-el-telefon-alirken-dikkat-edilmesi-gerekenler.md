@@ -17,7 +17,7 @@ iPhone'da **Ayarlar > [ad] > Bul** bölümünde "iPhone'umu Bul" kapalı olmalı
 
 ## 3. Batarya sağlığı
 
-iPhone'da **Ayarlar > Pil > Pil Sağlığı** bölümüne bak. %80'in altındaki bir batarya kısa sürede değişim isteyecektir; bunu fiyata yansıtmayı konuşabilirsin. Android'de batarya durumu her markada farklı yerde olur; Samsung'da Samsung Members uygulamasındaki tanılama bölümüne bakabilirsin.
+iPhone'da **Ayarlar > Pil > Pil Sağlığı** bölümüne bak. %80'in altındaki bir batarya kısa sürede değişim isteyecektir ([batarya sağlığı kaç olmalı?](/blog/iphone-batarya-sagligi-kac-olunca-degismeli)); bunu fiyata yansıtmayı konuşabilirsin. Android'de batarya durumu her markada farklı yerde olur; Samsung'da Samsung Members uygulamasındaki tanılama bölümüne bakabilirsin.
 
 ## 4. Ekran
 
@@ -27,11 +27,11 @@ iPhone'da **Ayarlar > Pil > Pil Sağlığı** bölümüne bak. %80'in altındaki
 
 ## 5. Kamera
 
-Ön ve arka kameralarla fotoğraf ve video çek. Geniş açı ve zoom lenslerine de geç. Görüntü bulanık, titrek ya da lekeli mi? Lensin önündeki camda çatlak var mı?
+Ön ve arka kameralarla fotoğraf ve video çek. Geniş açı ve zoom lenslerine de geç. Görüntü bulanık, titrek ya da lekeli mi? Lensin önündeki camda çatlak var mı? (Belirtiler için: [kamera tamiri](/hizmetler/kamera-tamiri).)
 
 ## 6. Ses, mikrofon ve titreşim
 
-Bir arama yap ya da ses kaydı al. Hoparlörden müzik çal. Titreşimi dene. Ses boğuk ya da cızırtılıysa telefon sıvı teması yaşamış olabilir.
+Bir arama yap ya da ses kaydı al. Hoparlörden müzik çal. Titreşimi dene. Ses boğuk ya da cızırtılıysa telefon [sıvı teması](/hizmetler/telefon-suya-dustu) yaşamış olabilir.
 
 ## 7. Şarj ve bağlantılar
 
@@ -48,3 +48,5 @@ Faturalı bir telefon, hem IMEI kaydı hem de olası bir garanti için güvenced
 ## Kendin kontrol etmek istemezsen
 
 Bu kontrolleri yapmakta zorlanıyorsan, almayı düşündüğün telefonu satıcıyla birlikte bir servise götürüp baktırabilirsin. Birkaç dakikalık bir kontrol, sonradan çıkabilecek bir masraftan seni korur.
+
+Dükkânımızdaki ikinci el ve sıfır telefonlar için [Telefonlar](/telefonlar) sayfasına, eski telefonunu satmak istiyorsan [Telefonunu Sat](/telefonunu-sat) sayfasına bakabilirsin.

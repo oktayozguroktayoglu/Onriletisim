@@ -23,11 +23,11 @@ En sık rastlanan nedenlerden biri budur. Cepte biriken toz ve tüyler zamanla �
 - Ancak belli bir açıda tutunca şarj oluyor.
 - Kablosuz şarj çalışıyor ama kabloyla olmuyor.
 
-Girişe bir fenerle bak. Dipte gri ya da siyah bir tabaka görüyorsan sorun büyük ihtimalle bu. **İğne, kürdan ya da metal bir cisimle kurcalama**: girişteki ince pinler kolayca eğilir ya da kırılır. Bir serviste özel aletlerle temizletmek çok daha güvenli.
+Girişe bir fenerle bak. Dipte gri ya da siyah bir tabaka görüyorsan sorun büyük ihtimalle bu. **İğne, kürdan ya da metal bir cisimle kurcalama**: girişteki ince pinler kolayca eğilir ya da kırılır. Bir serviste özel aletlerle temizletmek çok daha güvenli; [şarj soketi tamiri](/hizmetler/sarj-soketi-tamiri) sayfasında ayrıntıları bulabilirsin.
 
 ## 4. Sıvı teması
 
-Telefon ıslandıysa ya da nemli bir ortamda kaldıysa şarj girişinde sıvı kalmış olabilir. iPhone'larda "Sıvı algılandı" uyarısı çıkar. Telefonu kurumaya bırak, kurumadan şarja takma. Uyarı birkaç saat sonra hâlâ çıkıyorsa girişte korozyon başlamış olabilir.
+Telefon ıslandıysa ya da nemli bir ortamda kaldıysa şarj girişinde sıvı kalmış olabilir. iPhone'larda "Sıvı algılandı" uyarısı çıkar. Telefonu kurumaya bırak, kurumadan şarja takma. Uyarı birkaç saat sonra hâlâ çıkıyorsa girişte korozyon başlamış olabilir. Islanan telefonda ilk yapılacaklar için [telefon suya düştü](/blog/telefon-suya-dustu-ne-yapmali) yazımıza bak.
 
 ## 5. Yazılım
 
@@ -41,7 +41,7 @@ Yukarıdakilerin hepsi sorunsuzsa sıra bataryadadır. Şu durumlar bataryayı i
 - Telefon %20-40'tayken kapanıyor.
 - Ekran ya da arka kapak kalkmış: bu, bataryanın şiştiğinin işareti olabilir. Böyle bir telefonu **şarj etme**.
 
-iPhone'da batarya durumunu **Ayarlar > Pil > Pil Sağlığı** bölümünden görebilirsin.
+iPhone'da batarya durumunu **Ayarlar > Pil > Pil Sağlığı** bölümünden görebilirsin; yüzdenin ne anlama geldiğini [iPhone batarya sağlığı](/blog/iphone-batarya-sagligi-kac-olunca-degismeli) yazısında anlattık. Değişim gerekiyorsa: [iPhone batarya değişimi](/hizmetler/iphone-batarya-degisimi) · [Samsung batarya değişimi](/hizmetler/samsung-batarya-degisimi).
 
 ## Ne zaman servise götürmeli?
 

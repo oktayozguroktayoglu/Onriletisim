@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { accessories, wa } from '../data/site';
+import ServiceLinks from '../components/ServiceLinks.astro';
 ---
 <Base title="Aksesuar" description="Kadıköy Koşuyolu'nda telefon aksesuarı: kılıf, kırılmaz cam, şarj aleti, kablo, kulaklık, akıllı saat ve powerbank.">
   <div class="wrap page-top">
@@ -13,6 +14,7 @@ import { accessories, wa } from '../data/site';
       <a href={wa(`Merhaba, ${a.t.toLowerCase()} arıyorum. Telefonum: `)}><b>{a.t}</b><span>{a.d}</span><em>Sor →</em></a>
     ))}</div>
   </div></section>
+  <section style="padding-top:0"><div class="wrap"><div class="head"><h2>Kılıf yetmediyse</h2></div><ServiceLinks slugs={["iphone-ekran-degisimi","samsung-ekran-degisimi","arka-cam-degisimi","kamera-tamiri"]} /></div></section>
 </Base>
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}

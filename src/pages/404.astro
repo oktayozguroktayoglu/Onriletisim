@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ServiceLinks from '../components/ServiceLinks.astro';
 ---
 <Base title="Sayfa bulunamadı" description="Aradığın sayfa bulunamadı.">
   <div class="wrap page-top" style="min-height:70vh">
@@ -8,4 +9,5 @@ import Base from '../layouts/Base.astro';
     <p class="lead">Adres değişmiş olabilir. Ana sayfaya dön ya da WhatsApp'tan yaz.</p>
     <div class="cta" style="margin-top:28px"><a class="btn g" href="/">Ana sayfa</a><a class="btn o" href="/teknik-servis">Teknik servis</a></div>
   </div>
+  <div class="wrap" style="padding-bottom:96px"><ServiceLinks title="Belki bunlardan birini arıyordun:" /><p style="margin-top:18px"><a href="/blog">Blog yazıları →</a></p></div>
 </Base>

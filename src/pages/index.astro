@@ -8,6 +8,8 @@ import Trust from '../components/Trust.astro';
 import Visit from '../components/Visit.astro';
 import Faq from '../components/Faq.astro';
 import { site } from '../data/site';
+import Guides from '../components/Guides.astro';
+import ServiceLinks from '../components/ServiceLinks.astro';
 ---
 <Base title={site.name} mbarOnScroll description="Koşuyolu, Kadıköy'de iPhone, Samsung, Xiaomi, Huawei ve Oppo telefon tamiri, ikinci el ve sıfır telefon, aksesuar. Ekran, batarya, şarj soketi, arka cam, kamera, anakart onarımı.">
   <link slot="head" rel="preload" as="image" href="/f/r000.webp">
@@ -18,6 +20,7 @@ import { site } from '../data/site';
       <p class="eyebrow">Dükkân</p>
       <h2>Teknik servis, vitrin ve aksesuar tek dükkânda.</h2>
       <p class="lead">Koşuyolu Caddesi'ndeki dükkânımızda telefonunu tamir ediyor, ikinci el ve sıfır telefon satıyor, kılıftan kulaklığa aksesuar buluyoruz.</p>
+      <a class="about" href="/hakkimizda">Hakkımızda →</a>
       <img class="sig" src="/imza.svg" alt={site.owner} width="220" height="52" loading="lazy">
     </div>
     <div class="pills">
@@ -31,7 +34,7 @@ import { site } from '../data/site';
   <section id="servis" style="padding-top:0"><div class="wrap">
     <div class="head"><div><p class="eyebrow">Teknik Servis</p><h2>Arızayı seç, fiyatı sor.</h2></div><p>Dokunduğun arıza için hazır bir WhatsApp mesajı açılır; sen sadece modelini yazarsın.</p></div>
     <RepairWizard />
-    <p class="more"><a href="/teknik-servis">Tüm arızalar ve tamir süreci →</a></p>
+    <div class="more"><ServiceLinks title="Arızana göre ayrıntılı bilgi:" /></div>
   </div></section>
 
   <section style="padding-top:0"><div class="wrap">
@@ -45,12 +48,14 @@ import { site } from '../data/site';
   </div></section>
 
   <section><div class="wrap"><Trust /></div></section>
+  <section style="padding-top:0"><div class="wrap"><Guides title="Blogdan rehberler" /><p class="more"><a href="/blog">Tüm yazılar →</a></p></div></section>
   <section style="padding-top:0"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div><Faq /></div></section>
   <section style="padding-top:0"><div class="wrap"><Visit /></div></section>
 </Base>
 
 <style>
-.more{margin:18px 0 0}
+.about{display:inline-block;margin-top:16px;font-weight:600}
+.more{margin:22px 0 0}
 .shop{padding-top:40px}
 .shop-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .lead{font-size:18px;color:#C9C4B8;margin:20px 0 0;max-width:520px}

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SellForm from '../components/SellForm.astro';
+import Guides from '../components/Guides.astro';
 ---
 <Base title="Telefonunu Sat" description="Kadıköy Koşuyolu'nda ikinci el telefonunu sat. Modelini ve durumunu yaz, teklifimizi WhatsApp'tan alalım.">
   <section class="sat"><div class="wrap sell">
@@ -16,6 +17,7 @@ import SellForm from '../components/SellForm.astro';
     </div>
     <SellForm />
   </div></section>
+  <section><div class="wrap"><Guides slugs={["imei-kayitli-mi-nasil-anlasilir","iphone-batarya-sagligi-kac-olunca-degismeli"]} title="Satmadan önce kontrol et" /></div></section>
 </Base>
 <style>
 .sat{background:var(--gold);color:#1E1B21;padding:150px 0 96px;min-height:100vh}

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Visit from '../components/Visit.astro';
 import { site, wa } from '../data/site';
+import ServiceLinks from '../components/ServiceLinks.astro';
 ---
 <Base title="İletişim" description="ONR İletişim, Koşuyolu Cad. No: 3/1, 34345 Kadıköy / İstanbul. Telefon: 0533 735 33 34. Pazartesi–Cuma 09:00–19:00, Cumartesi 10:00–19:00. WhatsApp'tan yaz, yol tarifi al.">
   <div class="wrap page-top">
@@ -11,4 +12,5 @@ import { site, wa } from '../data/site';
     <div class="cta" style="margin-top:28px"><a class="btn g" href={wa('Merhaba, ')}>WhatsApp'tan yaz</a><a class="btn o" href={`tel:${site.phoneE164}`}>{site.phone}</a></div>
   </div>
   <section><div class="wrap"><Visit heading="Dükkânımız" /></div></section>
+  <section style="padding-top:0"><div class="wrap"><div class="head"><h2>Hizmetlerimiz</h2></div><ServiceLinks /></div></section>
 </Base>

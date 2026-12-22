@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Stock from '../components/Stock.astro';
 import Trust from '../components/Trust.astro';
+import Guides from '../components/Guides.astro';
 ---
 <Base title="İkinci El ve Sıfır Telefonlar" description="Kadıköy Koşuyolu'nda ikinci el ve sıfır telefon. Stok sık değiştiği için güncel modelleri ve fiyatları WhatsApp'tan soruyoruz.">
   <div class="wrap page-top">
@@ -14,4 +15,5 @@ import Trust from '../components/Trust.astro';
     <div class="head"><h2>Telefon alırken</h2></div>
     <Trust />
   </div></section>
+  <section style="padding-top:0"><div class="wrap"><Guides slugs={["ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler","imei-kayitli-mi-nasil-anlasilir","iphone-batarya-sagligi-kac-olunca-degismeli"]} title="Telefon almadan önce oku" /></div></section>
 </Base>
