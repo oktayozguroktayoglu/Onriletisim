@@ -24,7 +24,7 @@ export const services: Service[] = [
     wa: 'Merhaba, iPhone ekran değişimi için fiyat almak istiyorum. Modelim: ',
     intro: [
       'iPhone\'unun ekranı çatladıysa, görüntüde çizgiler ya da renkli lekeler varsa veya dokunmatik bazı yerlerde tepki vermiyorsa ekran değişimi gerekebilir.',
-      'Koşuyolu Caddesi\'ndeki dükkânımızda iPhone ekranlarına bakıyoruz. Modelini ve sorunu WhatsApp\'tan yaz; hangi ekranın takılacağını ve fiyatını sana yazalım.',
+      'Koşuyolu Caddesi\'ndeki mağazamızda iPhone ekranlarına bakıyoruz. Modelini ve sorunu WhatsApp\'tan yaz; hangi ekranın takılacağını ve fiyatını sana yazalım.',
     ],
     signs: ['Ön camda çatlak ya da kırık', 'Ekranda yeşil, mor ya da beyaz çizgiler', 'Görüntü var ama dokunmatik bazı yerlerde çalışmıyor', 'Ekran tamamen siyah, telefon ise çalışıyor (titreşim, ses var)', 'Ekranın kenarı kalkmış ya da kasa ile arasında boşluk oluşmuş'],
     before: ['Mümkünse telefonunu iCloud\'a ya da bilgisayara yedekle.', 'Ekran şifreni hatırladığından emin ol; değişimden sonra test için gerekebilir.', 'Kılıfı ve ekran koruyucuyu çıkarabilirsin.', 'Ekranın kenarı kalkmışsa telefonu kullanmaya devam etme; bu, bataryanın şiştiğinin işareti olabilir.'],
@@ -114,7 +114,7 @@ export const services: Service[] = [
     price: ['Sorunun temizlikle mi, soket değişimiyle mi çözüleceği.', 'Telefonun modeli: bazı modellerde soket ayrı bir parça, bazılarında kart üzerindedir.'],
     faq: [
       { q: 'Kablosuz şarj çalışıyor ama kabloyla olmuyor; sorun ne?', a: 'Bu genelde şarj girişinin kirlendiğini ya da hasar gördüğünü gösterir; batarya büyük ihtimalle sağlamdır.' },
-      { q: 'Soketi kendim temizleyebilir miyim?', a: 'Metal ya da sivri bir cisimle denemeni önermeyiz; pinler kolayca zarar görür. Dükkânda bakmamız daha güvenli.' },
+      { q: 'Soketi kendim temizleyebilir miyim?', a: 'Metal ya da sivri bir cisimle denemeni önermeyiz; pinler kolayca zarar görür. Mağazada bakmamız daha güvenli.' },
     ],
     related: ['iphone-batarya-degisimi', 'samsung-batarya-degisimi', 'telefon-suya-dustu'],
   },

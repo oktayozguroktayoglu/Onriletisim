@@ -15,7 +15,7 @@ const { head = true, all = true, details = false } = Astro.props;
   {head && (
     <div class="acchead">
       <div><p class="eyebrow">Kılıf ve aksesuar</p><h2>Yeni de olsa eski de, telefonuna uygun kılıf burada.</h2></div>
-      <p class="lead">Telefonunu yeni aldıysan, tamirden yeni çıktıysa ya da yıllardır aynı telefonu kullanıyorsan: kılıfı, kırılmaz camı ve şarj aleti dükkânda.</p>
+      <p class="lead">Telefonunu yeni aldıysan, tamirden yeni çıktıysa ya da yıllardır aynı telefonu kullanıyorsan: kılıfı, kırılmaz camı ve şarj aleti mağazada.</p>
     </div>
   )}
 
@@ -26,7 +26,7 @@ const { head = true, all = true, details = false } = Astro.props;
   </div>
 
   {shelves.map((s, i) => {
-    // Görsel sırası: Onur Bey'in dükkân fotoğrafı > hazır fotoğraf (Pexels, Unsplash, Wikimedia; temsilî) > logosuz çizim
+    // Görsel sırası: Onur Bey'in mağazada çektiği fotoğraf > hazır fotoğraf (Pexels, Unsplash, Wikimedia; temsilî) > logosuz çizim
     const cards = s.items.map((it) => {
       const shop = shopPhoto(s.id, it.title, s.alt ? `${it.title} ${s.alt}` : it.title);
       return { it, shop, pex: shop ? null : accPhoto(it.img) };

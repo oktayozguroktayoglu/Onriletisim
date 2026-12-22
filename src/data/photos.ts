@@ -18,7 +18,7 @@ const TR: Record<string, string> = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's'
 export const urunKey = (shelf: string, title: string) =>
   `${shelf}-${title}`.toLocaleLowerCase('tr').replace(/[çğıöşüâîû]/g, (c) => TR[c]).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
-/** Onur Bey'in dükkânda çektiği ürün fotoğrafı (public/urun/<anahtar>.webp, kare); yoksa null. */
+/** Onur Bey'in mağazada çektiği ürün fotoğrafı (public/urun/<anahtar>.webp, kare); yoksa null. */
 export function shopPhoto(shelf: string, title: string, alt: string): { src: string; alt: string } | null {
   const key = urunKey(shelf, title);
   return existsSync(join(process.cwd(), 'public/urun', `${key}.webp`)) ? { src: `/urun/${key}.webp`, alt } : null;

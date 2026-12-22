@@ -49,4 +49,4 @@ Faturalı bir telefon, hem IMEI kaydı hem de olası bir garanti için güvenced
 
 Bu kontrolleri yapmakta zorlanıyorsan, almayı düşündüğün telefonu satıcıyla birlikte bir servise götürüp baktırabilirsin. Birkaç dakikalık bir kontrol, sonradan çıkabilecek bir masraftan seni korur.
 
-Dükkânımızdaki ikinci el ve sıfır telefonlar için [Telefonlar](/telefonlar) sayfasına, eski telefonunu satmak istiyorsan [Telefonunu Sat](/telefonunu-sat) sayfasına bakabilirsin. Yeni aldığın telefon için [kılıf ve kırılmaz cam](/aksesuar#kilif) da dükkânda.
+Mağazamızdaki ikinci el ve sıfır telefonlar için [Telefonlar](/telefonlar) sayfasına, eski telefonunu satmak istiyorsan [Telefonunu Sat](/telefonunu-sat) sayfasına bakabilirsin. Yeni aldığın telefon için [kılıf ve kırılmaz cam](/aksesuar#kilif) da mağazada.

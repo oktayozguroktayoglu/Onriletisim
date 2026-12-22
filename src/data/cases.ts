@@ -1,7 +1,7 @@
 // Ana sayfadaki "Kılıf ve aksesuar" vitrini: sekmeler ve her sekmedeki kartlar.
 // Her kart WhatsApp'ı kendi hazır mesajıyla açar (q). İstatistikte "<sekme>:<başlık>" olarak sayılır.
 // Kartın görseli, öncelik sırasıyla:
-//  1. Onur Bey'in dükkânda çektiği fotoğraf: public/urun/<sekme>-<kart başlığı>.webp, Türkçe harfsiz ve tireli
+//  1. Onur Bey'in mağazada çektiği fotoğraf: public/urun/<sekme>-<kart başlığı>.webp, Türkçe harfsiz ve tireli
 //     (ör. kilif-iphone-18-pro-max, cam-galaxy-s26-ultra, sarj-powerbank, saat-akilli-saat).
 //     Hazırlamak için: node scripts/urun-foto.mjs <fotoğraf> <anahtar>
 //  2. img: Pexels fotoğrafı (temsilî, derlemede indirilir)
@@ -15,7 +15,7 @@ export type Art =
 
 // img: src/data/acc-photos.json anahtarı (Pexels fotoğrafı)
 export type ShelfItem = { small: string; title: string; q: string; art: Art; img?: string };
-// alt: dükkân fotoğrafının alt metninde başlığa eklenecek söz ("iPhone 18 Pro Max kılıfı")
+// alt: mağaza fotoğrafının alt metninde başlığa eklenecek söz ("iPhone 18 Pro Max kılıfı")
 // photoNote: hazır fotoğraf kullanılan sekmenin notu ("Fotoğraflar ..." diye devam eder); yoksa "temsilîdir; ..."
 export type Shelf = { id: string; tab: string; desc: string; cta: string; alt?: string; photoNote?: string; items: ShelfItem[]; note: { text: string; link: string; q: string } };
 
@@ -42,7 +42,7 @@ export const shelves: Shelf[] = [
     id: 'cam', tab: 'Kırılmaz cam', cta: 'Camı sor →', alt: 'kırılmaz camı',
     desc: 'Ekran koruyucu kırılmaz camlar.',
     items: flagships.map((f) => ({ small: f.brand, title: f.model, q: `Merhaba, ${f.model} için kırılmaz cam var mı?`, art: { kind: 'glass', color: f.color, notch: f.notch } })),
-    note: { text: 'Kırılmaz camı dükkânda yerinde takıyoruz. Başka bir model mi?', link: 'Modelini yaz, soralım →', q: 'Merhaba, ... modelim için kırılmaz cam var mı?' },
+    note: { text: 'Kırılmaz camı mağazada yerinde takıyoruz. Başka bir model mi?', link: 'Modelini yaz, soralım →', q: 'Merhaba, ... modelim için kırılmaz cam var mı?' },
   },
   {
     id: 'sarj', tab: 'Şarj ve powerbank', cta: 'Sor →',

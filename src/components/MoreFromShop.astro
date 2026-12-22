@@ -1,8 +1,8 @@
 ---
 import { cleanPath } from '../lib/url';
-// Sayfa sonlarında dükkânın diğer bölümlerine geçiş. Bulunulan sayfa listelenmez.
+// Sayfa sonlarında mağazanın diğer bölümlerine geçiş. Bulunulan sayfa listelenmez.
 interface Props { title?: string }
-const { title = 'Dükkânda başka neler var?' } = Astro.props;
+const { title = 'Mağazada başka neler var?' } = Astro.props;
 const here = cleanPath(Astro.url.pathname);
 const all = [
   { href: '/teknik-servis', t: 'Teknik servis', d: 'Ekran, batarya, şarj soketi, kamera ve daha fazlası.', cta: 'Arızanı seç' },

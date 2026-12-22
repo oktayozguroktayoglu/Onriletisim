@@ -1,4 +1,4 @@
-// Dükkânın bilgileri tek yerde. Boş bırakılan alanlar sitede gösterilmez.
+// Mağazanın bilgileri tek yerde. Boş bırakılan alanlar sitede gösterilmez.
 export const site = {
   name: 'ONR İletişim',
   owner: 'Onur Halis',
@@ -7,7 +7,8 @@ export const site = {
   phoneE164: '+905337353334',
   whatsapp: '905337353334',
   // Adres, telefon ve saatler Google İşletme Profili'yle aynı tutulmalı (21 Ara 2026'da profilden alındı).
-  neighborhood: 'Koşuyolu Mahallesi',
+  // Semt adı ekisiz yazılır (Google Haritalar'daki gibi): "Koşuyolu, Koşuyolu Caddesi No: 3/1"
+  neighborhood: 'Koşuyolu',
   street: 'Koşuyolu Caddesi',
   doorNo: '3/1',
   postalCode: '34345',
@@ -25,7 +26,7 @@ export const site = {
   googleMaps: 'https://maps.google.com/maps?cid=6222379318750859898',
   googleReviews: 'https://search.google.com/local/writereview?placeid=ChIJw0i3iee5yhQRetLh1wVVWlY',
   brands: ['iPhone', 'Samsung', 'Xiaomi', 'Huawei', 'Oppo'],
-  // Dükkâna yakın semtler (Google İşletme Profili'nde hizmet bölgesi tanımlı değil)
+  // Mağazaya yakın semtler (Google İşletme Profili'nde hizmet bölgesi tanımlı değil)
   areas: ['Koşuyolu', 'Acıbadem', 'Altunizade', 'Hasanpaşa', 'Fikirtepe'],
   // Google E-Tablo "Web'de yayınla > CSV" adresi. Doluysa Telefonlar sayfası stoku buradan canlı okur.
   stockCsvUrl: '',

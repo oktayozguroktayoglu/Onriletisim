@@ -29,8 +29,8 @@ import { getCollection } from 'astro:content';
 const hasGuides = (await getCollection('blog', (p) => !p.data.draft && p.data.services.includes(s.slug))).length > 0;
 // Tamirden sonra işine yarayacak bölüm (aksesuar sekmesi ya da telefonlar)
 const after: Record<string, { k: string; href: string; t: string; d: string; cta: string }> = {
-  'iphone-ekran-degisimi': { k: 'Tamirden sonra', href: '/aksesuar#cam', t: 'Yeni ekranını kırılmaz camla koru', d: 'Kırılmaz camı dükkânda yerinde takıyoruz; iPhone modeline uyanı sor.', cta: 'Kırılmaz camlara bak' },
-  'samsung-ekran-degisimi': { k: 'Tamirden sonra', href: '/aksesuar#cam', t: 'Yeni ekranını kırılmaz camla koru', d: 'Kırılmaz camı dükkânda yerinde takıyoruz; Samsung modeline uyanı sor.', cta: 'Kırılmaz camlara bak' },
+  'iphone-ekran-degisimi': { k: 'Tamirden sonra', href: '/aksesuar#cam', t: 'Yeni ekranını kırılmaz camla koru', d: 'Kırılmaz camı mağazada yerinde takıyoruz; iPhone modeline uyanı sor.', cta: 'Kırılmaz camlara bak' },
+  'samsung-ekran-degisimi': { k: 'Tamirden sonra', href: '/aksesuar#cam', t: 'Yeni ekranını kırılmaz camla koru', d: 'Kırılmaz camı mağazada yerinde takıyoruz; Samsung modeline uyanı sor.', cta: 'Kırılmaz camlara bak' },
   'arka-cam-degisimi': { k: 'Tamirden sonra', href: '/aksesuar#kilif', t: 'Yeni arka camını kılıfla koru', d: 'Popüler modeller için şeffaf, silikon ve cüzdan kılıflar.', cta: 'Kılıflara bak' },
   'kamera-tamiri': { k: 'Tamirden sonra', href: '/aksesuar#kilif', t: 'Telefonunu kılıfla koru', d: 'Popüler modeller için şeffaf, silikon ve cüzdan kılıflar.', cta: 'Kılıflara bak' },
   'sarj-soketi-tamiri': { k: 'Tamirden sonra', href: '/aksesuar#sarj', t: 'Doğru kablo ve adaptörle şarj et', d: 'Hızlı şarj adaptörleri, Type-C ve Lightning kablolar.', cta: 'Şarj aletlerine bak' },

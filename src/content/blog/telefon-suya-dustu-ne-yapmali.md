@@ -41,7 +41,7 @@ Yeni telefonların çoğu belirli bir derinlikte ve sürede suya dayanıklı ola
 - Kameranın içinde buğulanma görüyorsun.
 - Telefon deniz suyuna ya da şekerli bir içeceğe düştü.
 
-Servis, telefonu açıp sıvının nereye ulaştığına bakar ve gerekirse anakartı temizler. Koşuyolu'ndaki dükkânımızda nasıl baktığımızı [suya düşen telefon tamiri](/hizmetler/telefon-suya-dustu) sayfasında anlattık. Ne kadar erken bakılırsa korozyon o kadar az yayılmış olur.
+Servis, telefonu açıp sıvının nereye ulaştığına bakar ve gerekirse anakartı temizler. Koşuyolu'ndaki mağazamızda nasıl baktığımızı [suya düşen telefon tamiri](/hizmetler/telefon-suya-dustu) sayfasında anlattık. Ne kadar erken bakılırsa korozyon o kadar az yayılmış olur.
 
 ## Verilerimi kaybeder miyim?
 
