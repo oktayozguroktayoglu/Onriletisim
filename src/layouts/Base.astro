@@ -59,15 +59,22 @@ const schema = {
 <a class="btn g wa" href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a>
 <button class="mtog" id="mtog" type="button" aria-expanded="false" aria-controls="mnav"><span class="bars" aria-hidden="true"></span><span class="mtxt">Menü</span></button>
 </nav>
-<div class="mnav" id="mnav" hidden>{[...nav, { href: '/hakkimizda', label: 'Hakkımızda' }].map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}<a class="mtel" href={`tel:${site.phoneE164}`}>Ara: {site.phone}</a><p class="mhours"><OpenBadge /><br><small>{site.hours}</small></p></div>
+<div class="mnav" id="mnav" hidden>{[...nav, { href: '/hakkimizda', label: 'Hakkımızda' }].map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}<a class="mtel" href={`tel:${site.phoneE164}`}>Ara: {site.phone}</a><p class="mhours"><OpenBadge /><br><small>{site.hours}</small></p>
+<div class="mmap" id="mmap" data-src={`https://www.google.com/maps?q=${encodeURIComponent('ONR İletişim, ' + address)}&output=embed`}>
+<button type="button" class="mmap-btn" id="mmapbtn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Haritayı göster</b><small>{streetAddress}, {site.district}</small></button>
+</div>
+<a class="btn g mdir" href={mapsUrl}>Yol tarifi al</a>
+</div>
 </header>
 <script is:inline>
 {
 const b = document.getElementById('mtog'), m = document.getElementById('mnav');
-const set = (o) => { b.setAttribute('aria-expanded', String(o)); m.hidden = !o; };
+const set = (o) => { b.setAttribute('aria-expanded', String(o)); m.hidden = !o; document.documentElement.classList.toggle('mopen', o); };
+const mb = document.getElementById('mmapbtn'), mm = document.getElementById('mmap');
+mb && mb.addEventListener('click', () => { const f = document.createElement('iframe'); f.src = mm.dataset.src; f.title = 'ONR İletişim haritası'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; mm.replaceChildren(f); });
 b.addEventListener('click', () => set(m.hidden));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } });
-document.addEventListener('click', (e) => { if (!m.hidden && !m.contains(e.target) && !b.contains(e.target)) set(false); });
+document.addEventListener('click', (e) => { const p = e.composedPath(); if (!m.hidden && !p.includes(m) && !p.includes(b)) set(false); });
 m.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
 matchMedia('(min-width:861px)').addEventListener('change', (e) => { if (e.matches) set(false); });
 }
@@ -142,9 +149,19 @@ nav.top .wa{min-height:42px;border-radius:999px;padding:0 18px;font-size:14px}
 .mtog .bars,.mtog .bars::before,.mtog .bars::after{display:block;width:16px;height:2px;border-radius:2px;background:var(--gold2);position:relative;transition:transform .2s,background .2s}
 .mtog .bars::before,.mtog .bars::after{content:"";position:absolute;left:0}.mtog .bars::before{top:-5px}.mtog .bars::after{top:5px}
 .mtog[aria-expanded="true"] .bars{background:transparent}.mtog[aria-expanded="true"] .bars::before{transform:translateY(5px) rotate(45deg)}.mtog[aria-expanded="true"] .bars::after{transform:translateY(-5px) rotate(-45deg)}
-.mnav{max-width:1240px;margin:8px auto 0;display:flex;flex-direction:column;padding:8px;border-radius:22px;background:rgba(30,27,33,.97);border:1px solid rgba(212,175,55,.35);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.mnav{position:fixed;inset:0;z-index:-1;display:flex;flex-direction:column;padding:96px 20px calc(24px + env(safe-area-inset-bottom));background:var(--bg);overflow-y:auto;overscroll-behavior:contain;animation:mnavIn .2s ease-out}
+@keyframes mnavIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+html.mopen,html.mopen body{overflow:hidden}
+html.mopen .mbar{display:none!important}
+.mmap{margin-top:14px;border-radius:18px;overflow:hidden;border:1px solid #3A3640;min-height:190px;flex:none;display:grid;background:radial-gradient(circle at 70% 30%,rgba(212,175,55,.16),transparent 60%),#28252C}
+.mmap iframe{width:100%;height:220px;border:0;display:block}
+.mmap-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:24px;min-height:190px}
+.mmap-btn b{font:700 17px Sora,sans-serif;color:var(--ink)}.mmap-btn small{color:var(--mute);font-size:13px}
+.mmap-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:-4px;border-radius:18px}
+.mnav .mdir{margin-top:12px;justify-content:center;font-family:inherit;font-size:16px;min-height:52px;flex:none}
+.mnav .mdir:hover{background:var(--gold2);color:#1E1B21}
 .mnav[hidden]{display:none}
-.mnav a{display:flex;align-items:center;min-height:50px;padding:0 16px;border-radius:14px;color:var(--ink);text-decoration:none;font-family:Sora,sans-serif;font-weight:600;font-size:17px}
+.mnav a{display:flex;align-items:center;min-height:52px;padding:0 14px;border-radius:14px;color:var(--ink);text-decoration:none;font-family:Sora,sans-serif;font-weight:700;font-size:22px;flex:none}
 .mnav a:hover,.mnav a[aria-current]{color:var(--gold2);background:#2B2830}
 .mnav .mtel{margin-top:6px;border-top:1px solid #34303A;border-radius:0 0 14px 14px;color:var(--gold2);font-family:inherit;font-size:15px}
 @media(max-width:860px){.links,nav.top .wa{display:none}.mtog{display:inline-flex}.mbar{display:flex}.ftr .wrap:first-child{grid-template-columns:1fr}}
