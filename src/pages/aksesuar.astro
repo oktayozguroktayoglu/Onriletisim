@@ -4,6 +4,7 @@ import ServiceLinks from '../components/ServiceLinks.astro';
 import AccessoryShelf from '../components/AccessoryShelf.astro';
 import Crumbs from '../components/Crumbs.astro';
 import MoreFromShop from '../components/MoreFromShop.astro';
+import Guides from '../components/Guides.astro';
 ---
 <Base title="Aksesuar" description="Kadıköy Koşuyolu'nda telefon aksesuarı: kılıf, kırılmaz cam, şarj aleti, kablo, kulaklık, akıllı saat ve powerbank.">
   <div class="wrap page-top">
@@ -12,6 +13,7 @@ import MoreFromShop from '../components/MoreFromShop.astro';
     <p class="lead">Telefonun yeni de olsa eski de: modelini yaz, uyan kılıf ve camları gönderelim. Kırılmaz camı mağazada yerinde takıyoruz.</p>
   </div>
   <section style="padding-top:24px"><div class="wrap"><AccessoryShelf head={false} all={false} details /></div></section>
-  <section style="padding-top:0"><div class="wrap"><div class="head"><h2>Kılıf yetmediyse</h2></div><ServiceLinks slugs={["iphone-ekran-degisimi","samsung-ekran-degisimi","arka-cam-degisimi","kamera-tamiri"]} /></div></section>
+  <section style="padding-top:0"><div class="wrap"><div class="head"><h2>Kılıf yetmediyse</h2></div><ServiceLinks slugs={["iphone-ekran-degisimi","samsung-ekran-degisimi","xiaomi-ekran-degisimi","huawei-ekran-degisimi","oppo-ekran-degisimi","arka-cam-degisimi","kamera-tamiri"]} /></div></section>
+  <section style="padding-top:0"><div class="wrap"><Guides slugs={["kirilmaz-cam-cesitleri","orijinal-ve-muadil-ekran-farki"]} title="Faydalı rehberler" /></div></section>
   <section style="padding-top:0"><div class="wrap"><MoreFromShop /></div></section>
 </Base>

@@ -17,7 +17,9 @@ import '@fontsource/roboto-condensed/latin-700.css';
 import '../styles/global.css';
 import { site, nav, address, streetAddress, mapsUrl } from '../data/site';
 import OpenBadge from '../components/OpenBadge.astro';
-import { services, nameOf } from '../data/services';
+import { bySlug, nameOf } from '../data/services';
+// Alt bilgideki hizmetler: en çok aranan altı sayfa (tümü /hizmetler'de)
+const footSvc = ['iphone-ekran-degisimi', 'iphone-batarya-degisimi', 'samsung-ekran-degisimi', 'samsung-batarya-degisimi', 'sarj-soketi-tamiri', 'telefon-suya-dustu'].map((s) => bySlug[s]).filter(Boolean);
 import { cleanPath } from '../lib/url';
 
 // bar: telefondaki alt şerit (Ara / WhatsApp / Yol Tarifi); butonları sayfada zaten olan sayfalarda kapatılır
@@ -126,7 +128,7 @@ h.addEventListener('focusin', () => h.classList.remove('hide'));
 <p><a href={`tel:${site.phoneE164}`}>{site.phone}</a>{site.hours && <><br>{site.hours}</>}</p>
 </div>
 <div class="fcol"><b>Sayfalar</b>{nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href="/hizmetler">Hizmetler</a><a href="/hakkimizda">Hakkımızda</a></div>
-<div class="fcol"><b>Hizmetler</b>{services.slice(0, 6).map((x) => <a href={`/hizmetler/${x.slug}`}>{nameOf(x)}</a>)}<a href="/hizmetler">Tümü →</a></div>
+<div class="fcol"><b>Hizmetler</b>{footSvc.map((x) => <a href={`/hizmetler/${x.slug}`}>{nameOf(x)}</a>)}<a href="/hizmetler">Tümü →</a></div>
 <div class="fcol"><b>Bize ulaşın</b><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a><a href={mapsUrl}>Yol tarifi</a>{site.googleReviews && <a href={site.googleReviews}>Google'da yorum yaz</a>}{site.instagram && <a href={site.instagram}>Instagram</a>}</div>
 </div>
 <div class="wrap legal"><span>© {new Date().getFullYear()} {site.name}</span><span><a href="/kvkk">KVKK Aydınlatma Metni</a> · <a href="/cerez-politikasi">Çerez Politikası</a> · <a href="#main">Başa dön ↑</a></span></div>

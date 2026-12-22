@@ -54,7 +54,7 @@ const ld = [
   {svc.length > 0 && (
     <section style="padding-top:40px"><div class="wrap body">
       <div class="svc"><p class="eyebrow">Koşuyolu, Kadıköy</p><h2>Bu konuda yardım lazım mı?</h2>
-        <div class="links">{svc.map((s) => <a href={`/hizmetler/${s.slug}`}>{nameOf(s)} →</a>)}</div>
+        <div class="links">{svc.slice(0, 6).map((s) => <a href={`/hizmetler/${s.slug}`}>{nameOf(s)} →</a>)}{svc.length > 6 && <a href="/hizmetler">Tüm hizmetler →</a>}</div>
       </div>
     </div></section>
   )}

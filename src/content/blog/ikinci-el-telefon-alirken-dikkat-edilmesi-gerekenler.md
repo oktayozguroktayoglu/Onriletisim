@@ -13,7 +13,7 @@ Türkiye'de kullanılan her telefonun IMEI numarasının kayıtlı olması gerek
 
 ## 2. Hesap kilidi
 
-iPhone'da **Ayarlar > [ad] > Bul** bölümünde "iPhone'umu Bul" kapalı olmalı ya da telefon tamamen sıfırlanmış, açılış ekranında olmalı. Android'de de telefon sıfırlandıktan sonra önceki sahibin Google hesabını istememeli. Hesap kilidi açık bir telefonu sen kullanamazsın.
+iPhone'da **Ayarlar > [ad] > Bul** bölümünde "iPhone'umu Bul" kapalı olmalı ya da telefon tamamen sıfırlanmış, açılış ekranında olmalı. Android'de de telefon sıfırlandıktan sonra önceki sahibin Google hesabını istememeli. Hesap kilidi açık bir telefonu sen kullanamazsın. Satıcı tarafındaysan doğru sırayı [telefonu satmadan önce sıfırlama](/blog/telefonu-satmadan-once-sifirlama) yazımızda anlattık.
 
 ## 3. Batarya sağlığı
 
