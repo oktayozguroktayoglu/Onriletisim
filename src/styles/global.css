@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--bg:#07090F;--panel:#0E1424;--line:#232C42;--ink:#F3EFE6;--soft:#B4BACA;--mute:#8E97AB;--gold:#D4AF37;--gold2:#E8C766}
+:root{color-scheme:dark;--bg:#1E1B21;--panel:#28252C;--line:#3A3640;--ink:#F3EFE6;--soft:#C4BEC6;--mute:#A39DA8;--gold:#D4AF37;--gold2:#F0DC9E}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
@@ -7,7 +7,7 @@ h2{font-size:clamp(32px,4.2vw,50px);letter-spacing:-1px}
 a{color:var(--gold2)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
-.btn.g{background:var(--gold);color:#07090F}.btn.g:hover{background:var(--gold2)}
+.btn.g{background:var(--gold);color:#1E1B21}.btn.g:hover{background:var(--gold2)}
 .btn.o{color:var(--ink);border:1px solid rgba(243,239,230,.35);background:none}.btn.o:hover{border-color:var(--gold)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .eyebrow{font-size:13px;font-weight:600;color:var(--gold);margin:0 0 14px}

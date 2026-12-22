@@ -34,11 +34,11 @@ import { site, wa } from '../data/site';
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .hint{display:flex;align-items:center;gap:10px;margin-top:36px;font-size:14px;color:var(--mute);transition:opacity .2s}
 .stage{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:0;display:grid;place-items:center}
-.copy{position:relative;z-index:1;will-change:opacity,transform;text-shadow:0 2px 24px rgba(7,9,15,.9)}
+.copy{position:relative;z-index:1;will-change:opacity,transform;text-shadow:0 2px 24px rgba(30,27,33,.9)}
 .stage::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.22),rgba(212,175,55,0) 65%);opacity:var(--glow,.4)}
 #ph{position:relative;width:100%;height:100%;max-width:none}
 .tags{position:absolute;inset:0;pointer-events:none}
-.tag{position:absolute;padding:6px 12px;border-radius:999px;background:rgba(7,9,15,.82);border:1px solid rgba(212,175,55,.5);font-size:16px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+.tag{position:absolute;padding:6px 12px;border-radius:999px;background:rgba(30,27,33,.82);border:1px solid rgba(212,175,55,.5);font-size:16px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
 .tag.on{opacity:1;transform:none}
 #hero .lead .sm{display:none}
 /* WhatsApp düğmesi telefonun altında; yeri JS ile telefonun alt kenarına göre ayarlanır (JS yoksa sahnenin altında kalır) */
