@@ -86,6 +86,20 @@ const copy = document.getElementById('copy'), mob = matchMedia('(max-width:860px
 // Telefon 5 px büyük çizilir: kapalı telefon karede 490 px boyunda (y 235-725), ölçeğe 5 px'lik pay eklenir.
 const PH = 490, PW = 236, PB = 245, PLUS = 5, FR = 960, wa = document.getElementById('hwa');
 let zoom = 0, dim = 0, lastKey = '', lastTags = '';
+// Açılma karelerinde (23-94) parçaların sınırları: kare pikseliyle, karenin ortasına göre üst, alt, sol, sağ
+// (sayfadaki dönüş dahil; yalnızca büyüyen sınır, ölçek titremesin). Kareler değişirse yeniden ölçülmeli (alfa > 40).
+const EXT = [-236,249,-151,140,-236,249,-151,141,-236,249,-152,142,-236,249,-152,143,-236,250,-152,144,-236,250,-153,146,-236,251,-153,148,-236,252,-153,150,-236,252,-153,153,-236,253,-153,156,-236,254,-153,159,-236,255,-154,162,-236,256,-154,166,-236,257,-154,170,-236,259,-154,174,-236,260,-155,178,-236,261,-155,183,-236,263,-156,187,-236,265,-158,192,-237,266,-159,197,-238,268,-161,202,-239,270,-164,207,-240,272,-166,212,-241,273,-169,217,-243,276,-172,223,-245,277,-176,228,-247,279,-179,233,-248,281,-183,239,-250,284,-188,245,-253,286,-192,250,-255,288,-196,256,-257,290,-201,261,-259,292,-207,267,-262,295,-212,272,-265,297,-217,278,-267,299,-223,283,-271,301,-228,289,-273,304,-234,294,-276,305,-240,299,-279,308,-246,305,-283,310,-252,309,-286,312,-258,314,-289,314,-264,319,-292,316,-271,324,-295,318,-277,328,-299,320,-283,332,-302,322,-289,336,-305,324,-296,340,-309,325,-302,343,-312,327,-308,347,-315,328,-314,350,-318,329,-320,352,-321,331,-326,355,-325,332,-332,357,-328,333,-338,359,-331,334,-343,360,-334,335,-348,361,-336,335,-353,362,-339,335,-358,362,-342,336,-363,363,-344,337,-367,363,-347,337,-371,364,-349,338,-375,364,-351,338,-379,365,-353,338,-382,365,-355,339,-384,365,-356,339,-387,366,-358,339,-389,366,-359,340,-391,366,-359,340,-392,366,-360,340,-393,367,-360,341,-393,367];
+const ext = (j) => EXT.slice((j - R + 1) * 4, (j - R + 1) * 4 + 4);
+// Açılan telefonun sığacağı alan (tuvale göre CSS piksel): üstte menünün altı, altta WhatsApp düğmesinin (telefonda alt şeridin) üstü
+let band = null, waTop = null;
+function setBand() {
+  const hd = document.querySelector('.hdr'), t = (hd ? (parseFloat(getComputedStyle(hd).top) || 0) + hd.offsetHeight : 0) + 10;
+  // Telefonda alt şerit ekranın dibinde sabit durur; tuval ekrandan uzun olabilir, görünen yüksekliğe göre hesaplanır
+  let b = Math.min(cv.clientHeight, innerHeight) - 10;
+  if (mob.matches) { const mb = document.getElementById('mbar'); if (mb && getComputedStyle(mb).display !== 'none') b -= mb.offsetHeight + 10; }
+  else if (waTop !== null) b = waTop - 4;
+  band = { t, b, x: 16 };
+}
 const lite = still.matches || !!(navigator.connection && navigator.connection.saveData);
 const step = mob.matches ? 2 : 1;
 const src = (i) => i < R ? '/f/r' + String(i).padStart(3, '0') + '.webp' : '/f/f' + String(i - R + 1).padStart(3, '0') + '.webp';
@@ -114,20 +128,21 @@ else {
     if (document.readyState === 'complete') idle(start); else addEventListener('load', () => idle(start), { once: true });
   }
 }
-function size() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); draw(want, true); place(r); }
+function size() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); place(r); setBand(); draw(want, true); }
 // Masaüstünde WhatsApp düğmesini kapalı telefonun alt kenarının hemen altına yerleştirir. Telefonda CSS'teki yerinde (altta) kalır.
 function place(r) {
   if (!wa || !r.height) return;
-  if (mob.matches) { wa.style.top = ''; wa.style.bottom = ''; return; }
+  if (mob.matches) { wa.style.top = ''; wa.style.bottom = ''; waTop = null; return; }
   const st = wa.offsetParent ? wa.offsetParent.getBoundingClientRect().top : 0, off = r.top - st;
   const sc = Math.min(r.width, r.height) / FR * 1.3 + PLUS / PH, bottom = r.height / 2 + PB * sc;
   const top = Math.min(bottom + 14, r.height - wa.offsetHeight - 24);
-  wa.style.bottom = 'auto'; wa.style.top = Math.round(off + top) + 'px';
+  wa.style.bottom = 'auto'; wa.style.top = Math.round(off + top) + 'px'; waTop = top;
 }
 function pick(i) { for (let k = 0; k < N; k++) { for (const j of [i - k, i + k]) { if (j >= 0 && j < N && imgs[j] && imgs[j].complete && imgs[j].naturalWidth) return j; } } return -1; }
 function draw(i, force) {
   const j = pick(i); if (j < 0 || (j === cur && !force)) return; cur = j;
-  const im = imgs[j], d = cv.clientWidth ? cv.width / cv.clientWidth : 1, cy = cv.height / 2;
+  const im = imgs[j], d = cv.clientWidth ? cv.width / cv.clientWidth : 1;
+  let cy = cv.height / 2, cxp = cv.width / 2;
   let s = Math.min(cv.width / im.naturalWidth, cv.height / im.naturalHeight) * 1.3 + PLUS * d / PH, a = 1;
   if (mob.matches) {
     // Telefonda açılışta kapalı telefon ekran yüksekliğinin %60'ı (genişliğin %90'ını aşmadan); kaydırdıkça parçalar ekrana sığacak boyuta iner.
@@ -135,10 +150,25 @@ function draw(i, force) {
     s = big + (s - big) * zoom;
     a = 0.5 + 0.5 * dim; // yazı görünürken telefon soluk, yazı kayboldukça tam parlak
   }
+  // Parçalar açıldıkça menünün ya da düğmenin üstüne taşmasın: gerekirse küçült, sonra en az kaydırmayla alana yerleştir.
+  // Kapalı telefon olduğu gibi kalır; açılmanın ilk 10 karesinde ayar yavaşça devreye girer.
+  if (band && j >= R - 1) {
+    const e = ext(j), t = band.t * d, b = band.b * d, l = band.x * d, rr = cv.width - band.x * d;
+    if (b > t && rr > l) {
+      const sf = Math.min(s, (b - t) / (e[1] - e[0]), (rr - l) / (e[3] - e[2]));
+      let cyf = cy, cxf = cxp;
+      const y0 = cyf + e[0] * sf, y1 = cyf + e[1] * sf, x0 = cxf + e[2] * sf, x1 = cxf + e[3] * sf;
+      if (y0 < t) cyf += t - y0; else if (y1 > b) cyf -= y1 - b;
+      if (x0 < l) cxf += l - x0; else if (x1 > rr) cxf -= x1 - rr;
+      const mix = Math.min(1, (j - R + 1) / 10);
+      s += (sf - s) * mix; cy += (cyf - cy) * mix; cxp += (cxf - cxp) * mix;
+    }
+  }
   const w = im.naturalWidth * s, h = im.naturalHeight * s;
-  cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.globalAlpha = a; cx.translate(cv.width / 2, cy); cx.rotate(rot); cx.drawImage(im, -w / 2, -h / 2, w, h); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1;
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.globalAlpha = a; cx.translate(cxp, cy); cx.rotate(rot); cx.drawImage(im, -w / 2, -h / 2, w, h); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1;
+  // Etiket kutusu çizilen telefonun sınırlarını izler; telefon çok küçük çizilince (yatay telefon) etiketler üst üste binmesin diye gizlenir
   const tb = document.querySelector('.tags'), k = cv.clientWidth / cv.width;
-  if (tb && k) { const L = Math.max(0, (cv.width - w) / 2 * k), T = Math.max(96, (cy - h / 2) * k), R = Math.min(cv.clientWidth, (cv.width + w) / 2 * k), B = Math.min(cv.clientHeight - 90, (cy + h / 2) * k); const css = `inset:auto;left:${L}px;top:${T}px;width:${Math.max(0, R - L)}px;height:${Math.max(0, B - T)}px`; if (css !== lastTags) { tb.style.cssText = css; lastTags = css; } }
+  if (tb && k) { const L = Math.max(0, (cxp - w / 2) * k), T = Math.max(96, (cy - h / 2) * k), R = Math.min(cv.clientWidth, (cxp + w / 2) * k), B = Math.min(cv.clientHeight - 90, (cy + h / 2) * k); const css = `inset:auto;left:${L}px;top:${T}px;width:${Math.max(0, R - L)}px;height:${Math.max(0, B - T)}px` + (w * k < 360 ? ';visibility:hidden' : ''); if (css !== lastTags) { tb.style.cssText = css; lastTags = css; } }
 }
 function progress() {
   const r = hero.getBoundingClientRect(), travel = r.height - innerHeight;
@@ -180,6 +210,8 @@ function update() {
 }
 if (!lite) addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
 new ResizeObserver(size).observe(cv);
+// Alt şerit sayfanın sonunda; ilk ölçümde henüz yoksa sayfa okununca alanı yeniden hesapla
+if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => { setBand(); draw(want, true); }, { once: true });
 update();
 
 }
