@@ -100,7 +100,7 @@ matchMedia('(min-width:861px)').addEventListener('change', (e) => { if (e.matche
 <p>{site.slogan}.<br>{address}</p>
 <p><a href={`tel:${site.phoneE164}`}>{site.phone}</a>{site.hours && <><br>{site.hours}</>}</p>
 </div>
-<div class="fcol"><b>Sayfalar</b>{nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href="/hakkimizda">Hakkımızda</a></div>
+<div class="fcol"><b>Sayfalar</b>{nav.map((n) => <a href={n.href}>{n.label}</a>)}<a href="/hizmetler">Hizmetler</a><a href="/hakkimizda">Hakkımızda</a></div>
 <div class="fcol"><b>Bize ulaşın</b><a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a><a href={mapsUrl}>Yol tarifi</a>{site.googleReviews && <a href={site.googleReviews}>Google'da yorum yaz</a>}{site.instagram && <a href={site.instagram}>Instagram</a>}</div>
 </div>
 <div class="wrap legal"><span>© {new Date().getFullYear()} {site.name}</span><span><a href="/kvkk">KVKK Aydınlatma Metni</a> · <a href="/cerez-politikasi">Çerez Politikası</a></span></div>

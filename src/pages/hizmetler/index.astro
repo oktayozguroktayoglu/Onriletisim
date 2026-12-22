@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import RepairWizard from '../../components/RepairWizard.astro';
+import { services, nameOf } from '../../data/services';
+---
+<Base title="Hizmetler" description="Kadıköy Koşuyolu'nda telefon tamiri hizmetleri: iPhone ve Samsung ekran, batarya değişimi, şarj soketi, suya düşen telefon, arka cam ve kamera tamiri.">
+  <div class="wrap page-top">
+    <p class="eyebrow">Hizmetler</p>
+    <h1>Kadıköy telefon tamiri hizmetleri</h1>
+    <p class="lead">Arızana göre bir sayfa seç: belirtileri, getirmeden önce yapman gerekenleri ve fiyatı neyin belirlediğini anlattık. Fiyatı WhatsApp'tan soruyoruz.</p>
+  </div>
+  <section style="padding-top:24px"><div class="wrap">
+    <div class="grid">{services.map((s) => (
+      <a href={`/hizmetler/${s.slug}`}><b>{nameOf(s)}</b><span>{s.short}</span><em>Detaylar →</em></a>
+    ))}</div>
+  </div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>Aradığın arıza listede yok mu?</h2></div>
+    <RepairWizard />
+  </div></section>
+</Base>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.grid a{display:flex;flex-direction:column;gap:8px;padding:26px;min-height:170px;border-radius:20px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);transition:border-color .2s}
+.grid a:hover{border-color:var(--gold)}
+b{font-family:Sora,sans-serif;font-size:20px;text-transform:none}span{color:var(--soft);font-size:15px;flex:1}em{font-style:normal;color:var(--gold2);font-weight:700;font-size:14px}
+</style>

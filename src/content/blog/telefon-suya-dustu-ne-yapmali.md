@@ -1,0 +1,48 @@
+---
+title: "Telefon suya düştü: ilk 10 dakikada ne yapmalı, ne yapmamalı?"
+description: "Telefonun suya, çaya ya da denize düştüyse ilk dakikalarda yapacakların telefonu kurtarabilir. Pirince koymak neden önerilmiyor, ne zaman servise götürmeli?"
+date: 2026-12-22
+services: ["telefon-suya-dustu", "sarj-soketi-tamiri"]
+---
+
+Telefonun suya düştüğünde ilk dakikalarda yaptıkların, telefonun kurtulup kurtulmayacağını büyük ölçüde belirler. İçeri giren sıvı hemen değil, zamanla zarar verir: elektrik verilmiş devrelerde kısa devre, zamanla da korozyon (paslanma) oluşur. Bu yüzden amaç, telefonu elektrikten uzak tutup sıvıyı içeride bekletmemektir.
+
+## Hemen yapman gerekenler
+
+1. **Telefonu sudan çıkar ve şarjdaysa hemen fişten çek.** Islak bir telefonu şarjda bırakmak, şarj girişindeki pinlerin aşınmasına ve kısa devreye yol açabilir.
+2. **Kapatabiliyorsan kapat.** Açık telefonda elektrik dolaşmaya devam eder; kapalı telefonda kısa devre riski azalır.
+3. **Kılıfı ve SIM kart yuvasını çıkar.** Kılıfın içinde kalan su kurumayı geciktirir.
+4. **Şarj girişi aşağı bakacak şekilde tutup avucuna hafifçe vur.** Girişteki suyun bir kısmı böyle boşalır.
+5. **Dış yüzeyi yumuşak, tüy bırakmayan bir bezle kurula.**
+
+## Yapmaman gerekenler
+
+- **Pirince koyma.** Yıllardır önerilen bu yöntemi Apple da açıkça önermiyor: pirinç tanecikleri ve nişasta tozu girişlerden içeri kaçıp zarar verebiliyor. Pirinç ayrıca telefonun içindeki nemi beklenenden çok daha az çekiyor.
+- **Saç kurutma makinesi ya da kalorifer gibi sıcak bir kaynakla kurutma.** Isı, ekranın ve bataryanın yapıştırıcılarına ve contalara zarar verebilir.
+- **Girişlere pamuk, kâğıt ya da kürdan sokma.** Pinler kolayca eğilir, içeri lif kalır.
+- **Hemen şarja takma.** iPhone'larda "Sıvı algılandı" uyarısı çıkıyorsa bu uyarıyı geçip şarj etmeye zorlama.
+- **"Çalışıyor mu" diye sürekli açıp kapatma.** Her açılış, ıslak devrelere yeniden elektrik vermek demektir.
+
+## Tatlı su, deniz suyu, çay: fark eder mi?
+
+Fark eder. Temiz musluk suyu en az zararlı olanıdır. **Deniz suyu** içerdiği tuz yüzünden korozyonu çok hızlandırır; **çay, kahve, meşrubat** gibi şekerli içecekler ise kuruduktan sonra yapışkan bir tabaka bırakır. Bu sıvılara düşen bir telefonu beklemeden bir servise göstermek iyi olur. Telefon o an çalışıyor gibi görünse bile içeride kalan tuz ya da şeker birkaç gün içinde arıza çıkarabilir.
+
+## "Suya dayanıklı" telefonlar da bozulur mu?
+
+Yeni telefonların çoğu belirli bir derinlikte ve sürede suya dayanıklı olacak şekilde üretiliyor. Ama bu dayanıklılık kalıcı değil: düşmeler, zamanla eskiyen contalar ve daha önce açılmış bir telefon, suyun içeri girmesini kolaylaştırır. Sıcak su, deniz suyu ve basınçlı su (duş, dalga) contaları daha çok zorlar. Kısacası telefonun suya dayanıklı olması, düştükten sonra hiçbir şey yapmana gerek olmadığı anlamına gelmez.
+
+## Ne zaman servise götürmeli?
+
+Şu durumlardan biri varsa telefonu bir servise göstermeni öneririz:
+
+- Telefon açılmıyor, kendi kendine yeniden başlıyor ya da ısınıyor.
+- Ekranda leke, kararma ya da renk bozulması var.
+- Ses boğuk geliyor, mikrofon ya da hoparlör düzgün çalışmıyor.
+- Kameranın içinde buğulanma görüyorsun.
+- Telefon deniz suyuna ya da şekerli bir içeceğe düştü.
+
+Servis, telefonu açıp sıvının nereye ulaştığına bakar ve gerekirse anakartı temizler. Ne kadar erken bakılırsa korozyon o kadar az yayılmış olur.
+
+## Verilerimi kaybeder miyim?
+
+Bu, hasarın boyutuna bağlı. Bu yüzden düzenli yedek almak en iyi korumadır: iPhone'da iCloud yedeklemesini, Android'de Google yedeklemesini açık tutmak, telefon bozulsa bile fotoğraflarını ve rehberini kurtarır.

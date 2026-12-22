@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Parts from '../components/Parts.astro';
 import RepairWizard from '../components/RepairWizard.astro';
 import Faq from '../components/Faq.astro';
+import { services, nameOf } from '../data/services';
 import Trust from '../components/Trust.astro';
 import { site, wa } from '../data/site';
 const steps = [
@@ -21,6 +22,7 @@ const steps = [
   </div>
   <section style="padding-top:24px"><div class="wrap"><RepairWizard /></div></section>
   <section style="padding-top:0"><div class="wrap"><div class="head"><h2>Hangi arızalara bakıyoruz?</h2></div><Parts detailed /></div></section>
+  <section style="padding-top:0"><div class="wrap"><div class="head"><h2>Arızaya göre ayrıntılı bilgi</h2><a href="/hizmetler">Tüm hizmetler →</a></div><div class="svl">{services.map((x) => <a href={`/hizmetler/${x.slug}`}>{nameOf(x)} <span aria-hidden="true">→</span></a>)}</div></div></section>
   <section style="padding-top:0"><div class="wrap">
     <div class="head"><h2>Nasıl işliyor?</h2></div>
     <ol class="steps">{steps.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ol>
@@ -30,6 +32,7 @@ const steps = [
   <section style="padding-top:0"><div class="wrap"><Trust /></div></section>
 </Base>
 <style>
+.svl{display:flex;flex-wrap:wrap;gap:10px}.svl a{padding:12px 18px;border-radius:999px;border:1px solid #4A4552;color:var(--ink);text-decoration:none;font-weight:600}.svl a:hover{border-color:var(--gold);color:var(--gold2)}
 .brands{margin:18px 0 0;color:var(--gold2);font-weight:600}
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
 .steps li{counter-increment:s;padding:24px;border-radius:18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}

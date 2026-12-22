@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' });
+---
+<Base title="Blog" description="Telefon arızaları, batarya, şarj sorunları, ikinci el telefon ve IMEI kaydı hakkında ONR İletişim'den pratik rehberler.">
+  <div class="wrap page-top">
+    <p class="eyebrow">Blog</p>
+    <h1>Telefonun için pratik rehberler</h1>
+    <p class="lead">Arızayı anlamana, doğru kararı vermene ve telefonunu daha uzun kullanmana yardımcı olacak kısa yazılar.</p>
+  </div>
+  <section style="padding-top:24px"><div class="wrap">
+    <div class="list">{posts.map((p) => (
+      <a href={`/blog/${p.id}`}>
+        <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt(p.data.date)}</time>
+        <h2>{p.data.title}</h2>
+        <p>{p.data.description}</p>
+        <em>Oku →</em>
+      </a>
+    ))}</div>
+  </div></section>
+</Base>
+<style>
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.list a{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:22px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);transition:border-color .2s}
+.list a:hover{border-color:var(--gold)}
+time{font-size:13px;color:var(--mute)}
+h2{font-size:21px;line-height:1.25;letter-spacing:0}
+p{margin:0;color:var(--soft);font-size:15px;flex:1}
+em{font-style:normal;color:var(--gold2);font-weight:700;font-size:14px}
+</style>

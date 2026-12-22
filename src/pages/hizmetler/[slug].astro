@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import Visit from '../../components/Visit.astro';
+import { services, bySlug, nameOf, type Service } from '../../data/services';
+import { site, wa, address } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const url = new URL(`/hizmetler/${s.slug}`, Astro.site).toString();
+const ld = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', name: s.seoTitle, description: s.description, url,
+    serviceType: s.title.replace('Kadıköy ', ''), areaServed: site.areas.map((a) => ({ '@type': 'Place', name: `${a}, ${site.district}` })),
+    provider: { '@type': 'MobilePhoneStore', name: site.name, telephone: site.phoneE164, address: { '@type': 'PostalAddress', streetAddress: address.split(',').slice(0, 2).join(','), addressLocality: site.district, addressRegion: site.city, addressCountry: 'TR' } },
+  },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: new URL('/', Astro.site).toString() },
+    { '@type': 'ListItem', position: 2, name: 'Hizmetler', item: new URL('/hizmetler', Astro.site).toString() },
+    { '@type': 'ListItem', position: 3, name: s.title, item: url },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
+];
+const related = s.related.map((r) => bySlug[r]).filter(Boolean);
+---
+<Base title={s.seoTitle} description={s.description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <div class="wrap page-top">
+    <nav class="crumb" aria-label="Konum"><a href="/">Ana sayfa</a> › <a href="/hizmetler">Hizmetler</a> › <span>{nameOf(s)}</span></nav>
+    <h1>{s.title}</h1>
+    {s.intro.map((p, i) => <p class:list={['lead', { more: i > 0 }]}>{p}</p>)}
+    <div class="cta" style="margin-top:28px">
+      <a class="btn g" href={wa(s.wa)} data-src={`hizmet:${s.slug}`}>WhatsApp'ta Fiyat Al</a>
+      <a class="btn o" href={`tel:${site.phoneE164}`}>{site.phone}</a>
+    </div>
+  </div>
+
+  <section style="padding-top:32px"><div class="wrap cols">
+    <div class="box"><h2>Belirtiler</h2><ul class="chk">{s.signs.map((x) => <li>{x}</li>)}</ul></div>
+    <div class="box"><h2>Getirmeden önce</h2><ul class="dot">{s.before.map((x) => <li>{x}</li>)}</ul></div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap narrow">
+    <h2>Fiyatı ne belirler?</h2>
+    <ul class="dot">{s.price.map((x) => <li>{x}</li>)}</ul>
+    <p class="note">Fiyatlar modele ve parçaya göre değiştiği için sitede yazmıyor. Modelini WhatsApp'tan yaz, sana özel fiyatı yazalım.</p>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap narrow">
+    <h2>Sık sorulan sorular</h2>
+    <div class="faq">{s.faq.map((x) => <details><summary>{x.q}</summary><p>{x.a}</p></details>)}</div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>İlgili hizmetler</h2><a href="/hizmetler">Tüm hizmetler →</a></div>
+    <div class="rel">{related.map((r) => <a href={`/hizmetler/${r.slug}`}><b>{nameOf(r)}</b><span>{r.short}</span></a>)}</div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap"><Visit /></div></section>
+</Base>
+
+<style>
+.crumb{font-size:13px;color:var(--mute);margin-bottom:18px}.crumb a{color:var(--soft);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(196,190,198,.4)}.crumb a:hover{color:var(--gold2)}
+.lead.more{font-size:17px;color:var(--soft);margin-top:12px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{border:1px solid var(--line);border-radius:20px;padding:28px;background:var(--panel)}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.5px;margin-bottom:16px}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+li{position:relative;padding-left:28px;color:var(--soft)}
+.chk li::before{content:'';position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;border:2px solid var(--gold)}
+.dot li::before{content:'';position:absolute;left:5px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.narrow > *{max-width:860px}
+.note{margin:18px 0 0;padding:16px 18px;border-radius:14px;background:#2B2830;color:var(--soft)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font:600 17px Sora,sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #4A4552;display:grid;place-items:center;color:var(--gold2);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--soft)}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.rel a{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:18px;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s}
+.rel a:hover{border-color:var(--gold)}.rel b{font-family:Sora,sans-serif;font-size:18px}.rel span{color:var(--mute);font-size:14px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.box{padding:22px}}
+</style>

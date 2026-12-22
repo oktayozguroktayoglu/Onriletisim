@@ -46,6 +46,7 @@ export const nav = [
   { href: '/telefonlar', label: 'Telefonlar' },
   { href: '/telefonunu-sat', label: 'Telefonunu Sat' },
   { href: '/aksesuar', label: 'Aksesuar' },
+  { href: '/blog', label: 'Blog' },
   { href: '/iletisim', label: 'İletişim' },
 ];
 
