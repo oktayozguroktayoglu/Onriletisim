@@ -30,6 +30,7 @@ f && f.addEventListener('submit', (e) => {
   e.preventDefault();
   const v = (n) => (f.elements[n].value || '').trim();
   const lines = ['Merhaba, telefonumu satmak istiyorum.', 'Model: ' + v('m'), v('gb') && 'Hafıza: ' + v('gb') + ' GB', v('bt') && 'Batarya sağlığı: %' + v('bt'), 'Durum: ' + v('d'), v('k'), v('n') && 'Not: ' + v('n')].filter(Boolean);
+  window.onrTrack && window.onrTrack('sell', location.pathname);
   location.href = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n'));
 });
 }

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Parts from '../components/Parts.astro';
+import RepairWizard from '../components/RepairWizard.astro';
 import Trust from '../components/Trust.astro';
 import { site, wa } from '../data/site';
 const steps = [
@@ -17,7 +18,8 @@ const steps = [
     <p class="lead">{site.brands.join(', ')} başta olmak üzere tüm marka ve model akıllı telefonlara bakıyoruz. Ekran değişiminden sıvı teması kurtarmaya, arızayı tespit edip ne yapılacağını açıkça söylüyoruz. Arızanı seç; hazır bir WhatsApp mesajıyla fiyatını sor.</p>
     <p class="brands">Bireysel ve kurumsal cihaz onarımı</p>
   </div>
-  <section style="padding-top:24px"><div class="wrap"><Parts detailed /></div></section>
+  <section style="padding-top:24px"><div class="wrap"><RepairWizard /></div></section>
+  <section style="padding-top:0"><div class="wrap"><div class="head"><h2>Hangi arızalara bakıyoruz?</h2></div><Parts detailed /></div></section>
   <section style="padding-top:0"><div class="wrap">
     <div class="head"><h2>Nasıl işliyor?</h2></div>
     <ol class="steps">{steps.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ol>

@@ -96,6 +96,22 @@ f();
 addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(f); } }, { passive: true });
 }
 </script>}
+<script is:inline>
+{
+  const send = (e, s) => { try { const b = new URLSearchParams({ e, s: s || '' }).toString(); navigator.sendBeacon ? navigator.sendBeacon('/api/t', new Blob([b], { type: 'application/x-www-form-urlencoded' })) : fetch('/api/t', { method: 'POST', body: b, keepalive: true }); } catch (_) {} };
+  window.onrTrack = send;
+  send('pv', location.pathname);
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest && ev.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href'), sec = a.closest('[id]');
+    const src = a.dataset.src || (a.closest('.mbar') ? 'alt-bar' : a.closest('.hdr') ? 'menu' : a.closest('footer') ? 'alt-bilgi' : sec ? sec.id : '') + '@' + location.pathname;
+    if (h.startsWith('https://wa.me')) send('wa', src);
+    else if (h.startsWith('tel:')) send('tel', src);
+    else if (h.includes('google.com/maps')) send('map', src);
+    else if (a.dataset.src === 'atla') send('skip', location.pathname);
+  }, { capture: true });
+}
+</script>
 </body>
 </html>
 

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Parts from '../components/Parts.astro';
+import RepairWizard from '../components/RepairWizard.astro';
 import Stock from '../components/Stock.astro';
 import SellForm from '../components/SellForm.astro';
 import Trust from '../components/Trust.astro';
@@ -29,7 +29,8 @@ import { site } from '../data/site';
 
   <section id="servis" style="padding-top:0"><div class="wrap">
     <div class="head"><div><p class="eyebrow">Teknik Servis</p><h2>Arızayı seç, fiyatı sor.</h2></div><p>Dokunduğun arıza için hazır bir WhatsApp mesajı açılır; sen sadece modelini yazarsın.</p></div>
-    <Parts />
+    <RepairWizard />
+    <p class="more"><a href="/teknik-servis">Tüm arızalar ve tamir süreci →</a></p>
   </div></section>
 
   <section style="padding-top:0"><div class="wrap">
@@ -47,6 +48,7 @@ import { site } from '../data/site';
 </Base>
 
 <style>
+.more{margin:18px 0 0}
 .shop{padding-top:40px}
 .shop-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .lead{font-size:18px;color:#C9C4B8;margin:20px 0 0;max-width:520px}

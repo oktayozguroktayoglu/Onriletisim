@@ -1,0 +1,90 @@
+---
+// Arıza sihirbazı: marka → model → arıza → hazır WhatsApp mesajı. Fiyat göstermez.
+import { site } from '../data/site';
+
+const brands: Record<string, string[]> = {
+  'Apple iPhone': ['iPhone 11', 'iPhone 11 Pro', 'iPhone 11 Pro Max', 'iPhone 12', 'iPhone 12 mini', 'iPhone 12 Pro', 'iPhone 12 Pro Max', 'iPhone 13', 'iPhone 13 mini', 'iPhone 13 Pro', 'iPhone 13 Pro Max', 'iPhone 14', 'iPhone 14 Plus', 'iPhone 14 Pro', 'iPhone 14 Pro Max', 'iPhone 15', 'iPhone 15 Plus', 'iPhone 15 Pro', 'iPhone 15 Pro Max', 'iPhone 16', 'iPhone 16 Plus', 'iPhone 16 Pro', 'iPhone 16 Pro Max', 'iPhone 16e', 'iPhone 17', 'iPhone 17 Pro', 'iPhone 17 Pro Max', 'iPhone Air', 'iPhone SE'],
+  'Samsung': ['Galaxy S23', 'Galaxy S23 Ultra', 'Galaxy S24', 'Galaxy S24+', 'Galaxy S24 Ultra', 'Galaxy S25', 'Galaxy S25+', 'Galaxy S25 Ultra', 'Galaxy A15', 'Galaxy A16', 'Galaxy A25', 'Galaxy A26', 'Galaxy A35', 'Galaxy A36', 'Galaxy A55', 'Galaxy A56', 'Galaxy Z Flip6', 'Galaxy Z Fold6'],
+  'Xiaomi / Redmi / POCO': ['Redmi Note 12', 'Redmi Note 13', 'Redmi Note 13 Pro', 'Redmi Note 14', 'Redmi Note 14 Pro', 'Xiaomi 14', 'Xiaomi 14T', 'POCO X6 Pro'],
+  'Huawei / Honor': [],
+  'Oppo / Realme': [],
+  'Diğer': [],
+};
+const faults = ['Ekran / ön cam', 'Batarya', 'Şarj soketi', 'Su hasarı / açılmıyor', 'Kamera', 'Arka cam / kasa', 'Hoparlör / mikrofon', 'Yazılım / veri', 'Diğer'];
+---
+<div class="wiz" id="wiz" data-wa={site.whatsapp} data-brands={JSON.stringify(brands)}>
+  <ol class="wsteps" aria-hidden="true"><li class="on">Marka</li><li>Model</li><li>Arıza</li></ol>
+
+  <fieldset class="wstep" data-step="1">
+    <legend>Telefonunun markası ne?</legend>
+    <div class="chips">{Object.keys(brands).map((b) => <button type="button" class="chip" data-brand={b}>{b}</button>)}</div>
+  </fieldset>
+
+  <fieldset class="wstep" data-step="2" hidden>
+    <legend>Modeli ne?</legend>
+    <label class="fld"><span>Model <small>(listeden seç ya da yaz)</small></span>
+      <input id="wmodel" list="wmodels" autocomplete="off" placeholder="ör. iPhone 13">
+      <datalist id="wmodels"></datalist>
+    </label>
+    <div class="wnav"><button type="button" class="btn o" data-back>← Geri</button><button type="button" class="btn g" data-next>İleri</button></div>
+  </fieldset>
+
+  <fieldset class="wstep" data-step="3" hidden>
+    <legend>Sorun ne? <small>(birden fazla seçebilirsin)</small></legend>
+    <div class="chips">{faults.map((f) => <button type="button" class="chip" data-fault={f} aria-pressed="false">{f}</button>)}</div>
+    <label class="fld"><span>Kısaca anlat <small>(isteğe bağlı)</small></span><input id="wnote" autocomplete="off" placeholder="ör. Düştü, ekranın sol üstü çatlak"></label>
+    <div class="wnav"><button type="button" class="btn o" data-back>← Geri</button><a class="btn g" id="wsend" href={`https://wa.me/${site.whatsapp}`} data-src="sihirbaz">WhatsApp'ta Fiyat Al</a></div>
+    <p class="wsum" id="wsum" aria-live="polite"></p>
+  </fieldset>
+</div>
+
+<style is:global>
+.wiz{border-radius:24px;border:1px solid var(--line);background:var(--panel);padding:28px}
+.wsteps{display:flex;gap:8px;list-style:none;margin:0 0 22px;padding:0;counter-reset:w}
+.wsteps li{counter-increment:w;flex:1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);padding-bottom:10px;border-bottom:2px solid var(--line)}
+.wsteps li::before{content:counter(w);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font:700 12px Sora,sans-serif}
+.wsteps li.on{color:var(--ink);border-color:var(--gold)}.wsteps li.on::before{background:var(--gold);border-color:var(--gold);color:#1E1B21}
+.wstep{border:0;margin:0;padding:0;min-width:0}
+.wstep legend{font:700 22px Sora,sans-serif;margin-bottom:16px;padding:0}.wstep legend small{font:400 14px 'Plus Jakarta Sans',sans-serif;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font:inherit;font-weight:600;font-size:15px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid #4A4552;background:transparent;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--gold)}.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1E1B21}
+.fld{display:grid;gap:6px;margin-top:18px;font-size:13px;color:var(--soft)}.fld small{color:var(--mute)}
+.fld input{font:inherit;font-size:16px;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid #46414D;background:#1E1B21;color:var(--ink)}
+.wnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.wsum{margin:14px 0 0;font-size:14px;color:var(--mute);white-space:pre-line}
+@media(max-width:860px){.wiz{padding:20px}.wstep legend{font-size:19px}.wnav .btn{flex:1 1 auto;white-space:nowrap}.wnav [data-back]{flex:0 0 auto;padding:0 16px}}
+</style>
+
+<script is:inline>
+{
+const w = document.getElementById('wiz');
+if (w) {
+  const brands = JSON.parse(w.dataset.brands), steps = [...w.querySelectorAll('.wstep')], dots = [...w.querySelectorAll('.wsteps li')];
+  const model = w.querySelector('#wmodel'), list = w.querySelector('#wmodels'), note = w.querySelector('#wnote'), send = w.querySelector('#wsend'), sum = w.querySelector('#wsum');
+  let brand = '', cur = 1;
+  const show = (n) => { cur = n; steps.forEach((s, i) => s.hidden = i !== n - 1); dots.forEach((d, i) => d.classList.toggle('on', i < n)); const f = steps[n - 1].querySelector('input,button'); if (f && n > 1) f.focus({ preventScroll: true }); };
+  const picked = () => [...w.querySelectorAll('[data-fault][aria-pressed="true"]')].map((b) => b.dataset.fault);
+  const msg = () => {
+    const m = model.value.trim(), pre = brand === 'Apple iPhone' || brand === 'Diğer' ? '' : brand.split(' / ')[0] + ' ';
+    const name = m ? (pre + m).trim() : (brand === 'Apple iPhone' ? 'iPhone' : brand === 'Diğer' ? '' : brand.split(' / ')[0]);
+    const f = picked();
+    const lines = ['Merhaba, ' + (name || 'telefonum') + ' için fiyat almak istiyorum.', f.length && 'Arıza: ' + f.join(', '), note.value.trim() && 'Not: ' + note.value.trim()].filter(Boolean);
+    send.href = 'https://wa.me/' + w.dataset.wa + '?text=' + encodeURIComponent(lines.join('\n'));
+    send.dataset.src = 'sihirbaz:' + (f[0] || 'secilmedi');
+    sum.textContent = lines.join('\n');
+  };
+  w.querySelectorAll('[data-brand]').forEach((b) => b.addEventListener('click', () => {
+    brand = b.dataset.brand;
+    list.innerHTML = ''; (brands[brand] || []).forEach((m) => { const o = document.createElement('option'); o.value = m; list.appendChild(o); });
+    model.value = ''; model.placeholder = (brands[brand] || [])[0] ? 'ör. ' + brands[brand][Math.min(2, brands[brand].length - 1)] : 'Modeli yaz';
+    show(2);
+  }));
+  w.querySelectorAll('[data-fault]').forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); msg(); }));
+  w.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => show(cur - 1)));
+  w.querySelector('[data-next]').addEventListener('click', () => { msg(); show(3); });
+  model.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); msg(); show(3); } });
+  note.addEventListener('input', msg);
+}
+}
+</script>

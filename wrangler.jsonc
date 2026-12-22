@@ -1,9 +1,18 @@
-// Cloudflare Workers ayarı: Astro'nun ürettiği statik site (dist/) olarak yayınlanır.
+// Cloudflare Workers ayarı: Astro'nun ürettiği statik site (dist/) + çerezsiz sayaç (worker/index.js).
 {
   "name": "onriletisim",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-21",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
+  },
+  "kv_namespaces": [
+    { "binding": "STATS", "id": "9729931ad5ce4b519f0abbb6284efe93" }
+  ],
+  "vars": {
+    // /istatistik sayfasının anahtarının SHA-256 özeti (anahtarın kendisi repoda değil)
+    "STATS_KEY_SHA256": "be6f63c1db2c7847ba783d575ed4da855053c06139b3213fb2734a771f8d716b"
   }
 }
