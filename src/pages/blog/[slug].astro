@@ -4,6 +4,7 @@ import RepairWizard from '../../components/RepairWizard.astro';
 import { getCollection, render } from 'astro:content';
 import { bySlug, nameOf } from '../../data/services';
 import { site } from '../../data/site';
+import { cover } from '../../data/photos';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', (p) => !p.data.draft);
@@ -16,9 +17,10 @@ const fmt = (x: Date) => x.toLocaleDateString('tr-TR', { day: 'numeric', month: 
 const url = new URL(`/blog/${post.id}`, Astro.site).toString();
 const svc = d.services.map((s) => bySlug[s]).filter(Boolean);
 const others = (await getCollection('blog', (p) => !p.data.draft && p.id !== post.id)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const c = cover(post.id);
 const words = (post.body || '').split(/\s+/).length;
 const ld = [
-  { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description, datePublished: d.date.toISOString(), dateModified: (d.updated || d.date).toISOString(), mainEntityOfPage: url, inLanguage: 'tr-TR', image: new URL('/og.jpg', Astro.site).toString(),
+  { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description, datePublished: d.date.toISOString(), dateModified: (d.updated || d.date).toISOString(), mainEntityOfPage: url, inLanguage: 'tr-TR', image: new URL(c ? c.src : '/og.jpg', Astro.site).toString(),
     author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: new URL('/logo.png', Astro.site).toString() } } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: new URL('/', Astro.site).toString() },
@@ -27,7 +29,7 @@ const ld = [
   ] },
 ];
 ---
-<Base title={d.title} description={d.description}>
+<Base title={d.title} description={d.description} image={c ? { src: c.src, w: 1200, h: 675 } : undefined}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <article>
     <header class="wrap page-top ph">
@@ -35,6 +37,12 @@ const ld = [
       <h1>{d.title}</h1>
       <p class="meta"><time datetime={d.date.toISOString().slice(0, 10)}>{fmt(d.date)}</time> · {Math.max(1, Math.round(words / 200))} dk okuma · {site.name}</p>
     </header>
+    {c && (
+      <figure class="wrap body cover">
+        <img src={c.src} srcset={`${c.small} 640w, ${c.src} 1200w`} sizes="(max-width: 900px) 100vw, 860px" width="1200" height="675" alt={c.alt} fetchpriority="high" decoding="async">
+        <figcaption>Fotoğraf: <a href={c.page} rel="noopener" target="_blank">Pexels</a></figcaption>
+      </figure>
+    )}
     <div class="wrap body">
       {headings.filter((h) => h.depth === 2).length > 2 && (
         <nav class="toc" aria-label="İçindekiler"><b>Bu yazıda</b>{headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>
@@ -64,6 +72,8 @@ const ld = [
 .ph{max-width:860px}
 .crumb{font-size:13px;color:var(--mute);margin-bottom:18px}.crumb a{color:var(--soft);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(196,190,198,.4)}
 h1{font-size:clamp(32px,4.6vw,54px)!important;line-height:1.08}
+.cover{margin:28px auto 32px}.cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;border:1px solid var(--line);background:var(--panel)}
+.cover figcaption{margin-top:8px;font-size:12px;color:var(--mute)}.cover figcaption a{color:var(--soft)}
 .meta{margin:18px 0 0;color:var(--mute);font-size:14px}
 .body{max-width:860px}
 .toc{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:28px}

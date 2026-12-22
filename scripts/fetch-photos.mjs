@@ -1,0 +1,28 @@
+// Blog kapak fotoğraflarını derleme sırasında Pexels'ten indirir, 16:9 kırpıp WebP'ye çevirir.
+// Fotoğraflar public/blog-img/ altına yazılır ve sitenin kendi dosyası olarak yayınlanır (hotlink yok).
+// İndirme başarısız olursa derleme durmaz; o yazı fotoğrafsız yayınlanır.
+import { readFile, mkdir, access } from 'node:fs/promises';
+
+const photos = JSON.parse(await readFile(new URL('../src/data/blog-photos.json', import.meta.url), 'utf8'));
+const out = new URL('../public/blog-img/', import.meta.url);
+await mkdir(out, { recursive: true });
+
+let sharp;
+try { sharp = (await import('sharp')).default; } catch { console.warn('[photos] sharp yok, fotoğraflar atlandı'); process.exit(0); }
+
+const exists = (u) => access(u).then(() => true, () => false);
+let ok = 0;
+for (const [slug, p] of Object.entries(photos)) {
+  const big = new URL(`${slug}-1200.webp`, out), small = new URL(`${slug}-640.webp`, out);
+  if (await exists(big) && await exists(small)) { ok++; continue; }
+  const src = `https://images.pexels.com/photos/${p.pexels}/pexels-photo-${p.pexels}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=900`;
+  try {
+    const r = await fetch(src, { headers: { 'user-agent': 'Mozilla/5.0 (onriletisim build)' }, signal: AbortSignal.timeout(30000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const buf = Buffer.from(await r.arrayBuffer());
+    await sharp(buf).resize(1200, 675, { fit: 'cover' }).webp({ quality: 72 }).toFile(big.pathname);
+    await sharp(buf).resize(640, 360, { fit: 'cover' }).webp({ quality: 70 }).toFile(small.pathname);
+    ok++;
+  } catch (e) { console.warn(`[photos] ${slug}: ${e.message}`); }
+}
+console.log(`[photos] ${ok}/${Object.keys(photos).length} kapak fotoğrafı hazır`);

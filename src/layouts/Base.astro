@@ -19,8 +19,9 @@ import { site, nav, address, streetAddress, mapsUrl } from '../data/site';
 import OpenBadge from '../components/OpenBadge.astro';
 import { services, nameOf } from '../data/services';
 
-interface Props { title: string; description: string; mbarOnScroll?: boolean; }
-const { title, description, mbarOnScroll = false } = Astro.props;
+interface Props { title: string; description: string; mbarOnScroll?: boolean; image?: { src: string; w: number; h: number } }
+const { title, description, mbarOnScroll = false, image } = Astro.props;
+const og = image ?? { src: '/og.jpg', w: 1200, h: 630 };
 const fullTitle = title === site.name ? `${site.name} | Koşuyolu Kadıköy Telefon Tamiri ve Satışı` : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -58,9 +59,9 @@ const schema = {
 <meta property="og:title" content={fullTitle}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonical}>
-<meta property="og:image" content={new URL('/og.jpg', Astro.site)}>
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content={new URL(og.src, Astro.site)}>
+<meta property="og:image:width" content={String(og.w)}>
+<meta property="og:image:height" content={String(og.h)}>
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 <slot name="head" />
 </head>
