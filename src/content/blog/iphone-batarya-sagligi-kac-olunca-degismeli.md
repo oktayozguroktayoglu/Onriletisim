@@ -2,7 +2,8 @@
 title: "iPhone batarya sağlığı kaç olunca değişmeli?"
 description: "iPhone'da batarya sağlığı nereden bakılır, %80 sınırı ne anlama gelir, iPhone 15 ve sonrası neden daha uzun dayanır? Bataryayı değiştirme zamanını anlamanın yolları."
 date: 2026-12-22
-services: ["iphone-batarya-degisimi"]
+services: ["iphone-batarya-degisimi", "iphone-ekran-degisimi"]
+related: ["telefon-sarj-olmuyor-neden", "telefonu-tamire-vermeden-once-yapilacaklar", "ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler"]
 ---
 
 iPhone bataryaları her şarj edilip boşaltıldıkça çok az da olsa kapasite kaybeder. Bu normaldir; tüm lityum iyon bataryalar böyle çalışır. Soru, bataryanın ne zaman "değişmeli" noktasına geldiğidir.
@@ -45,4 +46,4 @@ Bataryanın en tehlikeli durumu şişmesidir. Ekranın bir kenarı kalkmışsa, 
 
 ## Değişim yaptırırken
 
-Değişimin nasıl yapıldığını ve fiyatı neyin belirlediğini [iPhone batarya değişimi](/hizmetler/iphone-batarya-degisimi) sayfamızda anlattık. Batarya değişimi telefonun hafızasına dokunmaz, ama her tamirden önce yedek almak iyi bir alışkanlıktır. Değişimden sonra yeni modellerde Ayarlar'da parça bilgisiyle ilgili bir not görünebilir; bunu değişimden önce sorabilirsin.
+Değişimin nasıl yapıldığını ve fiyatı neyin belirlediğini [iPhone batarya değişimi](/hizmetler/iphone-batarya-degisimi) sayfamızda anlattık. Batarya değişimi telefonun hafızasına dokunmaz, ama her tamirden önce yedek almak iyi bir alışkanlıktır ([tamire vermeden önce yapılacaklar](/blog/telefonu-tamire-vermeden-once-yapilacaklar)). Değişimden sonra yeni modellerde Ayarlar'da parça bilgisiyle ilgili bir not görünebilir; bunu değişimden önce sorabilirsin.

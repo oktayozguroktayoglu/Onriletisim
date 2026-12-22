@@ -3,6 +3,7 @@ title: "IMEI kayıtlı mı nasıl anlaşılır? Adım adım e-Devlet IMEI sorgul
 description: "Telefonun IMEI numarası nasıl öğrenilir, e-Devlet'te IMEI sorgulama nasıl yapılır, sonuçlar ne anlama gelir? İkinci el telefon alırken mutlaka yapılması gereken kontrol."
 date: 2026-12-22
 services: []
+related: ["ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler", "telefonu-satmadan-once-sifirlama", "telefonu-tamire-vermeden-once-yapilacaklar"]
 ---
 
 IMEI, her cep telefonuna özel 15 haneli bir kimlik numarasıdır. Türkiye'de telefonların mobil şebekede çalışabilmesi için IMEI numaralarının Bilgi Teknolojileri ve İletişim Kurumu (BTK) sisteminde kayıtlı olması gerekir. Özellikle ikinci el telefon alırken bu kaydı kontrol etmek, ileride telefonun hatlara kapatılması gibi bir sürprizle karşılaşmamanın en kolay yoludur.
@@ -39,4 +40,6 @@ Yurt dışından getirilen telefonların belirli bir süre içinde e-Devlet üze
 
 ## İkinci el alırken
 
-IMEI sorgusu, ikinci el telefon alırken yapılacak kontrollerin yalnızca biri. Batarya, ekran, kamera ve hesap kilidi gibi diğer kontroller için [ikinci el telefon alırken dikkat edilmesi gerekenler](/blog/ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler) yazımıza bakabilirsin. Eski telefonunu satmayı düşünüyorsan [Telefonunu Sat](/telefonunu-sat) sayfasından teklif isteyebilirsin.
+IMEI sorgusu, ikinci el telefon alırken yapılacak kontrollerin yalnızca biri. Batarya, ekran, kamera ve hesap kilidi gibi diğer kontroller için [ikinci el telefon alırken dikkat edilmesi gerekenler](/blog/ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler) yazımıza bakabilirsin. Mağazamızdan aldığın [ikinci el ya da sıfır telefonun](/telefonlar) IMEI kaydını da aynı şekilde kendin sorgulayabilirsin.
+
+Eski telefonunu satmayı düşünüyorsan önce [telefonu sıfırlama](/blog/telefonu-satmadan-once-sifirlama) adımlarına bak, sonra [Telefonunu Sat](/telefonunu-sat) sayfasından teklif iste.

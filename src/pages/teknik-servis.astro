@@ -34,13 +34,12 @@ const steps = [
     <div class="cta" style="margin-top:32px"><a class="btn g" href={wa('Merhaba, telefonumda arıza var. Model: ')}>WhatsApp'tan arızanı yaz</a><a class="btn o" href={`tel:${site.phoneE164}`}>{site.phone}</a></div>
   </div></section>
   <section id="sss" style="padding-top:0"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div><Faq schema /></div></section>
-  <section id="rehberler" style="padding-top:0"><div class="wrap"><Guides slugs={["telefonu-tamire-vermeden-once-yapilacaklar","telefon-suya-dustu-ne-yapmali","telefon-sarj-olmuyor-neden"]} title="Arıza rehberleri" /><p class="more"><a href="/blog">Tüm yazılar →</a></p></div></section>
+  <section id="rehberler" style="padding-top:0"><div class="wrap"><Guides slugs={["telefonu-tamire-vermeden-once-yapilacaklar","telefon-suya-dustu-ne-yapmali","telefon-sarj-olmuyor-neden"]} title="Arıza rehberleri" /></div></section>
   <section style="padding-top:0"><div class="wrap"><Trust /></div></section>
   <section style="padding-top:0"><div class="wrap"><MoreFromShop /></div></section>
 </Base>
 <style>
 .svl{display:flex;flex-wrap:wrap;gap:10px}.svl a{padding:12px 18px;border-radius:999px;border:1px solid #4A4552;color:var(--ink);text-decoration:none;font-weight:600}@media (hover:hover){.svl a:hover{border-color:var(--gold);color:var(--gold2)}}
-.more{margin:18px 0 0}.more a{color:var(--gold2);font-weight:700;text-decoration:none}
 .brands{margin:18px 0 0;color:var(--gold2);font-weight:600}
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
 .steps li{counter-increment:s;padding:24px;border-radius:18px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}

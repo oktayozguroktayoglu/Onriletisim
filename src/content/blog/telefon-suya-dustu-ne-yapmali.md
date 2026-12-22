@@ -2,7 +2,8 @@
 title: "Telefon suya düştü: ilk 10 dakikada ne yapmalı, ne yapmamalı?"
 description: "Telefonun suya, çaya ya da denize düştüyse ilk dakikalarda yapacakların telefonu kurtarabilir. Pirince koymak neden önerilmiyor, ne zaman servise götürmeli?"
 date: 2026-12-22
-services: ["telefon-suya-dustu", "sarj-soketi-tamiri"]
+services: ["telefon-suya-dustu", "sarj-soketi-tamiri", "hoparlor-mikrofon-tamiri", "anakart-tamiri"]
+related: ["telefon-sarj-olmuyor-neden", "telefonu-tamire-vermeden-once-yapilacaklar", "orijinal-ve-muadil-ekran-farki"]
 ---
 
 Telefonun suya düştüğünde ilk dakikalarda yaptıkların, telefonun kurtulup kurtulmayacağını büyük ölçüde belirler. İçeri giren sıvı hemen değil, zamanla zarar verir: elektrik verilmiş devrelerde kısa devre, zamanla da korozyon (paslanma) oluşur. Bu yüzden amaç, telefonu elektrikten uzak tutup sıvıyı içeride bekletmemektir.
@@ -37,14 +38,14 @@ Yeni telefonların çoğu belirli bir derinlikte ve sürede suya dayanıklı ola
 
 - Telefon açılmıyor, kendi kendine yeniden başlıyor ya da ısınıyor.
 - Ekranda leke, kararma ya da renk bozulması var.
-- Ses boğuk geliyor, mikrofon ya da hoparlör düzgün çalışmıyor.
+- Ses boğuk geliyor, [mikrofon ya da hoparlör](/hizmetler/hoparlor-mikrofon-tamiri) düzgün çalışmıyor.
 - Kameranın içinde buğulanma görüyorsun.
 - Telefon deniz suyuna ya da şekerli bir içeceğe düştü.
 
-Servis, telefonu açıp sıvının nereye ulaştığına bakar ve gerekirse anakartı temizler. Koşuyolu'ndaki mağazamızda nasıl baktığımızı [suya düşen telefon tamiri](/hizmetler/telefon-suya-dustu) sayfasında anlattık. Ne kadar erken bakılırsa korozyon o kadar az yayılmış olur.
+Servis, telefonu açıp sıvının nereye ulaştığına bakar ve gerekirse [anakartı temizler](/hizmetler/anakart-tamiri). Koşuyolu'ndaki mağazamızda nasıl baktığımızı [suya düşen telefon tamiri](/hizmetler/telefon-suya-dustu) sayfasında anlattık. Ne kadar erken bakılırsa korozyon o kadar az yayılmış olur.
 
 ## Verilerimi kaybeder miyim?
 
-Bu, hasarın boyutuna bağlı. Bu yüzden düzenli yedek almak en iyi korumadır: iPhone'da iCloud yedeklemesini, Android'de Google yedeklemesini açık tutmak, telefon bozulsa bile fotoğraflarını ve rehberini kurtarır.
+Bu, hasarın boyutuna bağlı. Bu yüzden düzenli yedek almak en iyi korumadır: iPhone'da iCloud yedeklemesini, Android'de Google yedeklemesini açık tutmak, telefon bozulsa bile fotoğraflarını ve rehberini kurtarır. Telefonu servise bırakmadan önce yapabileceklerini [telefonu tamire vermeden önce yapılacaklar](/blog/telefonu-tamire-vermeden-once-yapilacaklar) yazımızda topladık.
 
 Telefon kuruduktan sonra şarj olmuyorsa [telefon şarj olmuyor](/blog/telefon-sarj-olmuyor-neden) yazımızdaki kontrollere bakabilirsin.

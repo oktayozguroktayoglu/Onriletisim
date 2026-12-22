@@ -3,6 +3,7 @@ title: "Orijinal ve muadil ekran farkı: Ekran değiştirirken neye bakmalı?"
 description: "Ekran değişiminde \"orijinal\", \"muadil\", \"OLED\" ve \"incell\" gibi terimlerle karşılaşırsın. Farkları, iPhone'daki parça uyarısı ve değişimden önce sorman gerekenler."
 date: 2026-12-22
 services: ["iphone-ekran-degisimi", "samsung-ekran-degisimi", "xiaomi-ekran-degisimi", "huawei-ekran-degisimi", "oppo-ekran-degisimi"]
+related: ["kirilmaz-cam-cesitleri", "telefonu-tamire-vermeden-once-yapilacaklar", "ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler"]
 ---
 
 Ekranı kırılan telefon için fiyat sorduğunda farklı ekran seçenekleriyle karşılaşabilirsin. Aradaki fark yalnızca fiyat değildir: görüntü kalitesi, pil tüketimi ve bazı özelliklerin çalışıp çalışmaması da takılan ekrana göre değişebilir. Terimleri sade bir dille anlatalım.

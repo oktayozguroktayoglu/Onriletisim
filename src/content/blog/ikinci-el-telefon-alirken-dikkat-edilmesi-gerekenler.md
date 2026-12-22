@@ -2,7 +2,8 @@
 title: "İkinci el telefon alırken dikkat edilmesi gereken 9 şey"
 description: "İkinci el telefon alırken IMEI kaydı, batarya sağlığı, ekran, kamera, hesap kilidi ve fatura nasıl kontrol edilir? Satın almadan önce bakman gereken liste."
 date: 2026-12-22
-services: ["iphone-batarya-degisimi", "iphone-ekran-degisimi"]
+services: ["iphone-batarya-degisimi", "iphone-ekran-degisimi", "kamera-tamiri", "hoparlor-mikrofon-tamiri"]
+related: ["imei-kayitli-mi-nasil-anlasilir", "telefonu-satmadan-once-sifirlama", "orijinal-ve-muadil-ekran-farki"]
 ---
 
 İkinci el telefon, sıfırının çok altında bir fiyata iyi bir cihaz sahibi olmanın akıllıca bir yolu olabilir. Ama birkaç dakikalık kontrol yapılmadan alınan telefon sonradan pahalıya patlayabilir. Satın almadan önce bu listeye bak.
@@ -31,15 +32,15 @@ iPhone'da **Ayarlar > Pil > Pil Sağlığı** bölümüne bak. %80'in altındaki
 
 ## 6. Ses, mikrofon ve titreşim
 
-Bir arama yap ya da ses kaydı al. Hoparlörden müzik çal. Titreşimi dene. Ses boğuk ya da cızırtılıysa telefon [sıvı teması](/hizmetler/telefon-suya-dustu) yaşamış olabilir.
+Bir arama yap ya da ses kaydı al. Hoparlörden müzik çal. Titreşimi dene. Ses boğuk ya da cızırtılıysa telefon [sıvı teması](/hizmetler/telefon-suya-dustu) yaşamış olabilir. (Belirtiler için: [hoparlör ve mikrofon tamiri](/hizmetler/hoparlor-mikrofon-tamiri).)
 
 ## 7. Şarj ve bağlantılar
 
-Telefonu şarja tak, şarj olup olmadığına bak. Wi-Fi'a ve Bluetooth'a bağlan, SIM kartını takıp arama yap.
+Telefonu şarja tak, şarj olup olmadığına bak. Kablo girişte gevşek duruyorsa şarj girişi kirli ya da yıpranmış olabilir ([telefon şarj olmuyor](/blog/telefon-sarj-olmuyor-neden)). Wi-Fi'a ve Bluetooth'a bağlan, SIM kartını takıp arama yap.
 
 ## 8. Daha önce açılmış mı?
 
-iPhone'da **Ayarlar > Genel > Hakkında** bölümünde "Parça ve Servis Geçmişi" varsa, hangi parçaların değiştiğini gösterir. Vida izleri, kasa ile ekran arasındaki düzensiz boşluklar da telefonun daha önce açıldığına işaret edebilir. Açılmış olması kötü değildir, ama bilerek alman iyi olur.
+iPhone'da **Ayarlar > Genel > Hakkında** bölümünde "Parça ve Servis Geçmişi" varsa, hangi parçaların değiştiğini gösterir. Ekran değiştirilmişse burada "Bilinmeyen Parça" ya da "İkinci El" iletisi görünebilir; ne anlama geldiklerini [orijinal ve muadil ekran farkı](/blog/orijinal-ve-muadil-ekran-farki) yazımızda anlattık. Vida izleri, kasa ile ekran arasındaki düzensiz boşluklar da telefonun daha önce açıldığına işaret edebilir. Açılmış olması kötü değildir, ama bilerek alman iyi olur.
 
 ## 9. Fatura ve kutu
 

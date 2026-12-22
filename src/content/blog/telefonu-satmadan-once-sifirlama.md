@@ -3,6 +3,7 @@ title: "Telefonu satmadan önce sıfırlama: iPhone ve Android için doğru sır
 description: "Telefonunu satmadan ya da takas etmeden önce yedek al, hesaplardan çık, sonra sıfırla. Sırayı karıştırırsan alıcı telefonu açamayabilir. iPhone ve Android adımları."
 date: 2026-12-22
 services: []
+related: ["ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler", "imei-kayitli-mi-nasil-anlasilir", "telefonu-tamire-vermeden-once-yapilacaklar"]
 ---
 
 Telefonu satarken en sık yapılan hata, hesaplardan çıkmadan doğrudan sıfırlamaktır. O zaman telefon yeni sahibinde açılırken eski hesabın şifresini ister ve alıcı telefonu kullanamaz. Doğru sıra şöyle: **önce yedek, sonra hesaplardan çıkış, en son sıfırlama.**
@@ -46,4 +47,4 @@ Sıfırlanan telefon, ilk kurulum ekranıyla açılır. Kurulumda biraz ilerleyi
 
 İkinci el telefon alırken nelere bakman gerektiğini [ikinci el telefon alırken dikkat edilmesi gerekenler](/blog/ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler) yazımızda, IMEI kaydının nasıl kontrol edileceğini [IMEI kayıtlı mı, nasıl anlaşılır?](/blog/imei-kayitli-mi-nasil-anlasilir) yazımızda anlattık.
 
-Telefonunu bize satmak istersen [Telefonunu Sat](/telefonunu-sat) sayfasından modelini ve durumunu yaz, teklifimizi WhatsApp'tan iletelim.
+Telefonunu bize satmak istersen [Telefonunu Sat](/telefonunu-sat) sayfasından modelini ve durumunu yaz, teklifimizi WhatsApp'tan iletelim. Yerine yeni bir telefon arıyorsan [ikinci el ve sıfır telefonlarımıza](/telefonlar) da bakabilirsin.

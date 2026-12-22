@@ -16,7 +16,11 @@ const d = post.data;
 const fmt = (x: Date) => x.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Istanbul' });
 const url = new URL(`/blog/${post.id}`, Astro.site).toString();
 const svc = d.services.map((s) => bySlug[s]).filter(Boolean);
-const others = (await getCollection('blog', (p) => !p.data.draft && p.id !== post.id)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+// Diğer yazılar: önce yazıda seçilenler (related), kalanlar aynı hizmetlere bağlı olma sayısına, sonra tarihe göre
+const rest = await getCollection('blog', (p) => !p.data.draft && p.id !== post.id);
+const picked = d.related.map((id) => rest.find((p) => p.id === id)).filter((p): p is (typeof rest)[number] => Boolean(p));
+const shared = (p: (typeof rest)[number]) => p.data.services.filter((x) => d.services.includes(x)).length;
+const others = [...picked, ...rest.filter((p) => !picked.includes(p)).sort((a, b) => shared(b) - shared(a) || +b.data.date - +a.data.date || a.id.localeCompare(b.id))].slice(0, 3);
 const c = cover(post.id);
 const words = (post.body || '').split(/\s+/).length;
 const ld = [
@@ -64,6 +68,7 @@ const ld = [
   {others.length > 0 && (
     <section style="padding-top:0"><div class="wrap body"><h2 class="h2">Diğer yazılar</h2>
       <div class="others">{others.map((p) => <a href={`/blog/${p.id}`}>{p.data.title}</a>)}</div>
+      <p class="all"><a href="/blog">Tüm yazılar →</a></p>
     </div></section>
   )}
 </Base>
@@ -90,4 +95,5 @@ h1{font-size:clamp(32px,4.6vw,54px)!important;line-height:1.08}
 .links{display:flex;flex-wrap:wrap;gap:10px}.links a{padding:12px 18px;border-radius:999px;background:var(--gold);color:#1E1B21;text-decoration:none;font-weight:700}
 .h2{font-size:26px;margin-bottom:18px}
 .others{display:grid;gap:10px}.others a{padding:18px 20px;border-radius:14px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}@media (hover:hover){.others a:hover{border-color:var(--gold)}}
+.all{margin:18px 0 0}
 </style>

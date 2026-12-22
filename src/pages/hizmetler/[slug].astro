@@ -47,6 +47,9 @@ const after: Record<string, { k: string; href: string; t: string; d: string; cta
   'hoparlor-mikrofon-tamiri': { k: 'Tamirden sonra', href: '/aksesuar#kulaklik', t: 'Görüşmeler için kulaklık', d: 'Kablolu ve Bluetooth kulaklıklar; telefonuna uyanı sor.', cta: 'Kulaklıklara bak' },
 };
 const nx = after[s.slug];
+// Marka sayfalarında aynı işlemin diğer markalardaki sayfaları (yanlış markaya gelen için kısa yol)
+const bm = s.slug.match(/^(iphone|samsung|xiaomi|huawei|oppo)-(ekran|batarya)-degisimi$/);
+const others = bm ? ['iphone', 'samsung', 'xiaomi', 'huawei', 'oppo'].filter((b) => b !== bm[1]).map((b) => bySlug[`${b}-${bm[2]}-degisimi`]).filter(Boolean) : [];
 ---
 <Base title={s.seoTitle} description={s.description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
@@ -96,6 +99,7 @@ const nx = after[s.slug];
   <section id="ilgili" style="padding-top:0"><div class="wrap">
     <div class="head"><h2>İlgili hizmetler</h2><a href="/hizmetler">Tüm hizmetler →</a></div>
     <div class="rel">{related.map((r) => <a href={`/hizmetler/${r.slug}`}><b>{nameOf(r)}</b><span>{r.short}</span></a>)}</div>
+    {others.length > 0 && <div class="brands"><span>Telefonun başka marka mı?</span>{others.map((r) => { const n = nameOf(r), b = n.split(' ')[0]; return <a href={`/hizmetler/${r.slug}`}>{b}<span class="t">{n.slice(b.length)}</span></a>; })}</div>}
   </div></section>
 
   <section style="padding-top:0"><div class="wrap"><Visit /></div></section>
@@ -123,6 +127,9 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:'+';flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #4A4552;display:grid;place-items:center;color:var(--gold2);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 18px;color:var(--soft)}
+.brands{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}.brands > span{color:var(--mute);font-size:14px;margin-right:4px}
+.brands a{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #4A4552;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}@media (hover:hover){.brands a:hover{border-color:var(--gold);color:var(--gold2)}}
+.brands .t{white-space:pre}@media (max-width:600px){.brands > span{flex-basis:100%}.brands .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .rel a{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:18px;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:border-color .2s}
 @media (hover:hover){.rel a:hover{border-color:var(--gold)}}.rel b{font-family:Sora,sans-serif;font-size:18px}.rel span{color:var(--mute);font-size:14px}

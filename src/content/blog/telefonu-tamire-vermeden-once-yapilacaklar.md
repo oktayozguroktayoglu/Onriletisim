@@ -3,6 +3,7 @@ title: "Telefonu tamire vermeden önce yapılacaklar: 7 maddelik kontrol listesi
 description: "Telefonunu tamire bırakmadan önce yedek al, şifreni düşün, arızayı not et. Verilerini korumak ve tamiri hızlandırmak için yapman gereken 7 şey."
 date: 2026-12-22
 services: ["iphone-ekran-degisimi", "samsung-ekran-degisimi", "telefon-suya-dustu", "anakart-tamiri", "sarj-soketi-tamiri", "iphone-batarya-degisimi", "samsung-batarya-degisimi", "xiaomi-ekran-degisimi", "xiaomi-batarya-degisimi", "huawei-ekran-degisimi", "huawei-batarya-degisimi", "oppo-ekran-degisimi", "oppo-batarya-degisimi", "hoparlor-mikrofon-tamiri", "arka-cam-degisimi", "kamera-tamiri"]
+related: ["telefon-suya-dustu-ne-yapmali", "orijinal-ve-muadil-ekran-farki", "telefonu-satmadan-once-sifirlama"]
 ---
 
 Telefonu tamire vermek, bir süre onsuz kalmak demek; içindeki fotoğraflar, mesajlar ve hesaplar da telefonla birlikte gider. Birkaç dakikalık hazırlık hem verilerini korur hem de tamirin daha hızlı ilerlemesini sağlar.

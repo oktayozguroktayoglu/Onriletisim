@@ -55,7 +55,7 @@ export const services: Service[] = [
       { q: 'Şişmiş batarya tehlikeli mi?', a: 'Evet. Şişmiş batarya ekranı ya da kapağı itebilir; delinirse ısınıp yanabilir. Böyle bir telefonu şarj etmeden en kısa sürede getir.' },
       { q: 'Batarya değişince verilerim silinir mi?', a: 'Hayır, batarya değişimi hafızaya dokunmaz. Yine de yedek almanı öneririz.' },
     ],
-    related: ['iphone-ekran-degisimi', 'sarj-soketi-tamiri', 'samsung-batarya-degisimi'],
+    related: ['iphone-ekran-degisimi', 'sarj-soketi-tamiri', 'anakart-tamiri'],
   },
   {
     slug: 'samsung-ekran-degisimi',
@@ -96,7 +96,7 @@ export const services: Service[] = [
       { q: 'Arka kapak kalktı, ne yapmalıyım?', a: 'Bu genelde bataryanın şiştiğini gösterir. Telefonu şarj etme, kapağa bastırma ve en kısa sürede getir.' },
       { q: 'Batarya değişince verilerim silinir mi?', a: 'Hayır, batarya değişimi hafızaya dokunmaz.' },
     ],
-    related: ['samsung-ekran-degisimi', 'sarj-soketi-tamiri', 'iphone-batarya-degisimi'],
+    related: ['samsung-ekran-degisimi', 'sarj-soketi-tamiri', 'anakart-tamiri'],
   },
   {
     slug: 'xiaomi-ekran-degisimi',

@@ -2,7 +2,8 @@
 title: "Telefon şarj olmuyor: 6 olası neden ve evde yapabileceğin kontroller"
 description: "Telefonun şarj olmuyorsa sorun her zaman bataryada değil. Kablo, adaptör, kirli şarj girişi, yazılım ve batarya: sırayla nasıl kontrol edilir?"
 date: 2026-12-22
-services: ["sarj-soketi-tamiri", "iphone-batarya-degisimi", "samsung-batarya-degisimi"]
+services: ["sarj-soketi-tamiri", "iphone-batarya-degisimi", "samsung-batarya-degisimi", "xiaomi-batarya-degisimi", "huawei-batarya-degisimi", "oppo-batarya-degisimi", "anakart-tamiri"]
+related: ["iphone-batarya-sagligi-kac-olunca-degismeli", "telefon-suya-dustu-ne-yapmali", "telefonu-tamire-vermeden-once-yapilacaklar"]
 ---
 
 Telefonun şarj olmadığında ilk akla gelen bataryanın bittiğidir. Oysa birçok durumda sorun çok daha basit bir yerdedir. Aşağıdaki kontrolleri sırayla yaparsan, çoğu zaman sorunun nerede olduğunu kendin bulabilirsin.
@@ -33,6 +34,8 @@ Telefon ıslandıysa ya da nemli bir ortamda kaldıysa şarj girişinde sıvı k
 
 Nadiren de olsa sorun yazılımsaldır. Telefonu **yeniden başlat**. Güncelleme bekliyorsa yükle. Şarj olurken telefon aşırı ısınıyorsa sistem şarjı geçici olarak durdurabilir; telefonu serin bir yere al ve tekrar dene.
 
+Şarj **%80'de kalıyorsa** bu çoğu zaman arıza değildir: birçok telefon bataryayı korumak için şarjı %80'de bekletebilir. iPhone'da bunu Optimize Edilmiş Şarj ve şarj sınırı ayarı yapar. Xiaomi ve Huawei'de bu ayarın nerede olduğunu [Xiaomi batarya değişimi](/hizmetler/xiaomi-batarya-degisimi) ve [Huawei batarya değişimi](/hizmetler/huawei-batarya-degisimi) sayfalarındaki sık sorulan sorularda anlattık.
+
 ## 6. Batarya
 
 Yukarıdakilerin hepsi sorunsuzsa sıra bataryadadır. Şu durumlar bataryayı işaret eder:
@@ -41,8 +44,8 @@ Yukarıdakilerin hepsi sorunsuzsa sıra bataryadadır. Şu durumlar bataryayı i
 - Telefon %20-40'tayken kapanıyor.
 - Ekran ya da arka kapak kalkmış: bu, bataryanın şiştiğinin işareti olabilir. Böyle bir telefonu **şarj etme**.
 
-iPhone'da batarya durumunu **Ayarlar > Pil > Pil Sağlığı** bölümünden görebilirsin; yüzdenin ne anlama geldiğini [iPhone batarya sağlığı](/blog/iphone-batarya-sagligi-kac-olunca-degismeli) yazısında anlattık. Değişim gerekiyorsa: [iPhone batarya değişimi](/hizmetler/iphone-batarya-degisimi) · [Samsung batarya değişimi](/hizmetler/samsung-batarya-degisimi).
+iPhone'da batarya durumunu **Ayarlar > Pil > Pil Sağlığı** bölümünden görebilirsin; yüzdenin ne anlama geldiğini [iPhone batarya sağlığı](/blog/iphone-batarya-sagligi-kac-olunca-degismeli) yazısında anlattık. Değişim gerekiyorsa: [iPhone batarya değişimi](/hizmetler/iphone-batarya-degisimi) · [Samsung batarya değişimi](/hizmetler/samsung-batarya-degisimi) · [Xiaomi batarya değişimi](/hizmetler/xiaomi-batarya-degisimi) · [Huawei batarya değişimi](/hizmetler/huawei-batarya-degisimi) · [Oppo batarya değişimi](/hizmetler/oppo-batarya-degisimi).
 
 ## Ne zaman servise götürmeli?
 
-Başka kablo ve adaptörle de şarj olmuyorsa, girişte kir ya da hasar görüyorsan veya telefon ıslandıysa bir servise göstermeni öneririz. Şarj girişi sorunları çoğu zaman temizlik ya da soket değişimiyle çözülür; batarya ya da anakart sorununa göre daha basit bir iştir.
+Başka kablo ve adaptörle de şarj olmuyorsa, girişte kir ya da hasar görüyorsan veya telefon ıslandıysa bir servise göstermeni öneririz. Şarj girişi sorunları çoğu zaman temizlik ya da soket değişimiyle çözülür; batarya ya da [anakart](/hizmetler/anakart-tamiri) sorununa göre daha basit bir iştir.

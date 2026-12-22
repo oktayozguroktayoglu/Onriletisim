@@ -2,7 +2,8 @@
 title: "Kırılmaz cam çeşitleri: Temperli, nano, seramik, mat ve hayalet cam farkı"
 description: "Kırılmaz cam alırken hangisini seçmeli? Temperli, nano, seramik, mat ve hayalet ekran koruyucuların farkları, 9H'nin gerçek anlamı ve parmak izine etkisi."
 date: 2026-12-22
-services: ["iphone-ekran-degisimi", "samsung-ekran-degisimi", "xiaomi-ekran-degisimi", "huawei-ekran-degisimi", "oppo-ekran-degisimi"]
+services: ["iphone-ekran-degisimi", "samsung-ekran-degisimi", "xiaomi-ekran-degisimi", "huawei-ekran-degisimi", "oppo-ekran-degisimi", "kamera-tamiri"]
+related: ["orijinal-ve-muadil-ekran-farki", "telefon-suya-dustu-ne-yapmali", "ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler"]
 ---
 
 Kırılmaz cam (ekran koruyucu), telefon düştüğünde darbenin bir kısmını üstlenerek ekranın kırılma ihtimalini azaltır ve ekranı çiziklere karşı korur. Ekran değişimi bir kırılmaz camdan çok daha pahalı olduğu için en akıllıca küçük harcamalardan biridir. Ama her cam aynı değil; işte farkları.
