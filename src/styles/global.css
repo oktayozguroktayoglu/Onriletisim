@@ -6,9 +6,9 @@ h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.05}
 h2{font-size:clamp(32px,4.2vw,50px);letter-spacing:-1px}
 a{color:var(--gold2)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
-.btn.g{background:var(--gold);color:#1E1B21}.btn.g:hover{background:var(--gold2)}
-.btn.o{color:var(--ink);border:1px solid rgba(243,239,230,.35);background:none}.btn.o:hover{border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+.btn.g{background:var(--gold);color:#1E1B21}@media (hover:hover){.btn.g:hover{background:var(--gold2)}}
+.btn.o{color:var(--ink);border:1px solid rgba(243,239,230,.35);background:none}@media (hover:hover){.btn.o:hover{border-color:var(--gold)}}
 .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .eyebrow{font-size:13px;font-weight:600;color:var(--gold);margin:0 0 14px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -25,3 +25,7 @@ section{padding:96px 0}
 .crumb a{color:var(--soft);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(196,190,198,.4)}
 .crumb [aria-current]{color:var(--gold);font-weight:600}
 .crumb.dark{color:rgba(30,27,33,.65)}.crumb.dark a{color:#1E1B21;text-decoration-color:rgba(30,27,33,.4)}.crumb.dark [aria-current]{color:#1E1B21}
+/* Yana kayan şeritlerde devamı olan kenar hafifçe solar (hs-l / hs-r sınıflarını Base.astro'daki betik koyar) */
+[data-hs].hs-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+[data-hs].hs-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px);mask-image:linear-gradient(90deg,transparent,#000 44px)}
+[data-hs].hs-l.hs-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}

@@ -20,7 +20,7 @@ const list = all.filter((x) => x.href !== here);
 .mfs h2{font-size:clamp(26px,3.2vw,38px);letter-spacing:-.5px;margin-bottom:18px}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
 .g a{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .2s}
-.g a:hover{border-color:var(--gold)}
+@media (hover:hover){.g a:hover{border-color:var(--gold)}}
 b{font-family:Sora,sans-serif;font-size:18px}
 span{color:var(--soft);font-size:14px;line-height:1.5;flex:1}
 em{font-style:normal;color:var(--gold2);font-weight:700;font-size:14px}

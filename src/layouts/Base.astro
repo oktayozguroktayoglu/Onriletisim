@@ -98,6 +98,24 @@ m.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
 matchMedia('(min-width:861px)').addEventListener('change', (e) => { if (e.matches) set(false); });
 }
 </script>
+<script is:inline>
+{
+// Telefonda aşağı kaydırırken üst menü gizlenir, yukarı kaydırınca geri gelir (okuma yeri açılır; gizleme yalnız 860 px altında, CSS'te).
+// Sayfanın en üstünde ve menü açıkken hep görünür. Sınıf yalnız değişince yazılır.
+const h = document.querySelector('.hdr'), root = document.documentElement;
+let y0 = scrollY, t = false;
+const f = () => {
+  t = false;
+  const y = scrollY, dy = y - y0;
+  if (y > 80 && Math.abs(dy) < 10) return;
+  y0 = y;
+  const hide = y > 80 && dy > 0 && !root.classList.contains('mopen');
+  if (h.classList.contains('hide') !== hide) h.classList.toggle('hide', hide);
+};
+addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(f); } }, { passive: true });
+h.addEventListener('focusin', () => h.classList.remove('hide'));
+}
+</script>
 
 <main id="main"><slot /></main>
 
@@ -143,9 +161,26 @@ addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(f);
 </body>
 </html>
 
+<script is:inline>
+{
+// Yana kayan şeritlerde (data-hs) devamı olan kenar hafifçe solar; telefonda sekmelerin ve kartların devamı olduğu anlaşılır.
+// Sonradan eklenen şerit için: window.onrHs(el). Sınıf yalnız değişince yazılır.
+const up = (el) => {
+  const max = el.scrollWidth - el.clientWidth, x = el.scrollLeft;
+  const l = max > 2 && x > 2, r = max > 2 && x < max - 2;
+  if (el.classList.contains('hs-l') !== l) el.classList.toggle('hs-l', l);
+  if (el.classList.contains('hs-r') !== r) el.classList.toggle('hs-r', r);
+};
+const seen = new WeakSet(), ro = window.ResizeObserver ? new ResizeObserver((es) => es.forEach((e) => up(e.target))) : null;
+window.onrHs = (el) => { if (!el || seen.has(el)) return; seen.add(el); up(el); if (ro) ro.observe(el); el.addEventListener('scroll', () => up(el), { passive: true }); };
+document.querySelectorAll('[data-hs]').forEach(window.onrHs);
+}
+</script>
 <style is:global>
 .skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--gold);color:#1E1B21;padding:10px 14px;border-radius:8px}.skip:focus{left:8px}
-.hdr{position:fixed;top:14px;left:0;right:0;z-index:20;padding:0 14px}
+.hdr{position:fixed;top:14px;left:0;right:0;z-index:20;padding:0 14px;transition:transform .25s ease}
+@media(max-width:860px){.hdr.hide{transform:translateY(calc(-100% - 24px))}}
+@media (prefers-reduced-motion:reduce){.hdr{transition:none}}
 nav.top{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 18px;border-radius:999px;background:rgba(30,27,33,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(212,175,55,.35)}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:Sora,sans-serif;font-weight:700;font-size:17px}
 .logo img{height:30px;width:auto;flex:none}
@@ -154,13 +189,13 @@ nav.top{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-c
 .mhours{margin:6px 0 0;padding-top:8px;border-top:1px solid #3A3640;font-size:13px;line-height:1.45}.mhours small{color:var(--mute);font-size:12px}
 @media(min-width:861px) and (max-width:1180px){.hob{display:none}}
 .logo{white-space:nowrap}@media(max-width:480px){.hob{display:none}}
-.links{display:flex;gap:24px;font-size:14px}.links a{color:#D9D4C7;text-decoration:none}.links a:hover,.links a[aria-current]{color:var(--gold2)}
+.links{display:flex;gap:24px;font-size:14px}.links a{color:#D9D4C7;text-decoration:none}.links a[aria-current]{color:var(--gold2)}@media (hover:hover){.links a:hover{color:var(--gold2)}}
 nav.top .wa{min-height:42px;border-radius:999px;padding:0 18px;font-size:14px}
 .ftr{border-top:1px solid #34303A;padding:48px 0 110px;font-size:14px;color:var(--mute)}
 .nobar .ftr{padding-bottom:48px}
 .ftr .wrap:first-child{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px}
 .fcol{display:flex;flex-direction:column;gap:8px}.fcol b{color:var(--ink);font-family:Sora,sans-serif}.fcol p{margin:6px 0 0}
-.fcol a{color:var(--soft);text-decoration:none}.fcol a:hover{color:var(--gold2)}
+.fcol a{color:var(--soft);text-decoration:none}@media (hover:hover){.fcol a:hover{color:var(--gold2)}}
 .legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid #34303A;font-size:13px}
 .legal a{color:var(--mute)}
 .mbar{display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:30;gap:8px;padding:8px;border-radius:18px;background:rgba(30,27,33,.94);border:1px solid rgba(212,175,55,.4)}
@@ -179,10 +214,10 @@ html.mopen .mbar{display:none!important}
 .mmap-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:16px}
 .mmap-ph small{color:var(--mute);font-size:12px}
 .mnav .mdir{margin-top:10px;justify-content:center;font-family:inherit;font-size:15px;min-height:48px;flex:none}
-.mnav .mdir:hover{background:var(--gold2);color:#1E1B21}
+@media (hover:hover){.mnav .mdir:hover{background:var(--gold2);color:#1E1B21}}
 .mnav[hidden]{display:none}
 .mnav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:12px;color:var(--ink);text-decoration:none;font-family:Sora,sans-serif;font-weight:700;font-size:17px;flex:none}
-.mnav a:hover,.mnav a[aria-current]{color:var(--gold2);background:#2B2830}
+.mnav a[aria-current]{color:var(--gold2);background:#2B2830}@media (hover:hover){.mnav a:hover{color:var(--gold2);background:#2B2830}}
 .mnav .mtel{min-height:38px;margin-top:4px;border-top:1px solid #34303A;border-radius:0 0 14px 14px;color:var(--gold2);font-family:inherit;font-size:15px}
 @media(max-width:860px){.links,nav.top .wa{display:none}.mtog{display:inline-flex}.mbar{display:flex}.ftr .wrap:first-child{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}.ftr .wrap:first-child>.fcol:first-child{grid-column:1/-1}}
 @media(min-width:861px){.mnav{display:none!important}}

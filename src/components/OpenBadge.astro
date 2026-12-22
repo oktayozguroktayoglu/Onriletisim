@@ -45,8 +45,11 @@ if (!window.__onrBadge) {
     document.querySelectorAll('.obadge').forEach((el) => {
       const s = state(JSON.parse(el.dataset.hours || '[]'));
       if (!s) return;
-      el.className = el.className.replace(/\b(open|soon|closed)\b/g, '').trim() + ' ' + s.cls;
-      el.querySelector('.ot').innerHTML = '<b>' + (el.classList.contains('compact') ? s.short : s.head) + '</b><span> · ' + s.tail + '</span>';
+      // Yalnız değişince yaz: aynı içeriği dakikada bir yeniden yazmak iOS Safari'de o anki dokunuşu yutabiliyor
+      const cls = el.className.replace(/\b(open|soon|closed)\b/g, '').trim() + ' ' + s.cls;
+      if (el.className !== cls) el.className = cls;
+      const ot = el.querySelector('.ot'), html = '<b>' + (el.classList.contains('compact') ? s.short : s.head) + '</b><span> · ' + s.tail + '</span>';
+      if (ot.innerHTML !== html) ot.innerHTML = html;
       el.hidden = false;
     });
   }

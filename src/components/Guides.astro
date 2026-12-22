@@ -20,7 +20,7 @@ posts = posts.slice(0, limit);
 .guides h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.5px;margin-bottom:16px}
 .gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .gl a{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);transition:border-color .2s}
-.gl a:hover{border-color:var(--gold)}
+@media (hover:hover){.gl a:hover{border-color:var(--gold)}}
 .gl a{overflow:hidden}.gl img{display:block;width:calc(100% + 44px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:-22px -22px 6px;border-bottom:1px solid var(--line)}
 .k{font-size:12px;font-weight:700;color:var(--gold)}
 b{font-family:Sora,sans-serif;font-size:17px;line-height:1.3}

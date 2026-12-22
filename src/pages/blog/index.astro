@@ -29,7 +29,7 @@ import Crumbs from '../../components/Crumbs.astro';
 <style>
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .list a{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:22px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);transition:border-color .2s}
-.list a:hover{border-color:var(--gold)}
+@media (hover:hover){.list a:hover{border-color:var(--gold)}}
 .list img{display:block;width:calc(100% + 56px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:-28px -28px 6px;border-bottom:1px solid var(--line)}
 .list a{overflow:hidden}
 time{font-size:13px;color:var(--mute)}

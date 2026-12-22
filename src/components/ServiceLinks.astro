@@ -17,7 +17,7 @@ const list = slugs ? slugs.map((s) => bySlug[s]).filter(Boolean) : services;
 .t{margin:0 0 12px;font-weight:600;color:var(--soft)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 .row a{padding:11px 16px;border-radius:999px;border:1px solid #4A4552;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
-.row a:hover{border-color:var(--gold);color:var(--gold2)}
+@media (hover:hover){.row a:hover{border-color:var(--gold);color:var(--gold2)}}
 .row a.all{border-color:transparent;color:var(--gold2)}
 .two .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:820px}
 .two .row a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 16px;border-radius:14px;background:var(--panel);line-height:1.3}

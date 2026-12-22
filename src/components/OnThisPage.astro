@@ -3,7 +3,7 @@
 interface Props { items: { id: string; label: string }[] }
 const { items } = Astro.props;
 ---
-<nav class="otp" aria-label="Bu sayfada">
+<nav class="otp" aria-label="Bu sayfada" data-hs>
   <span class="t">Bu sayfada:</span>
   {items.map((x) => <a href={`#${x.id}`}>{x.label}</a>)}
 </nav>
@@ -11,6 +11,6 @@ const { items } = Astro.props;
 .otp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px}
 .t{font-size:13px;color:var(--mute);margin-right:2px}
 .otp a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--soft);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
-.otp a:hover{border-color:var(--gold);color:var(--ink)}
+@media (hover:hover){.otp a:hover{border-color:var(--gold);color:var(--ink)}}
 @media (max-width:560px){.otp{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.otp::-webkit-scrollbar{display:none}.otp a,.t{flex:0 0 auto}}
 </style>
