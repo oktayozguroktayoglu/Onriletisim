@@ -1,6 +1,7 @@
-// Blog kapak fotoğraflarını derleme sırasında Pexels'ten indirir, 16:9 kırpıp WebP'ye çevirir.
-// Fotoğraflar public/blog-img/ altına yazılır ve sitenin kendi dosyası olarak yayınlanır (hotlink yok).
-// İndirme başarısız olursa derleme durmaz; o yazı fotoğrafsız yayınlanır.
+// Fotoğrafları derleme sırasında Pexels'ten indirir ve WebP'ye çevirir; sitenin kendi dosyası olarak yayınlanır (hotlink yok).
+//  - Blog kapakları (src/data/blog-photos.json): 16:9 → public/blog-img/
+//  - Aksesuar kartları (src/data/acc-photos.json): kare 480 → public/acc-img/
+// İndirme başarısız olursa derleme durmaz; o yazı fotoğrafsız, o kart çizimle yayınlanır.
 import { readFile, mkdir, access } from 'node:fs/promises';
 
 const photos = JSON.parse(await readFile(new URL('../src/data/blog-photos.json', import.meta.url), 'utf8'));
@@ -26,3 +27,22 @@ for (const [slug, p] of Object.entries(photos)) {
   } catch (e) { console.warn(`[photos] ${slug}: ${e.message}`); }
 }
 console.log(`[photos] ${ok}/${Object.keys(photos).length} kapak fotoğrafı hazır`);
+
+const acc = JSON.parse(await readFile(new URL('../src/data/acc-photos.json', import.meta.url), 'utf8'));
+const accOut = new URL('../public/acc-img/', import.meta.url);
+await mkdir(accOut, { recursive: true });
+let accOk = 0;
+for (const [key, p] of Object.entries(acc)) {
+  const file = new URL(`${key}.webp`, accOut);
+  if (await exists(file)) { accOk++; continue; }
+  const src = `https://images.pexels.com/photos/${p.pexels}/pexels-photo-${p.pexels}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
+  try {
+    const r = await fetch(src, { headers: { 'user-agent': 'Mozilla/5.0 (onriletisim build)' }, signal: AbortSignal.timeout(30000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const buf = Buffer.from(await r.arrayBuffer());
+    // Kare kırpma: görüntünün en dikkat çeken bölgesi (ürün) ortada kalır
+    await sharp(buf).resize(480, 480, { fit: 'cover', position: sharp.strategy.attention }).webp({ quality: 74 }).toFile(file.pathname);
+    accOk++;
+  } catch (e) { console.warn(`[photos] ${key}: ${e.message}`); }
+}
+console.log(`[photos] ${accOk}/${Object.keys(acc).length} aksesuar fotoğrafı hazır`);

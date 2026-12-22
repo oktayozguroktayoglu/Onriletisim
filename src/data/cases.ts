@@ -9,7 +9,8 @@ export type Art =
   | { kind: 'glass'; color: string; notch: 'island' | 'hole' }
   | { kind: 'adapter' | 'cable-c' | 'cable-l' | 'powerbank' | 'buds' | 'wired' | 'watch' | 'band' };
 
-export type ShelfItem = { small: string; title: string; q: string; art: Art; photo?: string };
+// img: src/data/acc-photos.json anahtarı (Pexels fotoğrafı, derlemede indirilir); yoksa çizim kullanılır
+export type ShelfItem = { small: string; title: string; q: string; art: Art; photo?: string; img?: string };
 export type Shelf = { id: string; tab: string; desc: string; cta: string; items: ShelfItem[]; note: { text: string; link: string; q: string } };
 
 // Her markanın şu anki en üst modeli (Aralık 2026). Yeni model çıkınca buradan değiştirin.
@@ -38,10 +39,10 @@ export const shelves: Shelf[] = [
     id: 'sarj', tab: 'Şarj ve powerbank', cta: 'Sor →',
     desc: 'Hızlı şarj adaptörleri, Type-C ve Lightning kablolar, taşınabilir şarj cihazları.',
     items: [
-      { small: 'Adaptör', title: 'Hızlı şarj adaptörü', q: 'Merhaba, hızlı şarj adaptörü bakıyorum. Telefonum: ...', art: { kind: 'adapter' } },
-      { small: 'Android, iPhone 15 ve sonrası', title: 'Type-C kablo', q: 'Merhaba, Type-C şarj kablosu bakıyorum.', art: { kind: 'cable-c' } },
-      { small: 'iPhone 14 ve öncesi', title: 'Lightning kablo', q: 'Merhaba, iPhone için Lightning şarj kablosu bakıyorum.', art: { kind: 'cable-l' } },
-      { small: 'Taşınabilir şarj', title: 'Powerbank', q: 'Merhaba, powerbank bakıyorum. Hangi modeller var?', art: { kind: 'powerbank' } },
+      { small: 'Adaptör', title: 'Hızlı şarj adaptörü', q: 'Merhaba, hızlı şarj adaptörü bakıyorum. Telefonum: ...', art: { kind: 'adapter' }, img: 'sarj-adaptor' },
+      { small: 'Android, iPhone 15 ve sonrası', title: 'Type-C kablo', q: 'Merhaba, Type-C şarj kablosu bakıyorum.', art: { kind: 'cable-c' }, img: 'sarj-typec' },
+      { small: 'iPhone 14 ve öncesi', title: 'Lightning kablo', q: 'Merhaba, iPhone için Lightning şarj kablosu bakıyorum.', art: { kind: 'cable-l' }, img: 'sarj-lightning' },
+      { small: 'Taşınabilir şarj', title: 'Powerbank', q: 'Merhaba, powerbank bakıyorum. Hangi modeller var?', art: { kind: 'powerbank' }, img: 'sarj-powerbank' },
     ],
     note: { text: 'Hangisi telefonuna uyar, emin değil misin?', link: 'Modelini yaz, soralım →', q: 'Merhaba, ... modelim için şarj aleti / kablo bakıyorum. Hangisi uyar?' },
   },
@@ -49,8 +50,8 @@ export const shelves: Shelf[] = [
     id: 'kulaklik', tab: 'Kulaklık', cta: 'Sor →',
     desc: 'Kablolu ve Bluetooth kulaklıklar.',
     items: [
-      { small: 'Kablosuz', title: 'Bluetooth kulaklık', q: 'Merhaba, Bluetooth kulaklık bakıyorum. Hangi modeller var?', art: { kind: 'buds' } },
-      { small: 'Kablolu', title: 'Kablolu kulaklık', q: 'Merhaba, kablolu kulaklık bakıyorum. Telefonum: ...', art: { kind: 'wired' } },
+      { small: 'Kablosuz', title: 'Bluetooth kulaklık', q: 'Merhaba, Bluetooth kulaklık bakıyorum. Hangi modeller var?', art: { kind: 'buds' }, img: 'kulaklik-bt' },
+      { small: 'Kablolu', title: 'Kablolu kulaklık', q: 'Merhaba, kablolu kulaklık bakıyorum. Telefonum: ...', art: { kind: 'wired' }, img: 'kulaklik-kablolu' },
     ],
     note: { text: 'Aradığın kulaklığı göremedin mi?', link: 'Yaz, soralım →', q: 'Merhaba, kulaklık bakıyorum: ...' },
   },
@@ -58,8 +59,8 @@ export const shelves: Shelf[] = [
     id: 'saat', tab: 'Akıllı saat', cta: 'Sor →',
     desc: 'Akıllı saatler ve kordonlar.',
     items: [
-      { small: 'Saat', title: 'Akıllı saat', q: 'Merhaba, akıllı saat bakıyorum. Hangi modeller var?', art: { kind: 'watch' } },
-      { small: 'Kordon', title: 'Saat kordonu', q: 'Merhaba, ... saatim için kordon var mı?', art: { kind: 'band' } },
+      { small: 'Saat', title: 'Akıllı saat', q: 'Merhaba, akıllı saat bakıyorum. Hangi modeller var?', art: { kind: 'watch' }, img: 'saat' },
+      { small: 'Kordon', title: 'Saat kordonu', q: 'Merhaba, ... saatim için kordon var mı?', art: { kind: 'band' }, img: 'saat-kordon' },
     ],
     note: { text: 'Saatinin modelini yaz, uyan kordonu soralım.', link: 'WhatsApp\'tan yaz →', q: 'Merhaba, ... saatim için kordon bakıyorum.' },
   },
