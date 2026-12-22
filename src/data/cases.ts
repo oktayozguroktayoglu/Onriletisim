@@ -10,7 +10,7 @@ export type Art =
   | { kind: 'adapter' | 'cable-c' | 'cable-l' | 'powerbank' | 'buds' | 'wired' | 'watch' | 'band' };
 
 export type ShelfItem = { small: string; title: string; q: string; art: Art; photo?: string };
-export type Shelf = { id: string; tab: string; cta: string; items: ShelfItem[]; note: { text: string; link: string; q: string } };
+export type Shelf = { id: string; tab: string; desc: string; cta: string; items: ShelfItem[]; note: { text: string; link: string; q: string } };
 
 // Her markanın şu anki en üst modeli (Aralık 2026). Yeni model çıkınca buradan değiştirin.
 const flagships: { brand: string; model: string; layout: Layout; color: string; notch: 'island' | 'hole' }[] = [
@@ -24,16 +24,19 @@ const flagships: { brand: string; model: string; layout: Layout; color: string; 
 export const shelves: Shelf[] = [
   {
     id: 'kilif', tab: 'Kılıf', cta: 'Kılıfı sor →',
+    desc: 'Popüler modeller için şeffaf, silikon ve cüzdan kılıflar.',
     items: flagships.map((f) => ({ small: f.brand, title: f.model, q: `Merhaba, ${f.model} kılıfınız var mı?`, art: { kind: 'case', layout: f.layout, color: f.color } })),
     note: { text: 'Listede olmayan ya da eski bir model mi?', link: 'Modelini yaz, soralım →', q: 'Merhaba, ... modeline kılıf var mı?' },
   },
   {
     id: 'cam', tab: 'Kırılmaz cam', cta: 'Camı sor →',
+    desc: 'Ekran koruyucu kırılmaz camlar.',
     items: flagships.map((f) => ({ small: f.brand, title: f.model, q: `Merhaba, ${f.model} için kırılmaz cam var mı?`, art: { kind: 'glass', color: f.color, notch: f.notch } })),
     note: { text: 'Kırılmaz camı dükkânda yerinde takıyoruz. Başka bir model mi?', link: 'Modelini yaz, soralım →', q: 'Merhaba, ... modelim için kırılmaz cam var mı?' },
   },
   {
     id: 'sarj', tab: 'Şarj ve powerbank', cta: 'Sor →',
+    desc: 'Hızlı şarj adaptörleri, Type-C ve Lightning kablolar, taşınabilir şarj cihazları.',
     items: [
       { small: 'Adaptör', title: 'Hızlı şarj adaptörü', q: 'Merhaba, hızlı şarj adaptörü bakıyorum. Telefonum: ...', art: { kind: 'adapter' } },
       { small: 'Android, iPhone 15 ve sonrası', title: 'Type-C kablo', q: 'Merhaba, Type-C şarj kablosu bakıyorum.', art: { kind: 'cable-c' } },
@@ -44,6 +47,7 @@ export const shelves: Shelf[] = [
   },
   {
     id: 'kulaklik', tab: 'Kulaklık', cta: 'Sor →',
+    desc: 'Kablolu ve Bluetooth kulaklıklar.',
     items: [
       { small: 'Kablosuz', title: 'Bluetooth kulaklık', q: 'Merhaba, Bluetooth kulaklık bakıyorum. Hangi modeller var?', art: { kind: 'buds' } },
       { small: 'Kablolu', title: 'Kablolu kulaklık', q: 'Merhaba, kablolu kulaklık bakıyorum. Telefonum: ...', art: { kind: 'wired' } },
@@ -52,6 +56,7 @@ export const shelves: Shelf[] = [
   },
   {
     id: 'saat', tab: 'Akıllı saat', cta: 'Sor →',
+    desc: 'Akıllı saatler ve kordonlar.',
     items: [
       { small: 'Saat', title: 'Akıllı saat', q: 'Merhaba, akıllı saat bakıyorum. Hangi modeller var?', art: { kind: 'watch' } },
       { small: 'Kordon', title: 'Saat kordonu', q: 'Merhaba, ... saatim için kordon var mı?', art: { kind: 'band' } },

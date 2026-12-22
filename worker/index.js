@@ -54,6 +54,11 @@ async function stats(request, env) {
   };
   const table = (title, list, label) => list.length ? `<h2>${title}</h2><table>${list.slice(0, 20).map(([s, n]) => `<tr><td>${esc(label ? label(s) : s)}</td><td>${n}</td></tr>`).join('')}</table>` : '';
   const fault = by('wa').filter(([s]) => s.startsWith('sihirbaz:')).map(([s, n]) => [s.slice(9), n]);
+  const ACC = { kilif: 'Kılıf', cam: 'Kırılmaz cam', sarj: 'Şarj', kulaklik: 'Kulaklık', saat: 'Akıllı saat' };
+  const accs = by('wa').filter(([s]) => /^(kilif|cam|sarj|kulaklik|saat):/.test(s)).map(([s, n]) => {
+    const [c, ...r] = s.split(':'); const t = r.join(':');
+    return [`${ACC[c]} · ${t === 'diger' ? 'listede olmayan model' : t}`, n];
+  });
   const daily = {};
   rows.filter((r) => r.e !== 'pv').forEach((r) => (daily[r.d] = (daily[r.d] || 0) + r.n));
   const maxD = Math.max(1, ...Object.values(daily));
@@ -68,6 +73,7 @@ h2{font-size:18px;margin:30px 0 10px}table{width:100%;border-collapse:collapse}t
 <nav>${[7, 30, 90].map((g) => `<a href="?k=${encodeURIComponent(k)}&g=${g}">${g} gün</a>`).join('')}</nav>
 <div class="k" style="margin-top:16px">${['wa', 'tel', 'map', 'sell', 'pv'].map((e) => `<div><b>${sum((r) => r.e === e)}</b><span>${EVENTS[e]}</span></div>`).join('')}</div>
 ${table('En çok sorulan arızalar (sihirbaz)', fault)}
+${table('En çok sorulan aksesuarlar', accs)}
 ${table('WhatsApp tıklamaları: nereden?', by('wa'))}
 ${table('En çok görüntülenen sayfalar', by('pv'))}
 ${dayList.length ? `<h2>Günlük tıklama (WhatsApp + arama + yol tarifi + form)</h2><table>${dayList.map((d) => `<tr><td style="width:110px">${d}</td><td style="text-align:left"><div class="bar" style="width:${Math.round((daily[d] / maxD) * 100)}%"></div></td><td style="width:50px">${daily[d]}</td></tr>`).join('')}</table>` : '<p class="s">Henüz kayıt yok.</p>'}
