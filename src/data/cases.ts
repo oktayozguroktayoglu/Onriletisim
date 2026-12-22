@@ -16,22 +16,26 @@ export type Art =
 // img: src/data/acc-photos.json anahtarı (Pexels fotoğrafı)
 export type ShelfItem = { small: string; title: string; q: string; art: Art; img?: string };
 // alt: dükkân fotoğrafının alt metninde başlığa eklenecek söz ("iPhone 18 Pro Max kılıfı")
-export type Shelf = { id: string; tab: string; desc: string; cta: string; alt?: string; items: ShelfItem[]; note: { text: string; link: string; q: string } };
+// photoNote: hazır fotoğraf kullanılan sekmenin notu ("Fotoğraflar ..." diye devam eder); yoksa "temsilîdir; ..."
+export type Shelf = { id: string; tab: string; desc: string; cta: string; alt?: string; photoNote?: string; items: ShelfItem[]; note: { text: string; link: string; q: string } };
 
-// Her markanın şu anki en üst modeli (Aralık 2026). Yeni model çıkınca buradan değiştirin.
-const flagships: { brand: string; model: string; layout: Layout; color: string; notch: 'island' | 'hole' }[] = [
-  { brand: 'Apple', model: 'iPhone 18 Pro Max', layout: 'plateau', color: '#7A2E3B', notch: 'island' },
-  { brand: 'Samsung', model: 'Galaxy S26 Ultra', layout: 'column', color: '#2F3D52', notch: 'hole' },
-  { brand: 'Xiaomi', model: 'Xiaomi 17 Ultra', layout: 'round', color: '#B9B1A3', notch: 'hole' },
-  { brand: 'Huawei', model: 'Mate 80 Pro', layout: 'squircle', color: '#38594A', notch: 'island' },
+// Her markanın Türkiye'de satılan şu anki en üst modeli (Aralık 2026). Yeni model çıkınca buradan değiştirin.
+// img: kılıf kartının fotoğrafı (acc-photos.json): o modelin gerçek fotoğrafı; ücretsiz fotoğrafı bulunmayan modelde çizim kalır.
+// Model değişince eski fotoğrafı da çıkarın: başka modelin fotoğrafı o isimle gösterilmez.
+const flagships: { brand: string; model: string; layout: Layout; color: string; notch: 'island' | 'hole'; img?: string }[] = [
+  { brand: 'Apple', model: 'iPhone 18 Pro Max', layout: 'plateau', color: '#7A2E3B', notch: 'island', img: 'kilif-iphone-18-pro-max' },
+  { brand: 'Samsung', model: 'Galaxy S26 Ultra', layout: 'column', color: '#2F3D52', notch: 'hole', img: 'kilif-galaxy-s26-ultra' },
+  { brand: 'Xiaomi', model: 'Xiaomi 17 Ultra', layout: 'round', color: '#B9B1A3', notch: 'hole', img: 'kilif-xiaomi-17-ultra' },
+  { brand: 'Huawei', model: 'Mate 80 Pro', layout: 'squircle', color: '#38594A', notch: 'island', img: 'kilif-mate-80-pro' },
   { brand: 'OPPO', model: 'Find X9 Pro', layout: 'corner', color: '#55477A', notch: 'hole' },
 ];
 
 export const shelves: Shelf[] = [
   {
     id: 'kilif', tab: 'Kılıf', cta: 'Kılıfı sor →', alt: 'kılıfı',
+    photoNote: "kılıfın uyduğu telefon modelini gösterir; güncel kılıfları WhatsApp'tan sor.",
     desc: 'Popüler modeller için şeffaf, silikon ve cüzdan kılıflar.',
-    items: flagships.map((f) => ({ small: f.brand, title: f.model, q: `Merhaba, ${f.model} kılıfınız var mı?`, art: { kind: 'case', layout: f.layout, color: f.color } })),
+    items: flagships.map((f) => ({ small: f.brand, title: f.model, q: `Merhaba, ${f.model} kılıfınız var mı?`, art: { kind: 'case', layout: f.layout, color: f.color }, img: f.img })),
     note: { text: 'Listede olmayan ya da eski bir model mi?', link: 'Modelini yaz, soralım →', q: 'Merhaba, ... modeline kılıf var mı?' },
   },
   {

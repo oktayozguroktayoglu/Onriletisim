@@ -30,5 +30,33 @@
   "saat-kordon": {
     "pexels": 12636163,
     "alt": "Kırmızı kordonlu akıllı saat"
+  },
+  "kilif-iphone-18-pro-max": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/IPhone_18_Pro_Max_black_rear.jpg?width=960",
+    "fit": "contain",
+    "alt": "Siyah iPhone 18 Pro Max'in arka yüzü",
+    "source": "Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:IPhone_18_Pro_Max_black_rear.jpg",
+    "credit": "茅野ふたば",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr"
+  },
+  "kilif-galaxy-s26-ultra": {
+    "src": "https://images.unsplash.com/photo-1772182098948-68e2818e9293?w=960&h=960&fit=crop&crop=entropy&fm=jpg&q=80",
+    "alt": "Elde tutulan mavi Samsung Galaxy S26 Ultra",
+    "source": "Unsplash",
+    "page": "https://unsplash.com/photos/femO7LRLORM"
+  },
+  "kilif-xiaomi-17-ultra": {
+    "src": "https://images.unsplash.com/photo-1777028773126-1b16f7a82e3a?w=960&h=960&fit=crop&fm=jpg&q=80",
+    "alt": "Yeşil Xiaomi 17 Ultra'nın arka yüzü",
+    "source": "Unsplash",
+    "page": "https://unsplash.com/photos/9Kwbgh8rEwo"
+  },
+  "kilif-mate-80-pro": {
+    "src": "https://images.unsplash.com/photo-1772618407222-e9f991211749?w=960&h=960&fit=crop&crop=entropy&fm=jpg&q=80",
+    "alt": "Altın rengi Huawei Mate 80 Pro'nun arka yüzü",
+    "source": "Unsplash",
+    "page": "https://unsplash.com/photos/R2rc14Q8yZM"
   }
 }

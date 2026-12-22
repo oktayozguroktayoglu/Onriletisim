@@ -26,21 +26,26 @@ const { head = true, all = true, details = false } = Astro.props;
   </div>
 
   {shelves.map((s, i) => {
-    // Görsel sırası: Onur Bey'in dükkân fotoğrafı > Pexels fotoğrafı (temsilî) > logosuz çizim
+    // Görsel sırası: Onur Bey'in dükkân fotoğrafı > hazır fotoğraf (Pexels, Unsplash, Wikimedia; temsilî) > logosuz çizim
     const cards = s.items.map((it) => {
       const shop = shopPhoto(s.id, it.title, s.alt ? `${it.title} ${s.alt}` : it.title);
       return { it, shop, pex: shop ? null : accPhoto(it.img) };
     });
+    // Sekmede bir fotoğraf bile varsa fotoğrafsız kartın çizimi de aynı kare alanda durur; kartlar hizalı kalır
+    const tiles = cards.some((c) => c.shop || c.pex);
+    const stock = cards.flatMap((c) => (c.pex ? [{ title: c.it.title, ...c.pex }] : []));
+    const sources = [...new Set(stock.filter((p) => !p.credit).map((p) => p.source))];
+    const credited = stock.filter((p) => p.credit);
     return (
     <div class="panel" role="tabpanel" id={`accp-${s.id}`} aria-labelledby={`acct-${s.id}`} hidden={i !== 0}>
       {details && <p class="desc">{s.desc}</p>}
       <ul class="shelf">{cards.map(({ it, shop, pex }, j) => {
         const ph = shop ?? pex;
         return (
-          <li><a class:list={[{ hasph: ph }]} href={wa(it.q)} data-src={`${s.id}:${it.title}`} target="_blank" rel="noopener">
+          <li><a class:list={[{ hasph: tiles }]} href={wa(it.q)} data-src={`${s.id}:${it.title}`} target="_blank" rel="noopener">
             {ph
               ? <span class="pic"><img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" width="480" height="480"></span>
-              : <span class="art">{it.art.kind === 'case'
+              : <span class={tiles ? 'pic draw' : 'art'}>{it.art.kind === 'case'
                   ? <CaseArt layout={it.art.layout} color={it.art.color} id={`${s.id}${j}`} />
                   : <AccArt art={it.art} id={`${s.id}${j}`} />}</span>}
             <small>{it.small}</small><b>{it.title}</b><em>{s.cta}</em>
@@ -48,7 +53,11 @@ const { head = true, all = true, details = false } = Astro.props;
         );
       })}</ul>
       <p class="other">{s.note.text} <a href={wa(s.note.q)} data-src={`${s.id}:diger`} target="_blank" rel="noopener">{s.note.link}</a></p>
-      {cards.some((c) => c.pex) && <p class="rep">{cards.some((c) => c.shop) ? 'Bazı fotoğraflar' : 'Fotoğraflar'} temsilîdir (Pexels); güncel ürünleri WhatsApp'tan sor.</p>}
+      {stock.length > 0 && (
+        <p class="rep">{cards.some((c) => c.shop) ? 'Bazı fotoğraflar' : 'Fotoğraflar'} {s.photoNote ?? "temsilîdir; güncel ürünleri WhatsApp'tan sor."} Kaynak: {sources.join(', ')}{credited.map((p, k) => (
+          <Fragment>{sources.length || k ? '; ' : ''}{p.title}: <a href={p.page} target="_blank" rel="noopener">{p.credit}</a> ({p.source}, <a href={p.licenseUrl} target="_blank" rel="license noopener">{p.license}</a>, düzenlendi)</Fragment>
+        ))}.</p>
+      )}
     </div>
     );
   })}
@@ -118,7 +127,10 @@ const { head = true, all = true, details = false } = Astro.props;
 .shelf a.hasph{padding-top:0;overflow:hidden}
 .pic{display:block;width:calc(100% + 24px);margin:0 -12px 12px;aspect-ratio:1;background:var(--panel);border-bottom:1px solid var(--line)}
 .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic.draw{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pic.draw :global(svg){display:block;width:42%;height:auto}
 .rep{margin:6px 0 0;font-size:12px;color:var(--mute)}
+.rep a{color:var(--soft)}
 .shelf small{font-size:12px;color:var(--mute);line-height:1.35}
 .shelf b{font-family:Sora,sans-serif;font-size:15px;line-height:1.25}
 .shelf em{font-style:normal;color:var(--gold2);font-weight:700;font-size:13px;margin-top:auto;padding-top:8px}

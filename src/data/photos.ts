@@ -24,9 +24,15 @@ export function shopPhoto(shelf: string, title: string, alt: string): { src: str
   return existsSync(join(process.cwd(), 'public/urun', `${key}.webp`)) ? { src: `/urun/${key}.webp`, alt } : null;
 }
 
-/** Aksesuar kartının Pexels fotoğrafı (kare, temsilî); dosya indirilemediyse null (kart çizimle görünür). */
-export function accPhoto(key?: string): { src: string; alt: string } | null {
-  const p = key ? (accData as Record<string, { pexels: number; alt: string }>)[key] : undefined;
+// acc-photos.json kaydı: pexels (kimlik) ya da src (indirme adresi); source yoksa Pexels.
+// credit/license/licenseUrl: atıf isteyen lisanslar (Wikimedia Commons, CC BY-SA) için, sekmenin notunda gösterilir.
+type AccSrc = { pexels?: number; src?: string; fit?: string; alt: string; source?: string; page?: string; credit?: string; license?: string; licenseUrl?: string };
+export type AccPhoto = { src: string; alt: string; source: string; page?: string; credit?: string; license?: string; licenseUrl?: string };
+
+/** Aksesuar kartının hazır fotoğrafı (kare, temsilî); dosya indirilemediyse null (kart çizimle görünür). */
+export function accPhoto(key?: string): AccPhoto | null {
+  const p = key ? (accData as Record<string, AccSrc>)[key] : undefined;
   if (!p || !existsSync(join(process.cwd(), 'public/acc-img', `${key}.webp`))) return null;
-  return { src: `/acc-img/${key}.webp`, alt: p.alt };
+  const { alt, source = 'Pexels', page, credit, license, licenseUrl } = p;
+  return { src: `/acc-img/${key}.webp`, alt, source, page, credit, license, licenseUrl };
 }
