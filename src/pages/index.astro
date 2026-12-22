@@ -6,6 +6,7 @@ import Stock from '../components/Stock.astro';
 import SellForm from '../components/SellForm.astro';
 import Trust from '../components/Trust.astro';
 import Visit from '../components/Visit.astro';
+import Faq from '../components/Faq.astro';
 import { site } from '../data/site';
 ---
 <Base title={site.name} mbarOnScroll description="Koşuyolu, Kadıköy'de iPhone, Samsung, Xiaomi, Huawei ve Oppo telefon tamiri, ikinci el ve sıfır telefon, aksesuar. Ekran, batarya, şarj soketi, arka cam, kamera, anakart onarımı.">
@@ -44,6 +45,7 @@ import { site } from '../data/site';
   </div></section>
 
   <section><div class="wrap"><Trust /></div></section>
+  <section style="padding-top:0"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div><Faq /></div></section>
   <section style="padding-top:0"><div class="wrap"><Visit /></div></section>
 </Base>
 

@@ -1,5 +1,6 @@
 ---
 import { site, address, mapsUrl } from '../data/site';
+import OpenBadge from './OpenBadge.astro';
 interface Props { heading?: string }
 const { heading = 'Koşuyolu Caddesi\'ndeyiz.' } = Astro.props;
 ---
@@ -9,7 +10,7 @@ const { heading = 'Koşuyolu Caddesi\'ndeyiz.' } = Astro.props;
     <dl>
       <dt>Adres</dt><dd>{address}</dd>
       <dt>Telefon</dt><dd><a href={`tel:${site.phoneE164}`}>{site.phone}</a></dd>
-      {site.hours && <><dt>Çalışma saatleri</dt><dd>{site.hours}</dd></>}
+      {site.hours && <><dt>Çalışma saatleri</dt><dd><OpenBadge /><br>{site.hours}</dd></>}
       {site.email && <><dt>E-posta</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></>}
     </dl>
     <div class="cta"><a class="btn g" href={mapsUrl}>Yol tarifi al</a><a class="btn o" href={`tel:${site.phoneE164}`}>Hemen ara</a></div>

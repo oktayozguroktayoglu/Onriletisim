@@ -1,10 +1,11 @@
 ---
 import { site, wa } from '../data/site';
+import OpenBadge from './OpenBadge.astro';
 ---
 <section id="hero" aria-label="Giriş">
 <div class="stick">
 <div class="copy" id="copy">
-<p class="eyebrow">Koşuyolu · Kadıköy</p>
+<p class="eyebrow">Koşuyolu · Kadıköy <span class="hbadge"><OpenBadge compact /></span></p>
 <h1>Teknolojiye bir tık daha yakın.</h1>
 <p class="lead"><span class="lg">Telefon tamiri, ikinci el ve sıfır telefon, aksesuar. Her parçasını tanıyoruz; arızanı yaz, fiyatı WhatsApp'tan öğren.</span><span class="sm">Tamir, ikinci el ve sıfır telefon, aksesuar. Arızanı yaz, fiyatı WhatsApp'tan öğren.</span></p>
 <div class="cta"><a class="btn o" href={`tel:${site.phoneE164}`}>{site.phone}</a></div>
@@ -34,6 +35,7 @@ import { site, wa } from '../data/site';
 #hero h1{font-size:clamp(40px,6vw,80px);letter-spacing:-2px;line-height:1}
 #hero p.lead{font-size:18px;color:#C9C4B8;max-width:500px;margin:22px 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hbadge{display:none;margin-left:8px;vertical-align:middle;text-shadow:none}@media(max-width:480px){.hbadge{display:inline-block}}
 .skipto{display:inline-block;margin-top:18px;font-size:14px;font-weight:600;color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(240,220,158,.4);padding-bottom:2px}.skipto:hover{border-color:var(--gold2)}
 .svc{display:inline-flex;align-items:center;gap:14px;margin:0;padding-bottom:10px;text-shadow:0 2px 16px rgba(30,27,33,.9);font:700 19px/1 'Roboto Condensed','Arial Narrow',sans-serif;letter-spacing:.2px;background:linear-gradient(90deg,var(--gold),rgba(212,175,55,.15)) bottom/100% 2px no-repeat}
 .svc a{color:#fff;text-decoration:none}.svc a:hover{color:var(--gold2)}

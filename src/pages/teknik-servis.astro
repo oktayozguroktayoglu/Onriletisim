@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Parts from '../components/Parts.astro';
 import RepairWizard from '../components/RepairWizard.astro';
+import Faq from '../components/Faq.astro';
 import Trust from '../components/Trust.astro';
 import { site, wa } from '../data/site';
 const steps = [
@@ -25,6 +26,7 @@ const steps = [
     <ol class="steps">{steps.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ol>
     <div class="cta" style="margin-top:32px"><a class="btn g" href={wa('Merhaba, telefonumda arıza var. Model: ')}>WhatsApp'tan arızanı yaz</a><a class="btn o" href={`tel:${site.phoneE164}`}>{site.phone}</a></div>
   </div></section>
+  <section style="padding-top:0"><div class="wrap"><div class="head"><h2>Sık sorulan sorular</h2></div><Faq schema /></div></section>
   <section style="padding-top:0"><div class="wrap"><Trust /></div></section>
 </Base>
 <style>

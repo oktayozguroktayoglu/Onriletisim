@@ -1,0 +1,56 @@
+---
+// "Şu an açık / kapalı" rozeti. Saatler site.openingHours'tan, saat dilimi İstanbul.
+// Resmî tatiller hesaba katılmaz.
+import { site } from '../data/site';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<span class:list={['obadge', { compact }]} data-hours={JSON.stringify(site.openingHours)} hidden><i></i><span class="ot"></span></span>
+
+<style is:global>
+.obadge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--soft);white-space:nowrap}
+.obadge i{width:9px;height:9px;border-radius:50%;background:#A39DA8;flex:none}
+.obadge.open i{background:#4ADE80;box-shadow:0 0 0 4px rgba(74,222,128,.18)}
+.obadge.soon i{background:#FBBF24;box-shadow:0 0 0 4px rgba(251,191,36,.18)}
+.obadge.open .ot b{color:#86EFAC}.obadge.soon .ot b{color:#FCD34D}
+.obadge.compact{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid #3A3640;background:rgba(30,27,33,.6)}
+.obadge.compact .ot span{display:none}
+</style>
+
+<script is:inline>
+if (!window.__onrBadge) {
+  window.__onrBadge = 1;
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const TR = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  const mins = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+  function now() {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Istanbul', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return { d: DAYS.indexOf(p.weekday), m: (+p.hour) * 60 + (+p.minute) };
+  }
+  function state(hours) {
+    const span = (d) => hours.find((h) => h.days.includes(DAYS[d]));
+    const { d, m } = now(), t = span(d);
+    if (t && m >= mins(t.opens) && m < mins(t.closes)) {
+      const left = mins(t.closes) - m;
+      return { cls: left <= 30 ? 'soon' : 'open', head: left <= 30 ? 'Kapanmak üzere' : 'Şu an açık', short: left <= 30 ? 'Kapanıyor' : 'Açık', tail: t.closes + "'da kapanıyor" };
+    }
+    if (t && m < mins(t.opens)) return { cls: 'closed', head: 'Şu an kapalı', short: 'Kapalı', tail: 'bugün ' + t.opens + "'da açılıyor" };
+    for (let k = 1; k <= 7; k++) {
+      const nd = (d + k) % 7, n = span(nd);
+      if (n) return { cls: 'closed', head: 'Şu an kapalı', short: 'Kapalı', tail: (k === 1 ? 'yarın ' : TR[nd] + ' ') + n.opens + "'da açılıyor" };
+    }
+    return null;
+  }
+  function paint() {
+    document.querySelectorAll('.obadge').forEach((el) => {
+      const s = state(JSON.parse(el.dataset.hours || '[]'));
+      if (!s) return;
+      el.className = el.className.replace(/\b(open|soon|closed)\b/g, '').trim() + ' ' + s.cls;
+      el.querySelector('.ot').innerHTML = '<b>' + (el.classList.contains('compact') ? s.short : s.head) + '</b><span> · ' + s.tail + '</span>';
+      el.hidden = false;
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
+  setInterval(paint, 60000);
+}
+</script>
