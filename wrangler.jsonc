@@ -7,8 +7,10 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Bu adresler önce Worker'a gider (sayaç ve istatistik sayfası)
-    "run_worker_first": ["/api/*", "/istatistik"]
+    // /telefonlar → telefonlar.html (yönlendirmesiz); /telefonlar/ → /telefonlar'a yönlenir
+    "html_handling": "auto-trailing-slash",
+    // Bu adresler önce Worker'a gider: sayaç, istatistik sayfası ve deneme adresinin robots.txt'si
+    "run_worker_first": ["/api/*", "/istatistik", "/robots.txt"]
   },
   "kv_namespaces": [
     { "binding": "STATS", "id": "9729931ad5ce4b519f0abbb6284efe93" }

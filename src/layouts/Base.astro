@@ -18,13 +18,14 @@ import '../styles/global.css';
 import { site, nav, address, streetAddress, mapsUrl } from '../data/site';
 import OpenBadge from '../components/OpenBadge.astro';
 import { services, nameOf } from '../data/services';
+import { cleanPath } from '../lib/url';
 
-interface Props { title: string; description: string; mbarOnScroll?: boolean; image?: { src: string; w: number; h: number } }
-const { title, description, mbarOnScroll = false, image } = Astro.props;
+interface Props { title: string; description: string; mbarOnScroll?: boolean; image?: { src: string; w: number; h: number }; noindex?: boolean }
+const { title, description, mbarOnScroll = false, image, noindex = false } = Astro.props;
 const og = image ?? { src: '/og.jpg', w: 1200, h: 630 };
 const fullTitle = title === site.name ? `${site.name} | Koşuyolu Kadıköy Telefon Tamiri ve Satışı` : `${title} | ${site.name}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const path = cleanPath(Astro.url.pathname);
+const canonical = new URL(path, Astro.site);
 // Menüde bulunulan sayfa 'page', bağlı olduğu bölüm 'true' (blog yazısı → Blog, hizmet sayfası → Teknik Servis)
 const cur = (h: string) => path === h ? 'page' : h !== '/' && (path.startsWith(h + '/') || (h === '/teknik-servis' && path.startsWith('/hizmetler'))) ? 'true' : undefined;
 
@@ -40,6 +41,7 @@ const schema = {
   address: { '@type': 'PostalAddress', streetAddress, postalCode: site.postalCode, addressLocality: site.district, addressRegion: site.city, addressCountry: 'TR' },
   openingHoursSpecification: site.openingHours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
   hasMap: site.googleMaps,
+  sameAs: [site.googleMaps, site.instagram].filter(Boolean),
   description: `Koşuyolu, Kadıköy'de ${site.brands.join(', ')} ve tüm marka akıllı telefonlar için teknik servis ve onarım; ekran, batarya, şarj soketi, arka cam, kamera, anakart ve sıvı teması kurtarma.`,
 };
 ---
@@ -50,7 +52,7 @@ const schema = {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{fullTitle}</title>
 <meta name="description" content={description}>
-<link rel="canonical" href={canonical}>
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

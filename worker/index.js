@@ -81,11 +81,25 @@ ${dayList.length ? `<h2>Günlük tıklama (WhatsApp + arama + yol tarifi + form)
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
+// Worker'ın kendi ürettiği yanıtlar için güvenlik başlıkları (statik sayfalarınki public/_headers'ta)
+const SECURE = {
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'no-referrer',
+  'x-frame-options': 'DENY',
+  'strict-transport-security': 'max-age=31536000',
+  'x-robots-tag': 'noindex, nofollow',
+};
+const secure = (r) => { const h = new Headers(r.headers); for (const [k, v] of Object.entries(SECURE)) h.set(k, v); return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h }); };
+
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
-    if (pathname === '/api/t' && request.method === 'POST') return track(request, env);
-    if (pathname === '/istatistik') return stats(request, env);
+    const { pathname, hostname } = new URL(request.url);
+    if (pathname === '/api/t' && request.method === 'POST') return secure(await track(request, env));
+    if (pathname === '/istatistik') return secure(await stats(request, env));
+    // Deneme adresi (*.workers.dev) Google'a kapalı; asıl alan adında public/robots.txt geçerli
+    if (pathname === '/robots.txt' && hostname.endsWith('.workers.dev')) {
+      return new Response('User-agent: *\nDisallow: /\n', { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+    }
     return env.ASSETS.fetch(request);
   },
 };

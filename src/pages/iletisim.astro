@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Visit from '../components/Visit.astro';
-import { site, wa } from '../data/site';
+import { site, wa, address, mapsUrl } from '../data/site';
 import ServiceLinks from '../components/ServiceLinks.astro';
 import Crumbs from '../components/Crumbs.astro';
 import MoreFromShop from '../components/MoreFromShop.astro';
@@ -14,5 +14,14 @@ import MoreFromShop from '../components/MoreFromShop.astro';
     <div class="cta" style="margin-top:28px"><a class="btn g" href={wa('Merhaba, ')}>WhatsApp'tan yaz</a><a class="btn o" href={`tel:${site.phoneE164}`}>{site.phone}</a></div>
   </div>
   <section><div class="wrap"><Visit heading="Dükkânımız" /></div></section>
+  <section style="padding-top:0"><div class="wrap">
+    <div class="map"><iframe src={`https://www.google.com/maps?q=${encodeURIComponent('ONR İletişim, ' + address)}&output=embed`} title="ONR İletişim haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <p class="mapnote"><a href={mapsUrl}>Google Haritalar'da aç →</a></p>
+  </div></section>
   <section style="padding-top:0"><div class="wrap"><MoreFromShop title="Ne için geliyorsun?" /><div style="margin-top:22px"><ServiceLinks title="Tamir hizmetlerimiz:" /></div></div></section>
 </Base>
+<style>
+.map{aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}.map iframe{display:block;width:100%;height:100%;border:0}
+.mapnote{margin:14px 0 0}.mapnote a{font-weight:700;text-decoration:none}
+@media(max-width:860px){.map{aspect-ratio:4/3}}
+</style>

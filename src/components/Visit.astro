@@ -1,9 +1,10 @@
 ---
 import { site, address, mapsUrl } from '../data/site';
 import OpenBadge from './OpenBadge.astro';
+import { cleanPath } from '../lib/url';
 interface Props { heading?: string }
 const { heading = 'Koşuyolu Caddesi\'ndeyiz.' } = Astro.props;
-const here = Astro.url.pathname.replace(/\/$/, '');
+const here = cleanPath(Astro.url.pathname);
 ---
 <div class="visit">
   <div>

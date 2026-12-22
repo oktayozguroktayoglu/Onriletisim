@@ -5,8 +5,8 @@ import OpenBadge from './OpenBadge.astro';
 <section id="hero" aria-label="Giriş">
 <div class="stick">
 <div class="copy" id="copy">
-<p class="eyebrow">Koşuyolu · Kadıköy <span class="hbadge"><OpenBadge compact /></span></p>
-<h1>Teknolojiye bir tık daha yakın.</h1>
+<div class="kwrow"><h1 class="eyebrow kw">Kadıköy Koşuyolu telefon tamiri</h1><span class="hbadge"><OpenBadge compact /></span></div>
+<p class="slogan">Teknolojiye bir tık daha yakın.</p>
 <p class="lead"><span class="lg">Telefon tamiri, ikinci el ve sıfır telefon, aksesuar. Her parçasını tanıyoruz; arızanı yaz, fiyatı WhatsApp'tan öğren.</span><span class="sm">Tamir, ikinci el ve sıfır telefon, aksesuar. Arızanı yaz, fiyatı WhatsApp'tan öğren.</span></p>
 <div class="cta"><a class="btn o" href={`tel:${site.phoneE164}`}>{site.phone}</a></div>
 <a class="skipto" href="#servis" data-src="atla">Hizmetlere geç ↓</a>
@@ -32,10 +32,14 @@ import OpenBadge from './OpenBadge.astro';
 .stick{overflow:visible}
 .stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);align-items:center;gap:24px;max-width:1240px;margin:0 auto;padding:90px 20px 24px}
 .eyebrow{font-size:13px;font-weight:600;color:var(--gold);margin:0 0 16px}
-#hero h1{font-size:clamp(40px,6vw,80px);letter-spacing:-2px;line-height:1}
+.kwrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+#hero h1.kw{margin:0;font:600 13px/1.4 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:0;color:var(--gold)}
+/* Slogan, telefonun sol kenarına değmesin: telefon ekran yüksekliğiyle (≈16vh yarı genişlik), yazı sütunu genişlikle büyür */
+#hero .copy{max-width:max(250px,calc(min(50vw,620px) - 16vh - 52px))}
+#hero .slogan{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:700;line-height:1;letter-spacing:-2px;font-size:clamp(40px,calc((min(50vw,620px) - 16vh - 68px) / 5.75),76px)}
 #hero p.lead{font-size:18px;color:#C9C4B8;max-width:500px;margin:22px 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hbadge{display:none;margin-left:8px;vertical-align:middle;text-shadow:none}@media(max-width:480px){.hbadge{display:inline-block}}
+.hbadge{display:none;vertical-align:middle;text-shadow:none}@media(max-width:480px){.hbadge{display:inline-block}}
 .skipto{display:inline-block;margin-top:18px;font-size:14px;font-weight:600;color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(240,220,158,.4);padding-bottom:2px}.skipto:hover{border-color:var(--gold2)}
 .svc{display:inline-flex;align-items:center;gap:14px;margin:0;padding-bottom:10px;text-shadow:0 2px 16px rgba(30,27,33,.9);font:700 19px/1 'Roboto Condensed','Arial Narrow',sans-serif;letter-spacing:.2px;background:linear-gradient(90deg,var(--gold),rgba(212,175,55,.15)) bottom/100% 2px no-repeat}
 .svc a{color:#fff;text-decoration:none}.svc a:hover{color:var(--gold2)}
@@ -56,7 +60,7 @@ import OpenBadge from './OpenBadge.astro';
 .hwa .btn{box-shadow:0 10px 30px rgba(0,0,0,.45)}
 @media(max-width:860px){
  .stick{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:start;gap:8px;padding-top:84px}
- #hero h1{font-size:clamp(34px,9vw,48px)}#hero p.lead{font-size:16px;margin:12px 0 16px}
+ #hero .copy{max-width:none}#hero .slogan{font-size:clamp(34px,9vw,48px)}#hero p.lead{font-size:16px;margin:12px 0 16px}
  .stick{padding-bottom:86px}.hint{display:none}.tag{font-size:15px}.tag:last-child{left:auto!important;right:6%;top:72%!important}
  #hero{height:220vh}
  /* Telefonda: yazı ve numara üstte, WhatsApp düğmesi altta; 3D telefon arkada, ekran yüksekliğinin ~%60'ı kadar.

@@ -1,8 +1,9 @@
 ---
+import { cleanPath } from '../lib/url';
 // Konum çubuğu ("Ana sayfa › …") ve BreadcrumbList şeması. Son öğe bulunulan sayfadır.
 interface Props { items: { href?: string; label: string }[]; dark?: boolean }
 const { items, dark = false } = Astro.props;
-const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const here = cleanPath(Astro.url.pathname);
 const all = [{ href: '/', label: 'Ana sayfa' }, ...items];
 const ld = {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
