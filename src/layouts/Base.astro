@@ -20,8 +20,9 @@ import OpenBadge from '../components/OpenBadge.astro';
 import { services, nameOf } from '../data/services';
 import { cleanPath } from '../lib/url';
 
-interface Props { title: string; description: string; mbarOnScroll?: boolean; image?: { src: string; w: number; h: number }; noindex?: boolean }
-const { title, description, mbarOnScroll = false, image, noindex = false } = Astro.props;
+// bar: telefondaki alt şerit (Ara / WhatsApp / Yol Tarifi); butonları sayfada zaten olan sayfalarda kapatılır
+interface Props { title: string; description: string; mbarOnScroll?: boolean; image?: { src: string; w: number; h: number }; noindex?: boolean; bar?: boolean }
+const { title, description, mbarOnScroll = false, image, noindex = false, bar = true } = Astro.props;
 const og = image ?? { src: '/og.jpg', w: 1200, h: 630 };
 const fullTitle = title === site.name ? `${site.name} | Koşuyolu Kadıköy Telefon Tamiri ve Satışı` : `${title} | ${site.name}`;
 const path = cleanPath(Astro.url.pathname);
@@ -69,7 +70,7 @@ const schema = {
 <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 <slot name="head" />
 </head>
-<body>
+<body class:list={[{ nobar: !bar }]}>
 <a class="skip" href="#main">İçeriğe geç</a>
 <header class="hdr"><nav class="top" aria-label="Ana menü">
 <div class="lgrp"><a class="logo" href="/" aria-label={`${site.name} ana sayfa`}><img src="/logo-mark-100.webp" alt="" width="50" height="32">{site.name}</a><a class="hob" href="/iletisim" aria-label="Çalışma saatleri"><OpenBadge compact /></a></div>
@@ -112,7 +113,7 @@ matchMedia('(min-width:861px)').addEventListener('change', (e) => { if (e.matche
 </div>
 <div class="wrap legal"><span>© {new Date().getFullYear()} {site.name}</span><span><a href="/kvkk">KVKK Aydınlatma Metni</a> · <a href="/cerez-politikasi">Çerez Politikası</a> · <a href="#main">Başa dön ↑</a></span></div>
 </footer>
-<nav class:list={["mbar", { late: mbarOnScroll }]} id="mbar" aria-label="Hızlı iletişim"><a class="btn o" href={`tel:${site.phoneE164}`}>Ara</a><a class="btn g" href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a><a class="btn o" href={mapsUrl}>Yol Tarifi</a></nav>
+{bar && <nav class:list={["mbar", { late: mbarOnScroll }]} id="mbar" aria-label="Hızlı iletişim"><a class="btn o" href={`tel:${site.phoneE164}`}>Ara</a><a class="btn g" href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a><a class="btn o" href={mapsUrl}>Yol Tarifi</a></nav>}
 {mbarOnScroll && <script is:inline>
 {
 // Telefondaki alt şerit sayfa açılışında gizli; 40 px aşağı kaydırınca görünür, en üste dönünce yine gizlenir. JS yoksa şerit hep görünür.
@@ -156,6 +157,7 @@ nav.top{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-c
 .links{display:flex;gap:24px;font-size:14px}.links a{color:#D9D4C7;text-decoration:none}.links a:hover,.links a[aria-current]{color:var(--gold2)}
 nav.top .wa{min-height:42px;border-radius:999px;padding:0 18px;font-size:14px}
 .ftr{border-top:1px solid #34303A;padding:48px 0 110px;font-size:14px;color:var(--mute)}
+.nobar .ftr{padding-bottom:48px}
 .ftr .wrap:first-child{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px}
 .fcol{display:flex;flex-direction:column;gap:8px}.fcol b{color:var(--ink);font-family:Sora,sans-serif}.fcol p{margin:6px 0 0}
 .fcol a{color:var(--soft);text-decoration:none}.fcol a:hover{color:var(--gold2)}

@@ -6,7 +6,7 @@ import ServiceLinks from '../components/ServiceLinks.astro';
 import Crumbs from '../components/Crumbs.astro';
 import MoreFromShop from '../components/MoreFromShop.astro';
 ---
-<Base title="İletişim" description="ONR İletişim, Koşuyolu Cad. No: 3/1, 34345 Kadıköy / İstanbul. Telefon: 0533 735 33 34. Pazartesi–Cuma 09:00–19:00, Cumartesi 10:00–19:00. WhatsApp'tan yaz, yol tarifi al.">
+<Base title="İletişim" description="ONR İletişim, Koşuyolu Cad. No: 3/1, 34345 Kadıköy / İstanbul. Telefon: 0533 735 33 34. Pazartesi–Cuma 09:00–19:00, Cumartesi 10:00–19:00. WhatsApp'tan yaz, yol tarifi al." bar={false}>
   <div class="wrap page-top">
     <Crumbs items={[{ label: 'İletişim' }]} />
     <h1>Yaz, ara ya da uğra.</h1>
@@ -18,7 +18,7 @@ import MoreFromShop from '../components/MoreFromShop.astro';
     <div class="map"><iframe src={`https://www.google.com/maps?q=${encodeURIComponent('ONR İletişim, ' + address)}&output=embed`} title="ONR İletişim haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     <p class="mapnote"><a href={mapsUrl}>Google Haritalar'da aç →</a></p>
   </div></section>
-  <section style="padding-top:0"><div class="wrap"><MoreFromShop title="Ne için geliyorsun?" /><div style="margin-top:22px"><ServiceLinks title="Tamir hizmetlerimiz:" /></div></div></section>
+  <section style="padding-top:0"><div class="wrap"><MoreFromShop title="Ne için geliyorsun?" /><div style="margin-top:22px"><ServiceLinks title="Tamir hizmetlerimiz:" cols={2} /></div></div></section>
 </Base>
 <style>
 .map{aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}.map iframe{display:block;width:100%;height:100%;border:0}

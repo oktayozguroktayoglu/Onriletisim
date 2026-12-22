@@ -1,11 +1,12 @@
 ---
 // Hizmet sayfalarına giden bağlantı listesi (chip). slugs verilmezse hepsi.
 import { services, bySlug, nameOf } from '../data/services';
-interface Props { slugs?: string[]; title?: string; all?: boolean }
-const { slugs, title, all = true } = Astro.props;
+// cols={2}: hizmetler iki kolonlu liste olarak ("Tamir hizmetlerimiz" bölümleri)
+interface Props { slugs?: string[]; title?: string; all?: boolean; cols?: 2 }
+const { slugs, title, all = true, cols } = Astro.props;
 const list = slugs ? slugs.map((s) => bySlug[s]).filter(Boolean) : services;
 ---
-<div class="svl">
+<div class:list={['svl', { two: cols === 2 }]}>
   {title && <p class="t">{title}</p>}
   <div class="row">
     {list.map((x) => <a href={`/hizmetler/${x.slug}`}>{nameOf(x)}</a>)}
@@ -18,4 +19,10 @@ const list = slugs ? slugs.map((s) => bySlug[s]).filter(Boolean) : services;
 .row a{padding:11px 16px;border-radius:999px;border:1px solid #4A4552;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .row a:hover{border-color:var(--gold);color:var(--gold2)}
 .row a.all{border-color:transparent;color:var(--gold2)}
+.two .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:820px}
+.two .row a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 16px;border-radius:14px;background:var(--panel);line-height:1.3}
+.two .row a::after{content:"→";color:var(--gold2);flex:none}
+.two .row a.all{grid-column:1/-1;justify-content:flex-start;min-height:auto;padding:8px 2px;background:none}
+.two .row a.all::after{content:none}
+@media (max-width:420px){.two .row a{font-size:14px;padding:10px 12px}}
 </style>
