@@ -11,6 +11,12 @@
   Cache-Control: public, max-age=31536000, immutable
 /f/*
   Cache-Control: public, max-age=604800
+/f1/*
+  Cache-Control: public, max-age=604800
+/f15/*
+  Cache-Control: public, max-age=604800
+/f2/*
+  Cache-Control: public, max-age=604800
 /imza.svg
   Cache-Control: public, max-age=604800
 /logo-*
