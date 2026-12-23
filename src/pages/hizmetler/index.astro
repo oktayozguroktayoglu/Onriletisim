@@ -4,17 +4,28 @@ import RepairWizard from '../../components/RepairWizard.astro';
 import { services, nameOf } from '../../data/services';
 import Crumbs from '../../components/Crumbs.astro';
 import Guides from '../../components/Guides.astro';
+// Arızaya göre gruplar; ana sayfadaki "Ekranım kırıldı" ve "Şarjı çabuk bitiyor" düğmeleri #ekran ve #batarya'ya gelir
+const groups = [
+  { id: 'ekran', title: 'Ekran değişimi', items: services.filter((s) => s.slug.endsWith('-ekran-degisimi')) },
+  { id: 'batarya', title: 'Batarya değişimi', items: services.filter((s) => s.slug.endsWith('-batarya-degisimi')) },
+  { id: 'diger', title: 'Diğer arızalar', items: services.filter((s) => !/-(ekran|batarya)-degisimi$/.test(s.slug)) },
+];
 ---
-<Base title="Hizmetler" description="Kadıköy Koşuyolu'nda telefon tamiri hizmetleri: iPhone ve Samsung ekran, batarya değişimi, şarj soketi, suya düşen telefon, arka cam ve kamera tamiri.">
+<Base title="Hizmetler" description="Kadıköy Koşuyolu'nda telefon tamiri: iPhone, Samsung, Xiaomi, Huawei ve Oppo ekran ve batarya değişimi, şarj soketi, suya düşen telefon, anakart ve kamera tamiri.">
   <div class="wrap page-top">
     <Crumbs items={[{ label: 'Hizmetler' }]} />
     <h1>Kadıköy telefon tamiri hizmetleri</h1>
     <p class="lead">Arızana göre bir sayfa seç: belirtileri, getirmeden önce yapman gerekenleri ve fiyatı neyin belirlediğini anlattık. Fiyatı WhatsApp'tan soruyoruz.</p>
   </div>
   <section style="padding-top:24px"><div class="wrap">
-    <div class="grid">{services.map((s) => (
-      <a href={`/hizmetler/${s.slug}`}><b>{nameOf(s)}</b><span>{s.short}</span><em>Detaylar →</em></a>
-    ))}</div>
+    {groups.map((g) => (
+      <div class="grp" id={g.id}>
+        <h2>{g.title}</h2>
+        <div class:list={["grid", g.items.length === 5 ? "n5" : "n6"]}>{g.items.map((s) => (
+          <a href={`/hizmetler/${s.slug}`}><b>{nameOf(s)}</b><span>{s.short}</span><em>Detaylar →</em></a>
+        ))}</div>
+      </div>
+    ))}
   </div></section>
   <section style="padding-top:0"><div class="wrap">
     <div class="head"><h2>Aradığın arıza listede yok mu?</h2></div>
@@ -23,6 +34,9 @@ import Guides from '../../components/Guides.astro';
   <section style="padding-top:0"><div class="wrap"><Guides slugs={["telefonu-tamire-vermeden-once-yapilacaklar","orijinal-ve-muadil-ekran-farki","telefon-suya-dustu-ne-yapmali"]} title="Arıza rehberleri" /></div></section>
 </Base>
 <style>
+/* 5 kartlık marka grupları tek satıra, 6 kartlık grup 3+3 dizilir (alt satırda tek kart kalmasın) */
+.grp .grid.n5{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}.grp .grid.n6{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.grp + .grp{margin-top:48px}.grp h2{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.3px;margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
 .grid a{display:flex;flex-direction:column;gap:8px;padding:26px;min-height:170px;border-radius:20px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);transition:border-color .2s}
 @media (hover:hover){.grid a:hover{border-color:var(--gold)}}
