@@ -48,13 +48,15 @@ import OpenBadge from './OpenBadge.astro';
 @media (min-width:861px) and (max-height:800px){#hero p.lead{margin:16px 0 20px}.qs{margin-top:14px}.skipto{margin-top:14px}.hint{margin-top:18px}}
 .hbadge{display:none;vertical-align:middle;text-shadow:none}@media(max-width:480px){.hbadge{display:inline-block}}
 .skipto{display:inline-block;margin-top:18px;font-size:14px;font-weight:600;color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(240,220,158,.4);padding-bottom:2px}@media (hover:hover){.skipto:hover{border-color:var(--gold2)}}
-.svc{display:inline-flex;align-items:center;gap:14px;margin:0;padding-bottom:10px;text-shadow:0 2px 16px rgba(30,27,33,.9);font:700 19px/1 'Roboto Condensed','Arial Narrow',sans-serif;letter-spacing:.2px;background:linear-gradient(90deg,var(--gold),rgba(212,175,55,.15)) bottom/100% 2px no-repeat}
+.svc{display:inline-flex;align-items:center;gap:14px;margin:0;padding-bottom:10px;font:700 19px/1 'Roboto Condensed','Arial Narrow',sans-serif;letter-spacing:.2px;background:linear-gradient(90deg,var(--gold),rgba(212,175,55,.15)) bottom/100% 2px no-repeat}
 .svc a{color:#fff;text-decoration:none}@media (hover:hover){.svc a:hover{color:var(--gold2)}}
 .svc i{width:2px;height:18px;background:var(--gold);display:block}
 @media(max-width:860px){.svc{font-size:16px;gap:10px}.hwa .btn{align-self:stretch}.svc i{height:15px}}
-.hint{display:flex;align-items:center;gap:10px;margin-top:36px;font-size:14px;color:var(--mute);transition:opacity .2s}
+.hint{display:flex;align-items:center;gap:10px;margin-top:36px;font-size:14px;color:var(--soft);transition:opacity .2s}
 .stage{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:0;display:grid;place-items:center}
-.copy{position:relative;z-index:1;will-change:opacity,transform;text-shadow:0 2px 24px rgba(30,27,33,.9)}
+/* Masaüstünde yazı gölgesiz ve ayrı katmana alınmadan çizilir (Windows'ta harfler daha keskin); gölge yalnızca yazının telefonun üstünde durduğu telefon düzeninde */
+.copy{position:relative;z-index:1}
+@media (max-width:860px){.copy{text-shadow:0 2px 24px rgba(30,27,33,.9)}.svc{text-shadow:0 2px 16px rgba(30,27,33,.9)}.hwa .btn{box-shadow:0 10px 30px rgba(0,0,0,.45)}}
 .stage::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.22),rgba(212,175,55,0) 65%);opacity:var(--glow,.4);transform:translateX(var(--sx,0px))}
 /* Tuval sahneyi tam doldurur: ızgara öğesi olunca varsayılan 2:1 oranı yüzünden geniş-kısa ekranlarda sahneden uzun kalıp alttaki düğmeyi ekran dışına itiyordu */
 #ph{position:absolute;inset:0;width:100%;height:100%;max-width:none}
@@ -65,7 +67,7 @@ import OpenBadge from './OpenBadge.astro';
 #hero .lead .sm{display:none}
 /* WhatsApp düğmesi telefonun altında; yeri JS ile telefonun alt kenarına göre ayarlanır (JS yoksa sahnenin altında kalır) */
 .hwa{position:absolute;left:50%;bottom:40px;z-index:2;transform:translateX(-50%);white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:16px}
-.hwa .btn{box-shadow:0 10px 30px rgba(0,0,0,.45)}
+
 @media(max-width:860px){
  .stick{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:start;gap:8px;padding-top:84px}
  .qs{display:none}#hero .slogan{font-size:clamp(34px,9vw,48px)}#hero p.lead{font-size:16px;margin:12px 0 16px}
@@ -87,7 +89,7 @@ import OpenBadge from './OpenBadge.astro';
 const R = 24, N = R + 71, imgs = [], cv = document.getElementById('ph'), cx = cv.getContext('2d');
 const hero = document.getElementById('hero'), stage = document.getElementById('stage'), hint = document.getElementById('hint');
 const tags = [...document.querySelectorAll('.tag')];
-let cur = -1, want = 0, ticking = false, sp = 0, tp = 0, rot = 0, ox = 0, shift = 0, drawnShift = 0;
+let cur = -1, want = 0, ticking = false, sp = 0, tp = 0, rot = 0, ox = 0, shift = 0, drawnShift = 0, waC = 0;
 const copy = document.getElementById('copy'), mob = matchMedia('(max-width:860px)'), still = matchMedia('(prefers-reduced-motion:reduce)');
 // Kareler kademeli yüklenir: önce ilk kare, kaydırma başlayınca (masaüstünde sayfa yüklenip boşta kalınca da) seyrekten sıka.
 // Telefonda kareler birer atlanarak (yarısı), hareket azaltma ya da veri tasarrufu açıkken yalnız ilk kare yüklenir.
@@ -167,15 +169,21 @@ else {
 // Kaydırma başlayınca yazı solarken telefon ortaya kayar (yazıyla aynı aralıkta), parçalar ekranın ortasında açılır.
 const stk = hero.querySelector('.stick');
 function measureX() {
+  const c = cv.getBoundingClientRect(); waC = c.left + c.width / 2;
   if (mob.matches || !stk) { ox = 0; return; }
-  const cs = getComputedStyle(stk), cols = cs.gridTemplateColumns.split(' ').map(parseFloat), r = stk.getBoundingClientRect(), c = cv.getBoundingClientRect();
+  const cs = getComputedStyle(stk), cols = cs.gridTemplateColumns.split(' ').map(parseFloat), r = stk.getBoundingClientRect();
   ox = cols.length > 1 ? r.left + parseFloat(cs.paddingLeft) + cols[0] + (parseFloat(cs.columnGap) || 0) + cols[1] / 2 - (c.left + c.width / 2) : 0;
 }
 function applyShift(p) {
   const f = Math.min(1, Math.max(0, (p - 0.08) / 0.3));
   shift = ox * (1 - f * f * (3 - 2 * f));
   stage.style.setProperty('--sx', shift.toFixed(1) + 'px');
-  if (wa) wa.style.transform = mob.matches ? '' : `translateX(calc(-50% + ${shift.toFixed(1)}px))`;
+  if (!wa) return;
+  if (mob.matches) { wa.style.left = ''; wa.style.transform = ''; return; }
+  // Düğme tam piksele oturur (yarım pikselde yazısı bulanıklaşır)
+  const k = devicePixelRatio || 1, pr = wa.offsetParent ? wa.offsetParent.getBoundingClientRect() : { left: 0 };
+  const x = Math.round((waC + shift - wa.offsetWidth / 2 - pr.left) * k) / k;
+  wa.style.left = '0px'; wa.style.transform = `translateX(${x}px)`;
 }
 function size() { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); place(r); setBand(); measureX(); applyShift(sp); draw(want, true); }
 // Masaüstünde WhatsApp düğmesini kapalı telefonun alt kenarının hemen altına yerleştirir. Telefonda CSS'teki yerinde (altta) kalır.
@@ -238,8 +246,9 @@ function update() {
   lastKey = key;
   applyShift(p);
   const fade = Math.min(1, Math.max(0, (p - 0.08) / 0.3)), e = p * p * (3 - 2 * p);
-  copy.style.opacity = (1 - fade).toFixed(3);
-  copy.style.transform = `translateY(${(-fade * 40).toFixed(1)}px)`;
+  // Yazı solmaya başlamadan stil verilmez: duran yazı ayrı katmana alınmaz, keskin kalır
+  copy.style.opacity = fade > 0 ? (1 - fade).toFixed(3) : '';
+  copy.style.transform = fade > 0 ? `translateY(${(-fade * 40).toFixed(1)}px)` : '';
   copy.style.pointerEvents = fade > 0.9 ? 'none' : '';
   if (wa && mob.matches) { wa.style.opacity = (1 - fade).toFixed(3); wa.style.pointerEvents = fade > 0.9 ? 'none' : ''; wa.style.visibility = fade >= 1 ? 'hidden' : ''; }
   else if (wa) { wa.style.opacity = ''; wa.style.pointerEvents = ''; wa.style.visibility = ''; }
@@ -263,6 +272,8 @@ function update() {
 }
 if (!lite) addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
 new ResizeObserver(size).observe(cv);
+// Düğmenin genişliği yazı tipi yüklenince değişir; tam piksel konumu yeniden hesaplanır
+if (wa) new ResizeObserver(() => applyShift(sp)).observe(wa);
 // Alt şerit sayfanın sonunda; ilk ölçümde henüz yoksa sayfa okununca alanı yeniden hesapla
 if (document.readyState === 'loading') addEventListener('DOMContentLoaded', () => { setBand(); draw(want, true); }, { once: true });
 update();

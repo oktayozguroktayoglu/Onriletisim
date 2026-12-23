@@ -16,7 +16,7 @@ import Crumbs from '../../components/Crumbs.astro';
   <section style="padding-top:24px"><div class="wrap">
     <div class="list">{posts.map((p) => (
       <a href={`/blog/${p.id}`}>
-        {(() => { const c = cover(p.id); return c && <img src={c.small} width="640" height="360" alt="" loading="lazy" decoding="async">; })()}
+        {(() => { const c = cover(p.id); return c && <img src={c.small} srcset={`${c.small} 640w, ${c.src} 1200w`} sizes="(max-width: 860px) 92vw, 400px" width="640" height="360" alt="" loading="lazy" decoding="async">; })()}
         <time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt(p.data.date)}</time>
         <h2>{p.data.title}</h2>
         <p>{p.data.description}</p>
@@ -32,7 +32,7 @@ import Crumbs from '../../components/Crumbs.astro';
 @media (hover:hover){.list a:hover{border-color:var(--gold)}}
 .list img{display:block;width:calc(100% + 56px);max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;margin:-28px -28px 6px;border-bottom:1px solid var(--line)}
 .list a{overflow:hidden}
-time{font-size:13px;color:var(--mute)}
+time{font-size:13px;color:var(--soft)}
 h2{font-size:21px;line-height:1.25;letter-spacing:0}
 p{margin:0;color:var(--soft);font-size:15px;flex:1}
 em{font-style:normal;color:var(--gold2);font-weight:700;font-size:14px}
