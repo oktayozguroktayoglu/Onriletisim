@@ -40,6 +40,7 @@ Fiyat sütunu yoktur: sitede fiyat gösterilmez, her kartta "WhatsApp'ta Fiyat A
 
 `public/f/` içindeki kareler Blender ile render edildi:
 `r000–r023` telefonun karşıdan bakıp döndüğü kareler, `f001–f071` parçalara ayrılma kareleri.
+Üç boyutta setler var: `f1`/`a1` (960), `f15`/`a15` (1440), `f2`/`a2` (1920). `a*` klasörleri AVIF (asıl kullanılan, WebP'nin yaklaşık yarısı), `f*` klasörleri AVIF açamayan tarayıcılar için WebP. `a1` ve `a15`, `f2`'den küçültülerek üretildi.
 Kaydırmaya bağlı oynatma `src/components/Hero.astro` içinde.
 
 ## Formlar

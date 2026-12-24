@@ -97,7 +97,8 @@ const copy = document.getElementById('copy'), mob = matchMedia('(max-width:860px
 const PH = 490, PW = 236, PB = 245, PLUS = 5, FR = 960, wa = document.getElementById('hwa');
 // Kareler üç boyutta hazır (960, 1440 ve 1920 px'lik çizimden); hepsi aynı kutuyla kırpılmış. Kutu 960 ölçeğinde: x, y, genişlik, yükseklik.
 // Tuvalin kapalı telefonu çizeceği boyuta göre en küçük yeterli set seçilir (en çok 1,1 kat büyütme); telefonda en çok 1440.
-const BOX = [100, 138, 736, 654], SETS = [[960, '/f1/'], [1440, '/f15/'], [1920, '/f2/']];
+// Her set iki biçimde: AVIF (a1, a15, a2; aynı netlikte yaklaşık yarı boyut) ve AVIF açamayan eski tarayıcılar için WebP (f1, f15, f2).
+const BOX = [100, 138, 736, 654], SETS = [[960, '/f1/', '/a1/'], [1440, '/f15/', '/a15/'], [1920, '/f2/', '/a2/']];
 let zoom = 0, dim = 0, lastKey = '', lastTags = '';
 // Açılma karelerinde (23-94) parçaların sınırları: kare pikseliyle, karenin ortasına göre üst, alt, sol, sağ
 // (sayfadaki dönüş dahil; yalnızca büyüyen sınır, ölçek titremesin). Kareler değişirse yeniden ölçülmeli (alfa > 40).
@@ -118,7 +119,10 @@ const step = mob.matches ? 2 : 1;
 const c0 = cv.getBoundingClientRect(), d0 = Math.min(devicePixelRatio || 1, 2);
 const need = (mob.matches ? Math.min(0.6 * c0.height / PH, 0.9 * c0.width / PW) * FR : Math.min(c0.width, c0.height) * 1.3) * d0;
 const cap = mob.matches ? 1440 : 1920, set = SETS.find(([r]) => r * 1.1 >= need && r <= cap) || SETS.find(([r]) => r === cap);
-const src = (i) => set[1] + (i < R ? 'r' + String(i).padStart(3, '0') : 'f' + String(i - R + 1).padStart(3, '0')) + '.webp';
+// Tarayıcı AVIF açabiliyor mu: 1x1'lik bir AVIF denenir (birkaç milisaniye); cevap gelene kadar kare istenmez.
+let fext = null;
+const fmt = new Promise((res) => { const t = new Image(); t.onload = () => res(t.width > 0 ? 'avif' : 'webp'); t.onerror = () => res('webp'); t.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKW1kYXQSAAoIGAAGiAhoNCAyExlHh4Yhh5555oAAAJBAyRxhQr4='; }).then((e) => (fext = e));
+const src = (i) => (fext === 'avif' ? set[2] : set[1]) + (i < R ? 'r' + String(i).padStart(3, '0') : 'f' + String(i - R + 1).padStart(3, '0')) + '.' + fext;
 // Kareler indirilir, ama yalnızca o anki karenin çevresindekiler açılmış (çözülmüş) tutulur, uzaklaşanlar bırakılır:
 // büyük karelerde bellek sınırlı kalır, çözme işi arka planda yapıldığı için kaydırma takılmaz.
 const bmp = typeof createImageBitmap === 'function', raw = [], busy = new Set(), PAR = Math.min(4, Math.max(2, (navigator.hardwareConcurrency || 2) >> 1));
@@ -127,6 +131,7 @@ const KEEP = Math.floor(K / 2) * step, NEAR = Math.max(2, Math.floor(K / 2) - 2)
 for (let i = 0; i < N; i++) { imgs.push(null); raw.push(null); }
 function shown(i) { if (cur < 0 || Math.abs(i - want) < Math.abs(cur - want)) draw(want, true); }
 function load(i, done) {
+  if (!fext) { fmt.then(() => load(i, done)); return; }
   if (raw[i] || imgs[i]) { done && done(); return; }
   if (!bmp) {
     // createImageBitmap olmayan tarayıcıda eski yol: resim öğesi
@@ -149,11 +154,16 @@ function near() {
   }
 }
 const order = [];
-for (const s of [8, 4, 2, 1]) { if (s < step) break; for (let i = 0; i < N; i += s) if (!order.includes(i)) order.push(i); }
-if (!order.includes(N - 1)) order.splice(1, 0, N - 1);
-let started = false, next = 0;
-function pump() { if (next < order.length) load(order[next++], pump); }
-function start() { if (started || lite) return; started = true; for (let k = 0; k < 4; k++) pump(); }
+let coarse = 0; // seyrek geçişin (her 8. ve 4. kare) bittiği sıra
+for (const s of [8, 4, 2, 1]) { if (s < step) break; for (let i = 0; i < N; i += s) if (!order.includes(i)) order.push(i); if (s === 4) coarse = order.length; }
+if (!order.includes(N - 1)) { order.splice(1, 0, N - 1); coarse++; }
+// En çok 4 kare aynı anda iner. limit: sırada nereye kadar indirileceği.
+let next = 0, limit = 0, active = 0;
+function pump() { if (next >= limit) return; active++; load(order[next++], () => { active--; pump(); }); }
+function go(l) { if (lite) return; limit = Math.max(limit, l); while (active < 4 && next < limit) pump(); }
+// Kaydırma başlayınca tüm kareler; masaüstünde sayfa boşta kalınca yalnız seyrek kareler (yaklaşık dörtte biri),
+// böylece kaydıran kişi animasyonu hemen akıcı görür, kaydırmayan kişi setin tamamını indirmez.
+function start() { go(order.length); }
 load(0);
 if (lite) hero.classList.add('static');
 else {
@@ -162,7 +172,8 @@ else {
   if (scrollY > 0) start();
   if (!mob.matches) {
     const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 2500 }) : (f) => setTimeout(f, 1500);
-    if (document.readyState === 'complete') idle(start); else addEventListener('load', () => idle(start), { once: true });
+    const pre = () => go(coarse);
+    if (document.readyState === 'complete') idle(pre); else addEventListener('load', () => idle(pre), { once: true });
   }
 }
 // Masaüstünde kapalı telefon sağ sütunun ortasında durur: tuval ortasına göre kayması (CSS px); telefon düzeninde 0.
