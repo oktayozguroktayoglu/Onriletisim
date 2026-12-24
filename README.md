@@ -46,3 +46,7 @@ Kaydırmaya bağlı oynatma `src/components/Hero.astro` içinde.
 ## Formlar
 
 "Telefonunu Sat" formu ve "Fiyat al" bağlantıları veriyi sunucuya göndermez; bilgileri hazır bir WhatsApp mesajı olarak açar.
+
+## Blog
+
+Yazılar `src/content/blog/<slug>.md` dosyalarında. Kapak fotoğrafları `src/data/blog-photos.json` içinde Pexels numarasıyla tanımlanır ve derleme sırasında indirilir; indirilemeyen kapak için yazı fotoğrafsız yayınlanır.
