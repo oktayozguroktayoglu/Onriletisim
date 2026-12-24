@@ -2,6 +2,7 @@
 title: "Kırılmaz cam çeşitleri: Temperli, nano, seramik, mat ve hayalet cam farkı"
 description: "Kırılmaz cam alırken hangisini seçmeli? Temperli, nano, seramik, mat ve hayalet ekran koruyucuların farkları, 9H'nin gerçek anlamı ve parmak izine etkisi."
 date: 2026-12-22
+updated: 2026-12-24
 services: ["iphone-ekran-degisimi", "samsung-ekran-degisimi", "xiaomi-ekran-degisimi", "huawei-ekran-degisimi", "oppo-ekran-degisimi", "kamera-tamiri"]
 related: ["orijinal-ve-muadil-ekran-farki", "telefon-suya-dustu-ne-yapmali", "ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler"]
 ---
@@ -27,6 +28,10 @@ Yüzeyi pürüzlü olduğu için yansımayı ve parmak izi lekelerini azaltır; 
 ## Hayalet cam
 
 Gizlilik camı da denir. Ekrana tam karşıdan bakınca görüntü normaldir, yandan bakınca kararır; yanındakilerin ekranını görmesini zorlaştırır. Ekranı biraz kararttığı için parlaklığı artırman gerekebilir. Bazı telefonlarda ekran içi parmak izi okuyucusunun tanımasını zorlaştırabilir.
+
+## Hidrojel koruyucu
+
+Cam değil, esnek ve ince bir filmdir. Esnek olduğu için kavisli ekranların kenarlarına da tam oturur; ekran içi parmak izi okuyucularıyla genellikle sorun çıkarmaz. Üreticiler bazı hidrojel filmleri, küçük çizikleri zamanla toparlayan malzeme olarak tanıtıyor. Eksisi şu: düşmelerde temperli cam kadar koruma sağlamaz ve dokunuşu camdan biraz farklıdır. Ekranı kavisli olan ya da parmak izi okuyucusu camla sorun çıkaran telefonlar için iyi bir seçenektir.
 
 ## Kamera lens koruyucu
 

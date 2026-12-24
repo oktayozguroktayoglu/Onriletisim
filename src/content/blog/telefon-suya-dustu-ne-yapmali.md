@@ -2,6 +2,7 @@
 title: "Telefon suya düştü: ilk 10 dakikada ne yapmalı, ne yapmamalı?"
 description: "Telefonun suya, çaya ya da denize düştüyse ilk dakikalarda yapacakların telefonu kurtarabilir. Pirince koymak neden önerilmiyor, ne zaman servise götürmeli?"
 date: 2026-12-22
+updated: 2026-12-24
 services: ["telefon-suya-dustu", "sarj-soketi-tamiri", "hoparlor-mikrofon-tamiri", "anakart-tamiri"]
 related: ["telefon-sarj-olmuyor-neden", "telefonu-tamire-vermeden-once-yapilacaklar", "orijinal-ve-muadil-ekran-farki"]
 ---
@@ -31,6 +32,13 @@ Fark eder. Temiz musluk suyu en az zararlı olanıdır. **Deniz suyu** içerdiğ
 ## "Suya dayanıklı" telefonlar da bozulur mu?
 
 Yeni telefonların çoğu belirli bir derinlikte ve sürede suya dayanıklı olacak şekilde üretiliyor. Ama bu dayanıklılık kalıcı değil: düşmeler, zamanla eskiyen contalar ve daha önce açılmış bir telefon, suyun içeri girmesini kolaylaştırır. Sıcak su, deniz suyu ve basınçlı su (duş, dalga) contaları daha çok zorlar. Kısacası telefonun suya dayanıklı olması, düştükten sonra hiçbir şey yapmana gerek olmadığı anlamına gelmez.
+
+## İlk 24 saat
+
+- **İlk dakikalar:** Telefonu kapat, kılıfı ve SIM tepsisini çıkar, dışını kurula. Şarja takma.
+- **İlk saatler:** Telefonu şarj girişi aşağı bakacak şekilde avucuna hafifçe vurarak içindeki suyu çıkar, sonra kuru ve hava alan bir yerde bırak. Isıtıcı, saç kurutma makinesi ya da güneş kullanma.
+- **Şarj etmeden önce:** Apple, sıvı algılandığında şarj etmeden önce beklemeyi öneriyor ve telefonun tamamen kurumasının 24 saate kadar sürebileceğini belirtiyor. Telefonun "sıvı algılandı" uyarısı veriyorsa kablolu şarj etme.
+- **Ertesi gün:** Telefon açılıyor ama ses, kamera, ekran ya da şarj tuhafsa beklemeye devam etme; içerideki korozyon zamanla ilerler.
 
 ## Ne zaman servise götürmeli?
 

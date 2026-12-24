@@ -2,6 +2,7 @@
 title: "Orijinal ve muadil ekran farkı: Ekran değiştirirken neye bakmalı?"
 description: "Ekran değişiminde \"orijinal\", \"muadil\", \"OLED\" ve \"incell\" gibi terimlerle karşılaşırsın. Farkları, iPhone'daki parça uyarısı ve değişimden önce sorman gerekenler."
 date: 2026-12-22
+updated: 2026-12-24
 services: ["iphone-ekran-degisimi", "samsung-ekran-degisimi", "xiaomi-ekran-degisimi", "huawei-ekran-degisimi", "oppo-ekran-degisimi"]
 related: ["kirilmaz-cam-cesitleri", "telefonu-tamire-vermeden-once-yapilacaklar", "ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler"]
 ---
@@ -34,6 +35,10 @@ iPhone 11 ve sonraki modellerde (iPhone SE 2. ve 3. nesil hariç) **Ayarlar > Ge
 - iOS 18 ve sonrası yüklü iPhone 15 ve sonraki modellerde, başka bir iPhone'da kullanılmış bir ekran için **İkinci El** iletisi görünür.
 
 Apple ayrıca orijinal olmayan ekranlarda dokunmatik hassasiyeti, True Tone, otomatik parlaklık ve renk ayarında sorunlar olabileceğini belirtiyor. **iPhone 18 Pro modellerinde** orijinal olmayan ekran takılırsa kamera ve mikrofon göstergeleri beklendiği gibi çalışmayabilir ve kamera devre dışı kalabilir.
+
+## "Servis paketi" ekran ne demek?
+
+Özellikle Samsung ekranlarında "servis paketi" (service pack) ifadesiyle sık karşılaşırsın. Bu, üreticinin kendi servis ağına gönderdiği, çoğu zaman çerçevesiyle birlikte paketlenmiş orijinal ekran parçası için kullanılan bir addır. Piyasada bu adla satılan her ekranın gerçekten üreticiden gelip gelmediği ise ayrı bir konudur. Değişimden önce ekranın paketini ve üzerindeki parça bilgisini göstermelerini isteyebilirsin.
 
 ## Android telefonlarda
 
