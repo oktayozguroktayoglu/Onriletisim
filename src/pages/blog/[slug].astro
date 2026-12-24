@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import RepairWizard from '../../components/RepairWizard.astro';
+import Visit from '../../components/Visit.astro';
 import { getCollection, render } from 'astro:content';
 import { bySlug, nameOf } from '../../data/services';
 import { site } from '../../data/site';
@@ -64,6 +65,8 @@ const ld = [
   )}
 
   <section style="padding-top:40px"><div class="wrap body"><h2 class="h2">Telefonunun fiyatını sor</h2><RepairWizard /></div></section>
+
+  <section style="padding-top:40px"><div class="wrap"><Visit /></div></section>
 
   {others.length > 0 && (
     <section style="padding-top:0"><div class="wrap body"><h2 class="h2">Diğer yazılar</h2>

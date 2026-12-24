@@ -94,7 +94,7 @@ const others = bm ? ['iphone', 'samsung', 'xiaomi', 'huawei', 'oppo'].filter((b)
     </div></section>
   )}
 
-  {hasGuides && <section id="rehberler" style="padding-top:0"><div class="wrap"><Guides service={s.slug} title="Bu konuda rehberler" /></div></section>}
+  {hasGuides && <section id="rehberler" style="padding-top:0"><div class="wrap"><Guides service={s.slug} title="Bu konuda rehberler" limit={6} /></div></section>}
 
   <section id="ilgili" style="padding-top:0"><div class="wrap">
     <div class="head"><h2>İlgili hizmetler</h2><a href="/hizmetler">Tüm hizmetler →</a></div>
