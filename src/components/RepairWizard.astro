@@ -33,7 +33,7 @@ const faults = ['Ekran / ön cam', 'Batarya', 'Şarj soketi', 'Su hasarı / aç�
     <legend>Sorun ne? <small>(birden fazla seçebilirsin)</small></legend>
     <div class="chips">{faults.map((f) => <button type="button" class="chip" data-fault={f} aria-pressed="false">{f}</button>)}</div>
     <label class="fld"><span>Kısaca anlat <small>(isteğe bağlı)</small></span><input id="wnote" autocomplete="off" placeholder="ör. Düştü, ekranın sol üstü çatlak"></label>
-    <div class="wnav"><button type="button" class="btn o" data-back>← Geri</button><a class="btn g" id="wsend" href={`https://wa.me/${site.whatsapp}`} data-src="sihirbaz">WhatsApp'ta Fiyat Al</a></div>
+    <div class="wnav"><button type="button" class="btn o" data-back>← Geri</button><a class="btn g" id="wsend" href={`https://wa.me/${site.whatsapp}`} data-src="sihirbaz">Seçimimi WhatsApp'ta gönder</a></div>
     <p class="wsum" id="wsum" aria-live="polite"></p>
   </fieldset>
 </div>

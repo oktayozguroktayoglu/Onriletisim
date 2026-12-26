@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Visit from '../components/Visit.astro';
-import { site, wa, address, mapsUrl } from '../data/site';
+import { site, wa, address } from '../data/site';
 import ServiceLinks from '../components/ServiceLinks.astro';
 import Crumbs from '../components/Crumbs.astro';
 import MoreFromShop from '../components/MoreFromShop.astro';
@@ -28,10 +28,9 @@ const ways: { t: string; items: [string, string][] }[] = [
     <p class="lead">En hızlı yol WhatsApp: modelini ve sorununu yaz, fotoğraf ekle.</p>
     <div class="cta" style="margin-top:28px"><a class="btn g" href={wa('Merhaba, ')}>WhatsApp'tan yaz</a><a class="btn o" href={`tel:${site.phoneE164}`}>{site.phone}</a></div>
   </div>
-  <section><div class="wrap"><Visit heading="Mağazamız" photo /></div></section>
+  <section><div class="wrap"><Visit heading="Mağazamız" photo phoneLink={false} /></div></section>
   <section style="padding-top:0"><div class="wrap">
     <div class="map"><iframe src={`https://www.google.com/maps?q=${encodeURIComponent('ONR İletişim, ' + address)}&output=embed`} title="ONR İletişim haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-    <p class="mapnote"><a href={mapsUrl}>Google Haritalar'da aç →</a></p>
   </div></section>
   <section id="ulasim" style="padding-top:0"><div class="wrap">
     <h2>Mağazaya nasıl gelinir?</h2>
@@ -39,7 +38,7 @@ const ways: { t: string; items: [string, string][] }[] = [
     <div class="ways">{ways.map((w) => (
       <div class="way"><h3>{w.t}</h3><dl>{w.items.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl></div>
     ))}</div>
-    <p class="mapnote">Hatlar ve sefer saatleri değişebilir; güncel yol tarifi için <a href={mapsUrl}>Google Haritalar'ı</a> kullan.</p>
+    <p class="mapnote">Hatlar ve sefer saatleri değişebilir; güncel yol tarifi için yukarıdaki "Yol tarifi al" düğmesini kullan.</p>
   </div></section>
   <section style="padding-top:0"><div class="wrap"><MoreFromShop title="Ne için geliyorsun?" /><div style="margin-top:22px"><ServiceLinks title="Tamir hizmetlerimiz:" cols={3} /></div></div></section>
 </Base>

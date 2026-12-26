@@ -80,7 +80,6 @@ const others = bm ? ['iphone', 'samsung', 'xiaomi', 'huawei', 'oppo'].filter((b)
     <h2>Fiyatı ne belirler?</h2>
     <ul class="dot">{s.price.map((x) => <li>{x}</li>)}</ul>
     <p class="note">Fiyatlar modele ve parçaya göre değiştiği için sitede yazmıyor. Modelini WhatsApp'tan yaz, sana özel fiyatı yazalım. Tamir sürecinin adımlarını <a href="/teknik-servis#nasil">Teknik Servis</a> sayfasında anlattık.</p>
-    <div class="cta" style="margin-top:20px"><a class="btn g" href={wa(s.wa)} data-src={`hizmet-alt:${s.slug}`}>WhatsApp'ta Fiyat Al</a></div>
   </div></section>
 
   <section id="sss" style="padding-top:0"><div class="wrap narrow">
@@ -102,7 +101,7 @@ const others = bm ? ['iphone', 'samsung', 'xiaomi', 'huawei', 'oppo'].filter((b)
     {others.length > 0 && <div class="brands"><span>Telefonun başka marka mı?</span>{others.map((r) => { const n = nameOf(r), b = n.split(' ')[0]; return <a href={`/hizmetler/${r.slug}`}>{b}<span class="t">{n.slice(b.length)}</span></a>; })}</div>}
   </div></section>
 
-  <section style="padding-top:0"><div class="wrap"><Visit /></div></section>
+  <section style="padding-top:0"><div class="wrap"><Visit phoneLink={false} /></div></section>
 </Base>
 
 <style>
