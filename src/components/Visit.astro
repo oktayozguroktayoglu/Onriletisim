@@ -2,11 +2,12 @@
 import { site, address, mapsUrl } from '../data/site';
 import OpenBadge from './OpenBadge.astro';
 import { cleanPath } from '../lib/url';
-interface Props { heading?: string }
-const { heading = 'Koşuyolu Caddesi\'ndeyiz.' } = Astro.props;
+import ShopPhoto from './ShopPhoto.astro';
+interface Props { heading?: string; photo?: boolean }
+const { heading = 'Koşuyolu Caddesi\'ndeyiz.', photo = false } = Astro.props;
 const here = cleanPath(Astro.url.pathname);
 ---
-<div class="visit">
+<div class:list={['visit', { 'has-photo': photo }]}>
   <div>
     <h2>{heading}</h2>
     <dl>
@@ -18,20 +19,26 @@ const here = cleanPath(Astro.url.pathname);
     <div class="cta"><a class="btn g" href={mapsUrl}>Yol tarifi al</a><a class="btn o" href={`tel:${site.phoneE164}`}>Hemen ara</a></div>
     {site.googleReviews && <p class="small rv">Memnun kaldıysan <a href={site.googleReviews}>Google'da yorum yazabilirsin</a>.</p>}
   </div>
+  <div class="side">
+  {photo && <ShopPhoto sizes="(max-width: 560px) 92vw, (max-width: 860px) 45vw, 260px" />}
   <div class="areas">
     <p class="eyebrow">Yakınımızdaki semtler</p>
     <ul>{site.areas.map((a) => <li>{a}</li>)}</ul>
     {here !== '/iletisim' && <p class="small"><a href="/iletisim">Tüm iletişim bilgileri</a> · <a href="/hakkimizda">Bizi tanı</a></p>}
     <p class="small">Bu semtlerdensen mağazamız çok yakın; telefonunu getirmeden önce WhatsApp'tan yazabilirsin.</p>
   </div>
+  </div>
 </div>
 <style>
 .visit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:stretch}
 dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:24px 0 28px;font-size:17px}
 dt{color:var(--soft);font-size:14px;padding-top:2px}dd{margin:0;color:var(--ink)}
+.side{display:flex;flex-direction:column;gap:20px}.side .areas{flex:1}
+.has-photo .side{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:start}.has-photo .areas{padding:24px;align-self:stretch}
 .areas{border-radius:24px;padding:32px;background:radial-gradient(circle at 80% 20%,rgba(212,175,55,.18),transparent 60%),var(--panel);border:1px solid var(--line)}
 ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
 li{padding:10px 16px;border-radius:999px;border:1px solid #4A4552;font-family:Sora,sans-serif;font-weight:600}
 .small{color:var(--soft);margin:22px 0 0}
 @media(max-width:860px){.visit{grid-template-columns:1fr}}
+@media(max-width:560px){.has-photo .side{grid-template-columns:1fr}}
 </style>

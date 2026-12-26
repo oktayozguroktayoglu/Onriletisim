@@ -1,0 +1,17 @@
+---
+// Mağazanın gerçek ön cephe fotoğrafı (Google İşletme Profili'ndeki fotoğraf, 26 Ara 2026'da alındı).
+// Dosyalar public/magaza/ altında: 560 ve 858 px genişlikte AVIF + WebP, yapısal veri için JPEG.
+import { site } from '../data/site';
+interface Props { class?: string; eager?: boolean; sizes?: string }
+const { class: cls, eager = false, sizes = '(max-width: 860px) 92vw, 480px' } = Astro.props;
+const base = '/magaza/onr-iletisim-dukkan';
+---
+<picture class:list={['shop-photo', cls]}>
+  <source type="image/avif" srcset={`${base}-560.avif 560w, ${base}-858.avif 858w`} sizes={sizes}>
+  <source type="image/webp" srcset={`${base}-560.webp 560w, ${base}-858.webp 858w`} sizes={sizes}>
+  <img src={`${base}.jpg`} width="858" height="1120" alt={`${site.name} mağazasının ${site.street} üzerindeki girişi: mavi tabelada iPhone, Samsung, Oppo ve Xiaomi logoları, açık cam kapı ve vitrinde Teknik Servis yazısı`} loading={eager ? 'eager' : 'lazy'} decoding="async">
+</picture>
+<style>
+.shop-photo{display:block;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.shop-photo img{display:block;width:100%;height:auto}
+</style>

@@ -27,3 +27,5 @@
   Cache-Control: public, max-age=604800
 /logo-*
   Cache-Control: public, max-age=604800
+/magaza/*
+  Cache-Control: public, max-age=604800

@@ -39,7 +39,7 @@ const schema = {
   slogan: site.slogan,
   telephone: site.phoneE164,
   url: Astro.site?.toString(),
-  image: new URL('/og.jpg', Astro.site).toString(),
+  image: [new URL('/magaza/onr-iletisim-dukkan.jpg', Astro.site).toString(), new URL('/og.jpg', Astro.site).toString()],
   logo: new URL('/logo.png', Astro.site).toString(),
   address: { '@type': 'PostalAddress', streetAddress, postalCode: site.postalCode, addressLocality: site.district, addressRegion: site.city, addressCountry: 'TR' },
   openingHoursSpecification: site.openingHours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
