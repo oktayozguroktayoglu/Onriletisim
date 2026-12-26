@@ -1,8 +1,8 @@
 ---
 // Sık sorulan sorular. Cevaplar yalnızca site.ts'teki bilgilerden; bilinmeyen konu (ör. garanti) boşsa gösterilmez.
 import { site, wa } from '../data/site';
-interface Props { schema?: boolean }
-const { schema = false } = Astro.props;
+interface Props { schema?: boolean; cols?: 2 }
+const { schema = false, cols } = Astro.props;
 
 const qa: { q: string; a: string; link?: { href: string; t: string } }[] = [
   { q: 'Fiyatlar neden sitede yazmıyor?', a: 'Fiyat; telefonun modeline, arızaya ve takılacak parçaya göre değişiyor. Modelini ve sorununu WhatsApp\'tan yaz, sana özel fiyatı yazalım.', link: { href: '/teknik-servis#fiyat-sor', t: 'Arızanı seç, fiyatı sor' } },
@@ -17,7 +17,7 @@ const qa: { q: string; a: string; link?: { href: string; t: string } }[] = [
 
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) };
 ---
-<div class="faq">
+<div class:list={['faq', { two: cols === 2 }]}>
   {qa.map((x) => (
     <details>
       <summary>{x.q}</summary>
@@ -38,5 +38,8 @@ summary::after{content:'+';flex:none;width:30px;height:30px;border-radius:50%;bo
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 20px;color:var(--soft);max-width:720px}
 .faqmore{margin:22px 0 0;color:var(--soft)}
+.faq.two{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;align-items:start}
+.faq.two .faqmore{grid-column:1/-1}
+@media(max-width:860px){.faq.two{grid-template-columns:1fr}}
 @media(max-width:860px){summary{font-size:16px}}
 </style>

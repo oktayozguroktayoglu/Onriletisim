@@ -1,12 +1,12 @@
 ---
 // Hizmet sayfalarına giden bağlantı listesi (chip). slugs verilmezse hepsi.
 import { services, bySlug, nameOf } from '../data/services';
-// cols={2}: hizmetler iki kolonlu liste olarak ("Tamir hizmetlerimiz" bölümleri)
-interface Props { slugs?: string[]; title?: string; all?: boolean; cols?: 2 }
+// cols={2}: hizmetler iki kolonlu liste olarak (en fazla 820 px); cols={3}: satırda üç kart, sayfa genişliğinde
+interface Props { slugs?: string[]; title?: string; all?: boolean; cols?: 2 | 3 }
 const { slugs, title, all = true, cols } = Astro.props;
 const list = slugs ? slugs.map((s) => bySlug[s]).filter(Boolean) : services;
 ---
-<div class:list={['svl', { two: cols === 2 }]}>
+<div class:list={['svl', { two: cols === 2 || cols === 3, three: cols === 3 }]}>
   {title && <p class="t">{title}</p>}
   <div class="row">
     {list.map((x) => <a href={`/hizmetler/${x.slug}`}>{nameOf(x)}</a>)}
@@ -24,5 +24,8 @@ const list = slugs ? slugs.map((s) => bySlug[s]).filter(Boolean) : services;
 .two .row a::after{content:"→";color:var(--gold2);flex:none}
 .two .row a.all{grid-column:1/-1;justify-content:flex-start;min-height:auto;padding:8px 2px;background:none}
 .two .row a.all::after{content:none}
+.three .row{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+@media (max-width:860px){.three .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.three .row{grid-template-columns:1fr}}
 @media (max-width:420px){.two .row a{font-size:14px;padding:10px 12px}}
 </style>
