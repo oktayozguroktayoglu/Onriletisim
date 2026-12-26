@@ -3,7 +3,7 @@ title: "iPhone 14 batarya değişimi: Belirtiler ve modele göre farklar"
 description: "iPhone 14, 14 Plus, 14 Pro ve 14 Pro Max'te batarya ne zaman değişmeli? Batarya sağlığı, değişimi gösteren belirtiler ve iPhone 14'ün farklı iç tasarımı."
 date: 2026-12-24
 services: ["iphone-batarya-degisimi", "arka-cam-degisimi"]
-related: ["iphone-batarya-sagligi-kac-olunca-degismeli", "iphone-12-batarya-degisimi", "telefon-cok-isiniyor"]
+related: ["iphone-13-batarya-degisimi", "iphone-12-batarya-degisimi", "iphone-batarya-sagligi-kac-olunca-degismeli"]
 ---
 
 iPhone 14 serisi 2022'de çıktı. Görece yeni bir telefon olsa da yoğun kullanılan bir iPhone 14'te bataryanın yıpranmaya başlaması şaşırtıcı değil. Bu yazıda değişim zamanını nasıl anlayacağını ve iPhone 14 serisinde modele göre neyin farklı olduğunu anlatıyoruz.

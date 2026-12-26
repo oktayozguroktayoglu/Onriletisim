@@ -3,7 +3,7 @@ title: "iPhone 13 ekran değişimi: OLED ekran ve bilmen gerekenler"
 description: "iPhone 13'ün ekranı kırıldı mı, yeşil çizgi mi var? iPhone 13 serisinin OLED ekranı, farklı ekran türleri, değişim sonrası parça uyarısı ve değişimden önce kontrol listesi."
 date: 2026-12-24
 services: ["iphone-ekran-degisimi", "iphone-batarya-degisimi"]
-related: ["orijinal-ve-muadil-ekran-farki", "ekranda-yesil-cizgi-kararma-dokunmatik-sorunu", "iphone-13-batarya-degisimi"]
+related: ["iphone-11-ekran-degisimi", "iphone-13-batarya-degisimi", "orijinal-ve-muadil-ekran-farki"]
 ---
 
 iPhone 13 serisinin dört modeli de, yani **iPhone 13 mini, 13, 13 Pro ve 13 Pro Max**, **OLED** ekran kullanır. OLED ekranlar canlı renkleri ve derin siyahlarıyla bilinir; düşmeye ve baskıya karşı ise hassastır. Bu yazıda iPhone 13'te ekran değişiminden önce bilmen gerekenleri anlatıyoruz.

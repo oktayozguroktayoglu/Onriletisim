@@ -42,7 +42,9 @@ Bataryanın en tehlikeli durumu şişmesidir. Ekranın bir kenarı kalkmışsa, 
 
 - **Aşırı sıcaktan koru.** Güneşte, arabanın torpidosunda ya da yastığın altında şarj etmek bataryayı en çok yıpratan şeylerden biridir.
 - **Optimize Edilmiş Şarj'ı açık tut.** iPhone, alışkanlıklarını öğrenip gece boyunca %80'de bekleyerek bataryayı korur. Yeni modellerde şarj sınırını %80 gibi bir değere sabitleme seçeneği de var.
-- **Kaliteli kablo ve adaptör kullan.** Ucuz, sertifikasız adaptörler hem bataryaya hem de şarj girişine zarar verebilir.
+- **Kaliteli kablo ve adaptör kullan.** Ucuz, sertifikasız adaptörler hem bataryaya hem de şarj girişine zarar verebilir. Hangi adaptörün uyduğunu [hangi şarj adaptörü hangi telefona uyar?](/blog/hangi-sarj-adaptoru-hangi-telefona-uyar) yazısında anlattık.
+
+Daha fazla ipucu için [hızlı şarj pili yıpratır mı?](/blog/hizli-sarj-pili-yipratir-mi) ve [telefona zarar veren alışkanlıklar](/blog/telefona-zarar-veren-aliskanliklar) yazılarına bakabilirsin.
 
 ## Değişim yaptırırken
 

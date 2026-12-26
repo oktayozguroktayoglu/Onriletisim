@@ -6,7 +6,7 @@ services: ["sarj-soketi-tamiri", "iphone-batarya-degisimi", "samsung-batarya-deg
 related: ["telefon-sarj-olmuyor-neden", "powerbank-secerken-neye-bakmali", "telefon-cok-isiniyor"]
 ---
 
-Artık çoğu telefon kutusundan adaptörsüz çıkıyor. Doğru adaptörü seçmek hem telefonun hızlı şarj olmasını sağlar hem de bataryayı ve şarj girişini korur. Telefon, adaptörden yalnızca desteklediği kadar güç çeker; bu yüzden asıl soru, adaptörün telefonun hızlı şarj yöntemini destekleyip desteklemediğidir.
+Artık çoğu telefon kutusundan adaptörsüz çıkıyor. Doğru adaptörü seçmek hem telefonun [hızlı şarj](/blog/hizli-sarj-pili-yipratir-mi) olmasını sağlar hem de bataryayı ve şarj girişini korur. Telefon, adaptörden yalnızca desteklediği kadar güç çeker; bu yüzden asıl soru, adaptörün telefonun hızlı şarj yöntemini destekleyip desteklemediğidir.
 
 ## iPhone
 

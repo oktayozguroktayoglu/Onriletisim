@@ -2,8 +2,8 @@
 title: "Telefon bataryası şişti: Belirtiler ve yapılması gerekenler"
 description: "Ekranın kenarı kalktı, arka kapak bombeleşti mi? Şişmiş telefon bataryasının belirtileri, neden tehlikeli olduğu ve şişen bataryayla ne yapmalı, ne yapmamalı."
 date: 2026-12-24
-services: ["iphone-batarya-degisimi", "samsung-batarya-degisimi", "xiaomi-batarya-degisimi"]
-related: ["telefon-cok-isiniyor", "telefon-kendi-kendine-kapaniyor", "iphone-batarya-sagligi-kac-olunca-degismeli"]
+services: ["iphone-batarya-degisimi", "samsung-batarya-degisimi", "xiaomi-batarya-degisimi", "huawei-batarya-degisimi", "oppo-batarya-degisimi"]
+related: ["telefon-cok-isiniyor", "hizli-sarj-pili-yipratir-mi", "telefona-zarar-veren-aliskanliklar"]
 ---
 
 Telefon bataryaları zamanla yıpranır. Bazen bu yıpranma kapasite kaybının ötesine geçer ve batarya şişer. Şişmiş batarya ihmal edilmemesi gereken bir durumdur; çünkü delinir ya da zorlanırsa ısınıp alev alabilir.
@@ -34,7 +34,7 @@ Isınma ve kapanmanın başka nedenleri de olabilir; [telefon çok ısınıyor](
 
 ## Neden olur?
 
-Bataryanın şişmesinin en yaygın nedenleri yaş ve yıpranma, sürekli yüksek sıcaklık (güneşte ya da araç içinde bırakmak, yastık altında şarj), sertifikasız şarj aletleri ve darbedir. Bataryayı uzun ömürlü kullanmanın ipuçlarını [iPhone batarya sağlığı](/blog/iphone-batarya-sagligi-kac-olunca-degismeli) yazısında topladık; çoğu Android telefonlar için de geçerli.
+Bataryanın şişmesinin en yaygın nedenleri yaş ve yıpranma, sürekli yüksek sıcaklık (güneşte ya da araç içinde bırakmak, yastık altında şarj), sertifikasız şarj aletleri ve darbedir. Bataryayı uzun ömürlü kullanmanın ipuçlarını [iPhone batarya sağlığı](/blog/iphone-batarya-sagligi-kac-olunca-degismeli) yazısında topladık; çoğu Android telefonlar için de geçerli. Bataryayı yoran günlük alışkanlıkları da [telefona zarar veren alışkanlıklar](/blog/telefona-zarar-veren-aliskanliklar) yazısında sıraladık.
 
 ## Değişim
 

@@ -2,7 +2,7 @@
 title: "Telefona en çok zarar veren 5 alışkanlık: Tamircinin gözünden"
 description: "Tamire gelen telefonların çoğu aynı alışkanlıkların sonucu: yastık altında şarj, ucuz kablo, arka cep, korumasız kullanım ve banyodaki buhar. Neden zarar verdiklerini ve yerine ne yapmalı."
 date: 2026-12-24
-services: ["iphone-batarya-degisimi", "sarj-soketi-tamiri", "iphone-ekran-degisimi"]
+services: ["iphone-batarya-degisimi", "sarj-soketi-tamiri", "iphone-ekran-degisimi", "telefon-suya-dustu"]
 related: ["telefon-cok-isiniyor", "batarya-sismesi-belirtileri", "hangi-sarj-adaptoru-hangi-telefona-uyar"]
 ---
 

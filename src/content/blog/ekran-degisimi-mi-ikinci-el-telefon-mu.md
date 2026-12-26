@@ -2,7 +2,7 @@
 title: "Ekran değişimi mi, ikinci el telefon mu? Karşılaştırma"
 description: "Ekranı kırılan telefonu tamir ettirmek mi, aynı parayla ikinci el bir telefon almak mı daha mantıklı? İki yolun riskleri, avantajları ve karar verirken kontrol listesi."
 date: 2026-12-24
-services: ["iphone-ekran-degisimi", "samsung-ekran-degisimi", "xiaomi-ekran-degisimi"]
+services: ["iphone-ekran-degisimi", "samsung-ekran-degisimi", "xiaomi-ekran-degisimi", "huawei-ekran-degisimi", "oppo-ekran-degisimi"]
 related: ["telefon-ekrani-kirildi-tamir-mi-yeni-mi", "ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler", "orijinal-ve-muadil-ekran-farki"]
 ---
 

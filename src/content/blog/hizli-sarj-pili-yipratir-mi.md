@@ -2,8 +2,8 @@
 title: "Hızlı şarj pili yıpratır mı? Batarya ömrünü asıl ne etkiler"
 description: "Hızlı şarj telefonun bataryasına zarar verir mi? Telefonların hızlı şarjı nasıl yönettiği, bataryayı asıl neyin yıprattığı ve pil ömrünü uzatmak için ayarlar."
 date: 2026-12-24
-services: ["iphone-batarya-degisimi", "samsung-batarya-degisimi", "xiaomi-batarya-degisimi"]
-related: ["iphone-batarya-sagligi-kac-olunca-degismeli", "hangi-sarj-adaptoru-hangi-telefona-uyar", "telefona-zarar-veren-aliskanliklar"]
+services: ["iphone-batarya-degisimi", "samsung-batarya-degisimi", "xiaomi-batarya-degisimi", "huawei-batarya-degisimi", "oppo-batarya-degisimi"]
+related: ["hangi-sarj-adaptoru-hangi-telefona-uyar", "powerbank-secerken-neye-bakmali", "telefona-zarar-veren-aliskanliklar"]
 ---
 
 "Hızlı şarj pili bitirir" cümlesini sık duyarız. Gerçek biraz daha farklı: bataryayı en çok yıpratan şey hızın kendisi değil, **ısı** ve bataryanın uzun süre çok dolu ya da çok boş kalmasıdır. Hızlı şarj bu yüzden doğru kullanıldığında günlük kullanım için güvenlidir.

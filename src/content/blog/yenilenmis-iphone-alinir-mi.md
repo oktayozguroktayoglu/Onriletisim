@@ -3,7 +3,7 @@ title: "Yenilenmiş iPhone alınır mı? İkinci elden farkı ve kontrol listesi
 description: "Yenilenmiş iPhone ile ikinci el iPhone arasındaki fark ne? Yenilenmiş telefon alırken batarya, parça geçmişi, IMEI ve garanti belgesinde nelere bakmalısın?"
 date: 2026-12-24
 services: ["iphone-batarya-degisimi", "iphone-ekran-degisimi"]
-related: ["ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler", "imei-kayitli-mi-nasil-anlasilir", "iphone-batarya-sagligi-kac-olunca-degismeli"]
+related: ["yenilenmis-iphone-13-mu-sifir-android-mi", "hangi-ikinci-el-iphone-alinmali", "ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler"]
 ---
 
 Sıfır iPhone fiyatları yükseldikçe "yenilenmiş" iPhone'lar daha çok ilgi görüyor. Yenilenmiş bir telefon iyi bir seçim olabilir; ama "yenilenmiş" etiketi her zaman aynı şeyi anlatmaz. Satın almadan önce neye baktığını bilmek önemli.
@@ -29,7 +29,7 @@ Yani yenilenmiş telefonun en önemli farkı, birinin onu kontrol etmiş olması
 
 ## Hangi model?
 
-Yenilenmiş telefonda da ömür önemlidir. Telefonun hâlâ güncelleme alıp almadığına ve kaç yıl daha alacağına bak. Çok eski bir modeli ucuz diye almak, birkaç yıl içinde yeniden telefon aramana yol açabilir.
+Yenilenmiş telefonda da ömür önemlidir. Telefonun hâlâ güncelleme alıp almadığına ve kaç yıl daha alacağına bak. Çok eski bir modeli ucuz diye almak, birkaç yıl içinde yeniden telefon aramana yol açabilir. Yenilenmiş bir iPhone 13 ile sıfır bir Android telefonu [yenilenmiş iPhone 13 mü, sıfır Android mi?](/blog/yenilenmis-iphone-13-mu-sifir-android-mi) yazısında karşılaştırdık.
 
 ## Sonradan sorun çıkarsa
 

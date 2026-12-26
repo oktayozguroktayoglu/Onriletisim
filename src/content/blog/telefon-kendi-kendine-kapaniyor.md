@@ -2,7 +2,7 @@
 title: "Telefon kendi kendine kapanıyor: Nedenleri ve çözümleri"
 description: "Telefonun birden kapanıyor ya da kendi kendine yeniden başlıyorsa sebep batarya, yazılım, ısınma ya da sıkışan bir tuş olabilir. Evde deneyebileceğin kontroller ve ne zaman servise gitmeli."
 date: 2026-12-24
-services: ["iphone-batarya-degisimi", "samsung-batarya-degisimi", "anakart-tamiri"]
+services: ["iphone-batarya-degisimi", "samsung-batarya-degisimi", "anakart-tamiri", "xiaomi-batarya-degisimi", "huawei-batarya-degisimi", "oppo-batarya-degisimi"]
 related: ["iphone-batarya-sagligi-kac-olunca-degismeli", "telefon-cok-isiniyor", "batarya-sismesi-belirtileri"]
 ---
 

@@ -3,7 +3,7 @@ title: "iPhone 11 ekran değişimi: Ekran türü, uyarılar ve öncesi"
 description: "iPhone 11'in ekranı kırıldı ya da görüntü bozuldu mu? iPhone 11'in LCD ekranı, \"Önemli Ekran Mesajı\", True Tone ve Face ID konusunda değişimden önce bilmen gerekenler."
 date: 2026-12-24
 services: ["iphone-ekran-degisimi", "iphone-batarya-degisimi"]
-related: ["orijinal-ve-muadil-ekran-farki", "telefon-ekrani-kirildi-tamir-mi-yeni-mi", "ekranda-yesil-cizgi-kararma-dokunmatik-sorunu"]
+related: ["iphone-13-ekran-degisimi", "iphone-11-batarya-degisimi", "orijinal-ve-muadil-ekran-farki"]
 ---
 
 iPhone 11 yere düştüğünde en çok zarar gören parça ekrandır. Ekran değişimi, telefonu yenilemeden kullanmaya devam etmenin en yaygın yoludur. Değişimden önce iPhone 11'in ekranının nasıl bir ekran olduğunu ve değişimden sonra neyle karşılaşabileceğini bilmek doğru kararı vermeni kolaylaştırır.

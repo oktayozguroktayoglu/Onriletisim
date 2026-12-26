@@ -44,8 +44,8 @@ Yıpranmış batarya iPhone 11'i yavaşlatmış gibi gösterebilir; batarya yeni
 
 ## İkinci el iPhone 13 alacaksan
 
-İkinci el ya da yenilenmiş bir iPhone 13 alırken batarya sağlığına, parça geçmişine ve IMEI kaydına mutlaka bak. Kontrol listesini [ikinci el telefon alırken dikkat edilmesi gereken 9 şey](/blog/ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler) ve [yenilenmiş iPhone alınır mı?](/blog/yenilenmis-iphone-alinir-mi) yazılarında topladık. Hangi modelin sana uyacağını [hangi ikinci el iPhone alınmalı](/blog/hangi-ikinci-el-iphone-alinmali) yazısında anlattık.
+İkinci el ya da [yenilenmiş bir iPhone 13](/blog/yenilenmis-iphone-13-mu-sifir-android-mi) alırken batarya sağlığına, parça geçmişine ve IMEI kaydına mutlaka bak. Kontrol listesini [ikinci el telefon alırken dikkat edilmesi gereken 9 şey](/blog/ikinci-el-telefon-alirken-dikkat-edilmesi-gerekenler) ve [yenilenmiş iPhone alınır mı?](/blog/yenilenmis-iphone-alinir-mi) yazılarında topladık. Hangi modelin sana uyacağını [hangi ikinci el iPhone alınmalı](/blog/hangi-ikinci-el-iphone-alinmali) yazısında anlattık.
 
 ## Karar için kısa yol
 
-Önce iPhone 11'in batarya değişimi için fiyat sor, sonra satmak istersen telefonunun ikinci el değerine ve almayı düşündüğün iPhone 13'ün fiyatına bak. Aradaki fark sana neyi kazandırıyor, ona göre karar ver. Batarya için [iPhone batarya değişimi](/hizmetler/iphone-batarya-degisimi), telefonunu değerlendirmek için [telefonunu sat](/telefonunu-sat) sayfamıza bakabilirsin.
+Önce iPhone 11'in batarya değişimi için fiyat sor, sonra satmak istersen telefonunun ikinci el değerine ve almayı düşündüğün iPhone 13'ün fiyatına bak. Aradaki fark sana neyi kazandırıyor, ona göre karar ver. Batarya için [iPhone batarya değişimi](/hizmetler/iphone-batarya-degisimi), telefonunu değerlendirmek için [telefonunu sat](/telefonunu-sat) sayfamıza bakabilirsin. Ekranı kırık bir iPhone 11 için [iPhone 11 ekran değişimi](/blog/iphone-11-ekran-degisimi) yazısına göz at.

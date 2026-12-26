@@ -2,11 +2,11 @@
 title: "Telefon çok ısınıyor: Neden olur, ne zaman tehlikelidir?"
 description: "Telefonun şarjda, oyunda ya da hiçbir şey yapmazken ısınıyorsa sebep ne olabilir? Normal ısınma ile tehlikeli ısınmayı ayırt etmenin yolları ve evde yapabileceklerin."
 date: 2026-12-24
-services: ["sarj-soketi-tamiri", "iphone-batarya-degisimi", "samsung-batarya-degisimi"]
-related: ["batarya-sismesi-belirtileri", "telefon-kendi-kendine-kapaniyor", "telefon-sarj-olmuyor-neden"]
+services: ["sarj-soketi-tamiri", "iphone-batarya-degisimi", "samsung-batarya-degisimi", "xiaomi-batarya-degisimi", "huawei-batarya-degisimi", "oppo-batarya-degisimi"]
+related: ["batarya-sismesi-belirtileri", "telefon-kendi-kendine-kapaniyor", "hizli-sarj-pili-yipratir-mi"]
 ---
 
-Telefonların ısınması belli ölçüde normaldir. Hızlı şarj, uzun video çekimi, oyun ya da navigasyon telefonu ılık hatta sıcak yapabilir. Önemli olan, ısınmanın bir nedeni olup olmadığı ve geçip geçmediğidir.
+Telefonların ısınması belli ölçüde normaldir. [Hızlı şarj](/blog/hizli-sarj-pili-yipratir-mi), uzun video çekimi, oyun ya da navigasyon telefonu ılık hatta sıcak yapabilir. Önemli olan, ısınmanın bir nedeni olup olmadığı ve geçip geçmediğidir.
 
 ## Normal ısınma
 
@@ -20,11 +20,11 @@ Telefonların ısınması belli ölçüde normaldir. Hızlı şarj, uzun video �
 ## Isınmayı azaltmak için
 
 - Şarj olurken oyun oynama, video izleme.
-- Kalın bir kılıf varsa şarj sırasında çıkar.
+- Kalın bir [kılıf](/blog/telefon-kilifi-turleri) varsa şarj sırasında çıkar.
 - Telefonu yastık altında ya da battaniye üstünde şarj etme.
 - Arka planda konum ya da çok veri kullanan uygulamalara bak: iPhone'da **Ayarlar > Pil**, Android'de pil ayarlarında en çok enerji harcayan uygulamalar listelenir.
 - Çekimin zayıf olduğu yerlerde telefon sinyal aramak için daha çok çalışır ve ısınır; bu geçicidir.
-- Sertifikasız, ucuz adaptör ve kablolardan kaçın.
+- Sertifikasız, ucuz adaptör ve kablolardan kaçın ([hangi şarj adaptörü hangi telefona uyar?](/blog/hangi-sarj-adaptoru-hangi-telefona-uyar)).
 
 ## Isınma ne zaman sorun işaretidir?
 

@@ -34,7 +34,7 @@ Yeni iPhone'larda ekran, batarya ya da kamera değiştiğinde Ayarlar'da parça 
 
 - Çok satan bir model seç.
 - Telefonun hâlâ güncelleme aldığından emin ol; eski modellerin parçası zamanla azalır.
-- Kılıf ve kırılmaz cam kullan; en iyi tamir, hiç gerekmeyen tamirdir.
+- [Kılıf](/blog/telefon-kilifi-turleri) ve [kırılmaz cam](/blog/kirilmaz-cam-cesitleri) kullan; en iyi tamir, hiç gerekmeyen tamirdir.
 - Bağımsız kuruluşlar (örneğin iFixit) birçok model için "tamir edilebilirlik" puanı yayınlıyor; telefon alırken bakmaya değer.
 
 ## Telefonun bir yerinde sorun varsa

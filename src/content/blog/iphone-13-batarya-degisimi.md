@@ -3,7 +3,7 @@ title: "iPhone 13 batarya değişimi: Belirtiler ve bilmen gerekenler"
 description: "iPhone 13'te şarj çabuk mu bitiyor? Batarya sağlığına nereden bakılır, hangi belirtiler değişimi gösterir, 13 mini, Pro ve Pro Max farkı ve değişim öncesi kontrol listesi."
 date: 2026-12-24
 services: ["iphone-batarya-degisimi", "iphone-ekran-degisimi"]
-related: ["iphone-batarya-sagligi-kac-olunca-degismeli", "iphone-13-ekran-degisimi", "telefon-cok-isiniyor"]
+related: ["iphone-13-ekran-degisimi", "iphone-12-batarya-degisimi", "iphone-14-batarya-degisimi"]
 ---
 
 iPhone 13 serisi 2021'de çıktı. Birkaç yıllık, her gün yoğun kullanılan bir iPhone 13'te bataryanın yıpranması normaldir. Ekran, kamera ve işlemci hâlâ iyi durumdaysa batarya değişimi telefonu birkaç yıl daha rahat kullanmanın en kolay yoludur.
@@ -28,7 +28,7 @@ Isınma tek başına batarya arızası demek değil; başka nedenleri de olabili
 
 ## Ekran kalkmışsa bekleme
 
-Ekranın bir kenarı yükseldiyse ya da ekran ile kasa arasında boşluk oluştuysa batarya şişmiş olabilir. Bu durumda telefonu şarj etme, üstüne bastırma ve en kısa sürede baktır. Şişen batarya ekranı da itebildiği için bazen [ekran değişimi](/hizmetler/iphone-ekran-degisimi) de gerekebilir. Ayrıntılar [batarya şişmesi](/blog/batarya-sismesi-belirtileri) yazısında.
+Ekranın bir kenarı yükseldiyse ya da ekran ile kasa arasında boşluk oluştuysa batarya şişmiş olabilir. Bu durumda telefonu şarj etme, üstüne bastırma ve en kısa sürede baktır. Şişen batarya ekranı da itebildiği için bazen [ekran değişimi](/hizmetler/iphone-ekran-degisimi) de gerekebilir ([iPhone 13 ekran değişimi](/blog/iphone-13-ekran-degisimi)). Ayrıntılar [batarya şişmesi](/blog/batarya-sismesi-belirtileri) yazısında.
 
 ## Değişimden sonra Ayarlar'da ne görürüm?
 

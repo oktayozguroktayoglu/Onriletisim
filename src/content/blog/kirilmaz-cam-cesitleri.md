@@ -47,7 +47,7 @@ Parmak izi okuyucusu ekranın içinde olan telefonlarda cam seçimi önemlidir. 
 
 ## Kenardan kenara mı, düz mü?
 
-Bazı camlar ekranın tamamını kaplar ve kenarları siyah çerçevelidir; bazıları kenarlarda biraz boşluk bırakır. Kılıf kullanıyorsan camın kenarlarının kılıfla çakışmaması önemlidir; yoksa cam zamanla kenarlardan kalkabilir. Kavisli ekranlı bazı telefonlarda camlar, UV ışıkla sertleşen sıvı bir yapıştırıcıyla takılır.
+Bazı camlar ekranın tamamını kaplar ve kenarları siyah çerçevelidir; bazıları kenarlarda biraz boşluk bırakır. [Kılıf](/blog/telefon-kilifi-turleri) kullanıyorsan camın kenarlarının kılıfla çakışmaması önemlidir; yoksa cam zamanla kenarlardan kalkabilir. Kavisli ekranlı bazı telefonlarda camlar, UV ışıkla sertleşen sıvı bir yapıştırıcıyla takılır.
 
 ## Kırılmaz camı mağazada takıyoruz
 

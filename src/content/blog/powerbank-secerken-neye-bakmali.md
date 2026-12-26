@@ -3,7 +3,7 @@ title: "Powerbank seçerken neye bakmalı? mAh, hızlı şarj ve uçak kuralı"
 description: "Powerbank kaç mAh olmalı, telefonu kaç kez doldurur, hızlı şarj için ne gerekir, uçağa alınır mı? Doğru powerbank seçimi için bilmen gerekenler."
 date: 2026-12-24
 services: ["sarj-soketi-tamiri", "iphone-batarya-degisimi", "samsung-batarya-degisimi"]
-related: ["hangi-sarj-adaptoru-hangi-telefona-uyar", "batarya-sismesi-belirtileri", "telefon-cok-isiniyor"]
+related: ["hangi-sarj-adaptoru-hangi-telefona-uyar", "hizli-sarj-pili-yipratir-mi", "telefona-zarar-veren-aliskanliklar"]
 ---
 
 Powerbank, gün içinde şarjı yetmeyenlerin en büyük yardımcısıdır. Ama kutudaki büyük mAh rakamı tek başına doğru seçim için yeterli değil. Bu yazıda bir powerbank alırken bakman gereken beş şeyi anlatıyoruz.
@@ -18,7 +18,7 @@ Powerbank, gün içinde şarjı yetmeyenlerin en büyük yardımcısıdır. Ama 
 
 ## 2. Hızlı şarj desteği
 
-- iPhone için **USB-C PD** destekleyen, en az 20W çıkışlı bir powerbank hızlı şarj sağlar.
+- iPhone için **USB-C PD** destekleyen, en az 20W çıkışlı bir powerbank [hızlı şarj](/blog/hizli-sarj-pili-yipratir-mi) sağlar.
 - Samsung'un 25W hızlı şarjı için powerbankın **PPS** desteklemesi gerekir.
 - Powerbankın kendisinin de hızlı dolması önemli: USB-C girişli ve hızlı giriş destekleyen modeller daha kısa sürede dolar.
 

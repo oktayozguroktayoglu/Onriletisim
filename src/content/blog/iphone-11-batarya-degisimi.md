@@ -3,7 +3,7 @@ title: "iPhone 11 batarya değişimi: Ne zaman gerekir, nasıl anlaşılır?"
 description: "iPhone 11'de batarya sağlığı nereden bakılır, hangi belirtiler değişim zamanını gösterir, \"Önemli Batarya Mesajı\" ne demek? Değişimden önce bilmen gerekenler."
 date: 2026-12-24
 services: ["iphone-batarya-degisimi", "sarj-soketi-tamiri"]
-related: ["iphone-batarya-sagligi-kac-olunca-degismeli", "telefon-kendi-kendine-kapaniyor", "batarya-sismesi-belirtileri"]
+related: ["iphone-11-ekran-degisimi", "iphone-12-batarya-degisimi", "iphone-batarya-sagligi-kac-olunca-degismeli"]
 ---
 
 iPhone 11, 2019'da çıktı ve hâlâ çok kullanılan bir model. Bu yaşta bir telefonda en sık yıpranan parça bataryadır. İyi haber şu: batarya değişince telefon çoğu zaman yeniden gün boyu dayanır ve iPhone 11'in geri kalanı uzun süre işini görmeye devam eder.

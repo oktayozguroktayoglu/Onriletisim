@@ -3,7 +3,7 @@ title: "iPhone 12 batarya değişimi: 12 mini, Pro ve Pro Max için rehber"
 description: "iPhone 12'de şarj çabuk bitiyor ya da telefon birden kapanıyorsa batarya yıpranmış olabilir. Batarya sağlığı kontrolü, belirtiler ve değişimden önce yapılacaklar."
 date: 2026-12-24
 services: ["iphone-batarya-degisimi", "sarj-soketi-tamiri"]
-related: ["iphone-batarya-sagligi-kac-olunca-degismeli", "telefon-kendi-kendine-kapaniyor", "iphone-14-batarya-degisimi"]
+related: ["iphone-11-batarya-degisimi", "iphone-13-batarya-degisimi", "iphone-batarya-sagligi-kac-olunca-degismeli"]
 ---
 
 iPhone 12 serisi 2020'de çıktı. Bu yaştaki bir iPhone'da bataryanın yıpranmış olması çok olağan. Telefonun geri kalanı iyi durumdaysa yeni bir telefon almadan önce batarya değişimini düşünmek mantıklı.

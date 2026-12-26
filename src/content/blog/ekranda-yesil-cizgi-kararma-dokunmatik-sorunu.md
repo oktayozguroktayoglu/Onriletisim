@@ -2,7 +2,7 @@
 title: "Ekranda yeşil çizgi, kararma ve dokunmatik sorunu: Ne yapmalı?"
 description: "Telefon ekranında yeşil çizgi çıktı, ekran karardı ama ses geliyor ya da dokunmatik çalışmıyor mu? Sorunun yazılımdan mı donanımdan mı olduğunu anlamanın yolları."
 date: 2026-12-24
-services: ["iphone-ekran-degisimi", "samsung-ekran-degisimi", "xiaomi-ekran-degisimi"]
+services: ["iphone-ekran-degisimi", "samsung-ekran-degisimi", "xiaomi-ekran-degisimi", "huawei-ekran-degisimi", "oppo-ekran-degisimi"]
 related: ["orijinal-ve-muadil-ekran-farki", "telefon-ekrani-kirildi-tamir-mi-yeni-mi", "iphone-13-ekran-degisimi"]
 ---
 
