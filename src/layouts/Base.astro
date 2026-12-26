@@ -193,6 +193,9 @@ nav.top{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-c
 .logo{white-space:nowrap}@media(max-width:480px){.hob{display:none}}
 .links{display:flex;gap:24px;font-size:14px}.links a{color:#D9D4C7;text-decoration:none}.links a[aria-current]{color:var(--gold2)}@media (hover:hover){.links a:hover{color:var(--gold2)}}
 nav.top .wa{min-height:42px;border-radius:999px;padding:0 18px;font-size:14px}
+/* Dar masaüstünde 7 menü öğesi sığsın: aralık ve yazı biraz küçülür, 1023 px altında üstteki WhatsApp düğmesi gizlenir */
+@media(min-width:861px) and (max-width:1180px){.links{gap:14px;font-size:13px}}
+@media(min-width:861px) and (max-width:1023px){nav.top .wa{display:none}}
 .ftr{border-top:1px solid #34303A;padding:48px 0 24px;font-size:14px;color:var(--soft)}
 /* Telefonda alttaki sabit Ara/WhatsApp çubuğu son satırı örtmesin diye boşluk bırakılır */
 @media(max-width:860px){.ftr{padding-bottom:96px}.nobar .ftr{padding-bottom:24px}}

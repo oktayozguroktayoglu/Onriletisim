@@ -43,6 +43,7 @@ export const address = `${streetAddress}, ${site.postalCode ? site.postalCode + 
 export const mapsUrl = site.googleMaps;
 
 export const nav = [
+  { href: '/', label: 'Ana Sayfa' },
   { href: '/teknik-servis', label: 'Teknik Servis' },
   { href: '/telefonlar', label: 'Telefonlar' },
   { href: '/telefonunu-sat', label: 'Telefonunu Sat' },
